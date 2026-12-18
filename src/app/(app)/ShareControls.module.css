@@ -1,0 +1,263 @@
+.publishControl {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.publishRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.shareActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.publicUrl {
+  color: var(--text-muted);
+  font: var(--fw-regular) var(--fs-xs) / var(--lh-normal) var(--font-mono);
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: var(--space-1);
+}
+
+.shareButton {
+  min-height: var(--control-lg);
+}
+
+/* Keep the live region in the accessibility tree without an empty flex/grid slot. */
+.copyFeedback:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.copyFeedback {
+  color: var(--text-subtle);
+  font: var(--fw-regular) var(--fs-xs) / var(--lh-normal) var(--font-sans);
+}
+
+.dialogTitle {
+  font: var(--fw-bold) var(--fs-xl) / var(--lh-snug) var(--font-display);
+}
+
+.qrDialogTitle {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.qrDialogSubtitle {
+  color: var(--text-muted);
+  font: var(--fw-regular) var(--fs-xs) / var(--lh-normal) var(--font-sans);
+}
+
+.qrFigure {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  margin: 0;
+  padding: var(--space-4);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.qrImage {
+  width: min(100%, calc(var(--space-24) * 2 + var(--space-6)));
+  height: auto;
+  aspect-ratio: 1;
+  background: var(--n-0);
+}
+
+.expandedShare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--space-32) * 2 + var(--space-6));
+  gap: var(--space-5);
+  align-items: start;
+  min-width: 0;
+}
+
+.linkPanel {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  min-width: 0;
+}
+
+.expandedLinkRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: 0;
+}
+
+.linkField {
+  display: flex;
+  flex: 1 1 60%;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: var(--control-lg);
+  padding: var(--space-3);
+  border: var(--border-w) solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-inset);
+  color: var(--text);
+  font: var(--fw-regular) var(--fs-xs)/var(--lh-normal) var(--font-mono);
+  text-decoration: none;
+}
+
+.linkField > svg { flex-shrink: 0; }
+.linkField > span { overflow-wrap: anywhere; min-width: 0; }
+.expandedLinkRow .copyFeedback { flex-basis: 100%; }
+
+/* 參賽者 App 輸入的賽事代碼（= 公開網址的 slug）。 */
+.appCodeRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.appCodeLabel {
+  color: var(--text-muted);
+  font: var(--text-label);
+}
+
+.appCode {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--surface-inset);
+  color: var(--text);
+  font: var(--fw-bold) var(--fs-sm)/var(--lh-normal) var(--font-mono);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.appCodeRow .copyFeedback { flex-basis: 100%; }
+
+.linkActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.previewLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-md);
+  padding-inline: var(--space-4);
+  border: var(--border-w) solid var(--border-strong);
+  border-radius: var(--radius-md);
+  color: var(--text);
+  font: var(--text-label);
+  text-decoration: none;
+}
+
+.linkField:hover, .previewLink:hover { border-color: var(--accent); }
+.linkField:focus-visible, .previewLink:focus-visible { outline: var(--border-w-thick) solid var(--focus-ring); outline-offset: var(--space-1); }
+
+.qrPanel {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  font: var(--fw-regular) var(--fs-xs)/var(--lh-normal) var(--font-sans);
+}
+
+.inlineQrFigure {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  min-width: 0;
+}
+
+.inlineQrFigure img { padding: var(--space-3); border-radius: var(--radius-md); }
+.inlineQrFigure figcaption { text-align: center; }
+
+@media (max-width: 80rem) {
+  .expandedShare { grid-template-columns: minmax(0, 1fr); }
+}
+
+.qrLinkRow {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.qrUrl {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--text-subtle);
+  font: var(--fw-regular) var(--fs-2xs) / var(--lh-normal) var(--font-mono);
+}
+
+.deleteBody {
+  display: grid;
+  gap: var(--space-4);
+  font: var(--text-body);
+}
+
+.deleteWarning {
+  color: var(--text-muted);
+  line-height: var(--lh-relaxed);
+}
+
+.deleteWarning strong {
+  color: var(--text);
+  font-weight: var(--fw-bold);
+}
+
+.deleteConfirm {
+  border-color: var(--danger) !important;
+  background: var(--danger) !important;
+  color: var(--on-accent) !important;
+}
+
+.deleteConfirm:hover:not(:disabled) {
+  border-color: var(--crimson-700) !important;
+  background: var(--crimson-700) !important;
+}
+
+/* The bare QR code on the A4 poster; the sheet decides how big it is. */
+.posterQr {
+  width: 100%;
+  aspect-ratio: 1;
+  margin: 0;
+}
+
+.posterQr img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--n-0);
+}
+
+.copySuccess { display: inline-block; animation: copySuccessIn var(--dur-fast) var(--ease-out); }
+.copyError { animation: copyErrorIn var(--dur-base) var(--ease-out); }
+@keyframes copySuccessIn { from { transform: scale(.92); } to { transform: scale(1); } }
+@keyframes copyErrorIn { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .copyError { animation: copyErrorIn 120ms var(--ease-out) 0s 1 both !important; } }
+
+@media (min-width: 56.001rem) and (max-width: 80rem) {
+  .expandedShare .qrPanel { grid-template-columns: auto 1fr; justify-items: start; column-gap: var(--space-5); }
+  .expandedShare .inlineQrFigure { display: contents; }
+  .expandedShare .inlineQrFigure img { grid-row: span 2; width: calc(var(--space-32) + var(--space-10)); }
+  .expandedShare .inlineQrFigure figcaption { align-self: end; }
+  .expandedShare .qrPanel > button { align-self: start; }
+}

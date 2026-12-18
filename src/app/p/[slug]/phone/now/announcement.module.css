@@ -1,0 +1,45 @@
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--accent-soft);
+}
+
+.content {
+  display: grid;
+  gap: var(--space-1);
+  width: 100%;
+  min-width: 0;
+  color: var(--text);
+  text-align: start;
+  letter-spacing: normal;
+}
+
+.note {
+  color: var(--text-muted);
+  font: var(--fw-regular) var(--fs-sm) / 1.43 var(--font-sans);
+}
+
+.body {
+  font: var(--fw-regular) var(--fs-md) / 1.5 var(--font-sans);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.card .close[aria-label] {
+  width: var(--tap-min);
+  height: var(--tap-min);
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  align-self: start;
+  margin-block-start: calc(-1 * var(--space-3));
+  margin-inline-end: calc(-1 * var(--space-3));
+}
+
+.contentButton:focus-visible,
+.close:focus-visible {
+  outline: var(--border-w-thick) solid var(--accent);
+  outline-offset: calc(-1 * var(--border-w-thick));
+}

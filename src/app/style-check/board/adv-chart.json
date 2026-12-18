@@ -1,0 +1,287 @@
+{
+  "key": "senior-final",
+  "title": "",
+  "kind": "elimination",
+  "tree": true,
+  "doubleElim": false,
+  "sections": [
+    {
+      "key": "winners",
+      "region": "winners",
+      "rounds": [
+        {
+          "key": "winners:1",
+          "title": "8 強",
+          "matches": [
+            {
+              "row": {
+                "id": "adv-m0",
+                "matchNo": null,
+                "label": "",
+                "context": "",
+                "time": "時間待定",
+                "court": "場地 1",
+                "courtName": "場地 1",
+                "courtNo": null,
+                "badge": "pending",
+                "badgeLabel": "已完賽",
+                "conditional": false,
+                "a": {
+                  "name": "仁愛隊",
+                  "hint": "A1",
+                  "teamId": "a",
+                  "winner": false
+                },
+                "b": {
+                  "name": "待定",
+                  "hint": "D2",
+                  "teamId": null,
+                  "winner": false
+                },
+                "score": null
+              },
+              "index": 1,
+              "scheduledAt": "2026-11-12T09:00:00+08:00"
+            },
+            {
+              "row": {
+                "id": "adv-m1",
+                "matchNo": null,
+                "label": "",
+                "context": "",
+                "time": "時間待定",
+                "court": "場地 2",
+                "courtName": "場地 2",
+                "courtNo": null,
+                "badge": "pending",
+                "badgeLabel": "已完賽",
+                "conditional": false,
+                "a": {
+                  "name": "待定",
+                  "hint": "B1",
+                  "teamId": null,
+                  "winner": false
+                },
+                "b": {
+                  "name": "待定",
+                  "hint": "C2",
+                  "teamId": null,
+                  "winner": false
+                },
+                "score": null
+              },
+              "index": 2,
+              "scheduledAt": "2026-11-12T09:30:00+08:00"
+            },
+            {
+              "row": {
+                "id": "adv-m2",
+                "matchNo": null,
+                "label": "",
+                "context": "",
+                "time": "時間待定",
+                "court": "場地 3",
+                "courtName": "場地 3",
+                "courtNo": null,
+                "badge": "pending",
+                "badgeLabel": "已完賽",
+                "conditional": false,
+                "a": {
+                  "name": "待定",
+                  "hint": "C1",
+                  "teamId": null,
+                  "winner": false
+                },
+                "b": {
+                  "name": "待定",
+                  "hint": "B2",
+                  "teamId": null,
+                  "winner": false
+                },
+                "score": null
+              },
+              "index": 3,
+              "scheduledAt": "2026-11-12T09:00:00+08:00"
+            },
+            {
+              "row": {
+                "id": "adv-m3",
+                "matchNo": null,
+                "label": "",
+                "context": "",
+                "time": "時間待定",
+                "court": "場地 4",
+                "courtName": "場地 4",
+                "courtNo": null,
+                "badge": "pending",
+                "badgeLabel": "已完賽",
+                "conditional": false,
+                "a": {
+                  "name": "待定",
+                  "hint": "D1",
+                  "teamId": null,
+                  "winner": false
+                },
+                "b": {
+                  "name": "安和隊",
+                  "hint": "A2",
+                  "teamId": "b",
+                  "winner": false
+                },
+                "score": null
+              },
+              "index": 4,
+              "scheduledAt": "2026-11-12T09:30:00+08:00"
+            }
+          ]
+        },
+        {
+          "key": "winners:2",
+          "title": "4 強",
+          "matches": [
+            {
+              "row": {
+                "id": "adv-m4",
+                "matchNo": null,
+                "label": "",
+                "context": "",
+                "time": "時間待定",
+                "court": "場地 1",
+                "courtName": "場地 1",
+                "courtNo": null,
+                "badge": "pending",
+                "badgeLabel": "已完賽",
+                "conditional": false,
+                "a": {
+                  "name": "待定",
+                  "hint": null,
+                  "teamId": null,
+                  "winner": false
+                },
+                "b": {
+                  "name": "待定",
+                  "hint": null,
+                  "teamId": null,
+                  "winner": false
+                },
+                "score": null
+              },
+              "index": 1,
+              "scheduledAt": "2026-11-12T10:00:00+08:00"
+            },
+            {
+              "row": {
+                "id": "adv-m5",
+                "matchNo": null,
+                "label": "",
+                "context": "",
+                "time": "時間待定",
+                "court": "場地 5",
+                "courtName": "場地 5",
+                "courtNo": null,
+                "badge": "pending",
+                "badgeLabel": "進行中",
+                "conditional": false,
+                "a": {
+                  "name": "待定",
+                  "hint": null,
+                  "teamId": null,
+                  "winner": false
+                },
+                "b": {
+                  "name": "待定",
+                  "hint": null,
+                  "teamId": null,
+                  "winner": false
+                },
+                "score": null
+              },
+              "index": 2,
+              "scheduledAt": "2026-11-12T10:30:00+08:00"
+            }
+          ]
+        },
+        {
+          "key": "winners:3",
+          "title": "冠軍賽",
+          "matches": [
+            {
+              "row": {
+                "id": "adv-m6",
+                "matchNo": null,
+                "label": "",
+                "context": "",
+                "time": "時間待定",
+                "court": "場地待定",
+                "courtName": "場地待定",
+                "courtNo": null,
+                "badge": "pending",
+                "badgeLabel": "未開始",
+                "conditional": false,
+                "a": {
+                  "name": "待定",
+                  "hint": null,
+                  "teamId": null,
+                  "winner": false
+                },
+                "b": {
+                  "name": "待定",
+                  "hint": null,
+                  "teamId": null,
+                  "winner": false
+                },
+                "score": null
+              },
+              "index": 1,
+              "scheduledAt": null
+            }
+          ]
+        }
+      ],
+      "title": null
+    },
+    {
+      "key": "placement",
+      "region": "placement",
+      "rounds": [
+        {
+          "key": "placement:1",
+          "title": "季軍賽",
+          "matches": [
+            {
+              "row": {
+                "id": "216-m7",
+                "matchNo": null,
+                "label": "",
+                "context": "",
+                "time": "時間待定",
+                "court": "場地待定",
+                "courtName": "場地待定",
+                "courtNo": null,
+                "badge": "pending",
+                "badgeLabel": "未開始",
+                "conditional": false,
+                "a": {
+                  "name": "曙光隊",
+                  "hint": null,
+                  "teamId": "t-曙光隊",
+                  "winner": false
+                },
+                "b": {
+                  "name": "待定",
+                  "hint": null,
+                  "teamId": null,
+                  "winner": false
+                },
+                "score": null
+              },
+              "index": 1,
+              "scheduledAt": null
+            }
+          ]
+        }
+      ],
+      "title": "名次賽"
+    }
+  ]
+}

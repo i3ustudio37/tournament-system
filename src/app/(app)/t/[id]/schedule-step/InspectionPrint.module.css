@@ -1,0 +1,112 @@
+@page organizer-bracket-landscape {
+  size: A4 landscape;
+  margin: 10mm;
+
+  @bottom-right {
+    content: none;
+  }
+}
+
+@page organizer-bracket-portrait {
+  size: A4 portrait;
+  margin: 12mm;
+
+  @bottom-right {
+    content: none;
+  }
+}
+
+.schedulePrint { display: none; }
+
+@media print {
+  .schedulePrint {
+    display: block;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+.schedulePage[data-print-page] {
+  row-gap: var(--space-1);
+}
+
+/* Keep WebKit from fragmenting a table that has already been paginated. */
+.tableBlock {
+  display: inline-block;
+  vertical-align: top;
+  width: 100%;
+}
+
+.table { break-inside: avoid; }
+
+.table th:nth-child(1) { width: 44px; }
+.table th:nth-child(2) { width: 54px; }
+.table th:nth-child(3) { width: 40px; }
+.table th:nth-child(4) { width: 122px; }
+.table th:nth-child(7) { width: 60px; }
+
+.table tbody td { line-height: 22px; }
+
+.table tbody > tr[data-print-separator]:first-child > td {
+  border-top: var(--print-border-w-strong) solid var(--text);
+}
+
+.table .number,
+.table .time,
+.table .centered,
+.table .score {
+  padding-inline: var(--space-1);
+  text-align: center;
+}
+
+.table .number:first-child {
+  padding-inline: calc(var(--space-1) / 2);
+}
+
+.number,
+.time {
+  font-weight: var(--fw-bold);
+}
+
+.time { overflow-wrap: anywhere; }
+
+.time[data-print-continued-time] { vertical-align: top; }
+
+.table .group,
+.table .team {
+  padding-inline: calc(var(--space-1) + var(--space-1) / 2);
+}
+
+.table tbody .group {
+  font-size: var(--fs-sm);
+  line-height: 19px;
+}
+
+.group span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.team span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.table .pending,
+.team [data-pending] {
+  color: var(--text-muted);
+}
+
+.table [data-winner] {
+  font-weight: var(--fw-bold);
+}
+
+.score {
+  white-space: nowrap;
+}

@@ -1,0 +1,341 @@
+/*
+ * 手機寬「排名」分頁，尺寸與顏色對照 App 的 RankTab（卡片寬 min(270, 容器寬 - 14)、間距 14、
+ * 圓角 14、padding 16、頒獎台 108／84／64、圓點 6px／正方形按鈕邊長 28）。
+ * 所有螢幕寬度共用手機版面；列印維持舊版面，所以整塊預設隱藏。
+ */
+.body, .full { display: none; }
+.arrow { display: none; }
+
+@media screen {
+  .body { display: grid; gap: var(--space-4); min-width: 0; }
+
+  /* 左右撐滿到螢幕邊（抵銷頁面的 16 內距）；用容器寬算卡片寬。 */
+  .viewport { container-type: inline-size; margin-inline: calc(-1 * var(--space-4)); }
+  .track {
+    --card-w: min(270px, calc(100cqw - 14px));
+    --stride: calc(var(--card-w) + 14px);
+    display: flex;
+    align-items: flex-start;
+    padding: var(--space-4) calc((100cqw - var(--stride)) / 2);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .slide { flex: none; width: var(--stride); padding-inline: 7px; scroll-snap-align: center; scroll-snap-stop: always; }
+  .depth { width: 100%; }
+
+  /* 卡片：高 max(320, 視窗高 - 340 - 安全區)；追蹤列多到放不下時由 --rank-card-min 撐高。 */
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    height: max(max(320px, calc(100dvh - 340px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))), var(--rank-card-min, 0px));
+    padding: var(--space-4);
+    overflow: hidden;
+    border: var(--border-w) solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  }
+  .cardHeader { flex: none; display: grid; gap: var(--space-2); min-width: 0; }
+  .title { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font: var(--fw-extra) 20px / 1.3 var(--font-sans); }
+  .flow { max-height: 52px; }
+
+  /* 類別寫兩次：蓋過全站 `.page button { min-height: var(--control-lg) }`，高度才會跟 App 一樣。 */
+  .dropdown.dropdown { justify-self: start; min-height: 36px; padding: 0 var(--space-3); border: var(--border-w) solid var(--border-strong); border-radius: var(--radius-md); background: transparent; color: var(--text); font: var(--fw-semibold) var(--fs-sm) / 1.3 var(--font-sans); cursor: pointer; }
+  .dropdown:focus-visible, .more:focus-visible, .dotButton:focus-visible, .groupOption:focus-visible { outline: var(--border-w-thick) solid var(--accent); outline-offset: 2px; }
+  .groupOption.groupOption { display: flex; align-items: center; width: 100%; min-height: var(--tap-min); padding: 0; border: 0; background: transparent; color: var(--text); font: var(--fw-regular) var(--fs-md) / 1.3 var(--font-sans); text-align: start; cursor: pointer; }
+  .groupOption[aria-checked='true'] { color: var(--accent); }
+
+  /* 表格區：占滿卡片剩下的高度，高度由 ResizeObserver 量，超出時截斷。 */
+  .region { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+  .list { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+  .gap { display: block; height: 28px; border-top: var(--border-w) solid var(--border); color: var(--text-muted); line-height: 28px; text-align: center; }
+  .fade { position: absolute; inset-inline: 0; height: 56px; pointer-events: none; background: linear-gradient(to bottom, color-mix(in srgb, var(--surface) 0%, transparent), var(--surface)); }
+  .empty { margin: 0; color: var(--text-muted); font: var(--fw-regular) var(--fs-md) / 1.4 var(--font-sans); }
+  .tieNotice { margin: 0; text-align: end; }
+  .fullBody .tieNotice { margin-block-end: var(--space-1); }
+  .tieMark { margin-inline-start: var(--space-1); color: var(--text-muted); font: var(--fw-regular) var(--fs-xs) / 1 var(--font-sans); white-space: nowrap; }
+  .more.more { flex: none; display: flex; align-items: center; justify-content: center; min-height: var(--tap-min); border: var(--border-w) solid var(--border-strong); border-radius: var(--radius-md); background: transparent; color: var(--text); font: var(--fw-semibold) var(--fs-sm) / 1.3 var(--font-sans); cursor: pointer; }
+
+  /* 積分表：名次／隊伍／勝／敗／分差（展開多得分），欄寬照 App。 */
+  .head, .row { display: flex; align-items: center; border-top: var(--border-w) solid var(--border); }
+  .head { height: 32px; color: var(--text-muted); font: var(--fw-regular) var(--fs-2xs) / 1 var(--font-sans); }
+  .row { overflow: hidden; color: var(--text); font: var(--fw-regular) var(--fs-sm) / 1.3 var(--font-sans); }
+  .row[data-followed] { background: var(--my-team-bg); }
+  .cRank { flex: none; width: 24px; overflow: hidden; white-space: nowrap; color: var(--text-muted); font-size: var(--fs-sm); }
+  .row[data-numeric] .cRank, .head .cRank { width: 28px; }
+  .head[data-expanded] .cRank, .row[data-numeric][data-expanded] .cRank { width: 36px; }
+  .head .cRank { font-size: inherit; }
+  .cTeam { flex: 1; min-width: 0; }
+  .team { flex: 1; min-width: 0; display: flex; align-items: center; gap: 3px; font-size: var(--fs-md); }
+  .row[data-numeric] .team { font-size: var(--fs-sm); }
+  .teamName { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cNum, .cDiff, .cFor { flex: none; text-align: end; font-variant-numeric: tabular-nums; }
+  .cNum { width: 26px; }
+  .cDiff { width: 40px; }
+  .cFor { width: 44px; }
+  .head[data-expanded] .cNum, .row[data-expanded] .cNum { width: 32px; }
+  .head[data-expanded] .cDiff, .row[data-expanded] .cDiff { width: 44px; }
+
+  /* 頒獎台：1 名 108、2 名 84、3 名 64，並列疊在同一階。 */
+  .podium { display: flex; align-items: flex-end; gap: var(--space-2); padding: var(--space-2) 0 var(--space-3); }
+  .place { flex: 1; min-width: 0; display: grid; gap: 6px; }
+  .place[data-rank='1'] { flex: 1.1; }
+  .champion { display: grid; justify-items: center; gap: 4px; min-width: 0; }
+  .championName { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font-size: var(--fs-md); }
+  .step { display: flex; align-items: center; justify-content: center; height: 64px; border: var(--border-w) solid var(--border); border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--surface-2); color: var(--text); font: var(--fw-extra) var(--fs-2xl) / 1 var(--font-sans); }
+  .place[data-rank='1'] .step { height: 108px; }
+  .place[data-rank='2'] .step { height: 84px; }
+  .step[data-followed] { background: var(--my-team-bg); }
+
+  /* 圓點：正方形按鈕邊長 28，點 6px。 */
+  .dots { display: flex; justify-content: center; }
+  .dots .dotButton.dotButton { display: flex; align-items: center; justify-content: center; width: 28px; min-width: 28px; min-height: 28px; height: 28px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border-strong); }
+  .dotButton[aria-pressed='true'] .dot { background: var(--text); }
+
+  /* 全螢幕面板（展開全部）。 */
+  .full {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    background: var(--surface);
+    color: var(--text);
+    animation: rank-full-in 250ms ease-out;
+  }
+  .full:not([open]) { display: none; }
+  .fullPanel { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+  .fullPanel:focus { outline: none; }
+  .fullHeader { flex: none; display: flex; align-items: center; gap: var(--space-4); padding-inline: var(--space-4); }
+  .fullHeader .title { flex: 1; min-width: 0; }
+  .fullControls { flex: none; display: grid; gap: var(--space-2); padding-inline: var(--space-4); }
+  .fullBody { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-4); }
+}
+
+/* 畫布 77：直向、橫向與桌面共用結構；cqw 是 W1 外框內的賽事寬。 */
+@media screen {
+  .viewport[data-wide] { position: relative; }
+  /* Keep slide z-index values below the carousel controls. */
+  .viewport[data-wide] .track { --card-w: clamp(560px, 67cqw, 640px); isolation: isolate; }
+  .card[data-wide] { height: auto; min-height: max(320px, calc(100dvh - 340px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))); }
+  .card[data-wide] .region { flex: none; }
+  .card[data-wide] .list { flex: none; overflow: visible; }
+  .columns { display: flex; gap: var(--space-4); }
+  .column { flex: 1; min-width: 0; }
+  .card[data-wide] .cRank { width: 40px; }
+  .card[data-wide] .cNum, .card[data-wide] .cFor, .card[data-wide] .cDiff { width: 52px; }
+  .card[data-wide] .team { font-size: var(--fs-md); }
+  .viewport[data-wide] .arrow.arrow {
+    display: flex; align-items: center; justify-content: center;
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 44px; min-height: 44px; padding: 0;
+    border: var(--border-w) solid var(--border-strong); border-radius: 50%;
+    background: var(--surface); color: var(--text); font-size: 28px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); cursor: pointer;
+  }
+  .previous { left: max(8px, calc((100% - clamp(560px, 67cqw, 640px)) / 2 - 52px)); }
+  .next { right: max(8px, calc((100% - clamp(560px, 67cqw, 640px)) / 2 - 52px)); }
+  .arrow:focus-visible, .track:focus-visible { outline: var(--border-w-thick) solid var(--accent); outline-offset: 2px; }
+}
+
+/* Prepaint the shadow; only its opacity changes during the swipe. */
+@keyframes rank-swipe {
+  0% { transform: translateX(calc(var(--card-w) * -.025)) translateY(8px) scale(.95); }
+  50% { transform: none; }
+  100% { transform: translateX(calc(var(--card-w) * .025)) translateY(8px) scale(.95); }
+}
+@keyframes rank-shadow { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+@keyframes rank-full-in { from { transform: translateY(100%); } to { transform: none; } }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .track[data-multi] .depth {
+      animation: rank-swipe linear both;
+      animation-timeline: view(inline);
+      animation-range: cover calc(50% - var(--stride)) cover calc(50% + var(--stride));
+    }
+  }
+}
+@media screen and (prefers-reduced-motion: reduce) {
+  .full { animation-duration: 1ms; }
+}
+@media print {
+  .body, .full { display: none !important; }
+}
+
+/* S3f 僅手機路徑；寬版原有 selector 與幾何保持原樣。 */
+@media screen {
+  .body[data-mobile-ranks] { position: relative; display: flex; flex-direction: column; gap: 0; }
+  .body[data-mobile-ranks] [data-phone-division-row] button { min-height: var(--capsule-height); }
+  .body[data-mobile-ranks] .track { --card-w: max(0px, calc(100cqw - var(--space-20) - var(--space-2))); padding-block: var(--space-3); }
+  .card[data-mobile-rank] { height: var(--rank-card-height, max(0px, calc(100dvh - 220px))); border-width: var(--capsule-hairline); min-height: 0; gap: calc(var(--space-2) - var(--border-w-thick)); box-shadow: var(--shadow-capsule-big); }
+  .mobileCardHeader { display: flex; align-items: center; gap: var(--space-2); min-height: var(--capsule-height); }
+  .mobileTitle { flex: 1; min-width: 0; }
+  .rankStatus, .tieNotice { color: var(--text-muted); font: var(--fw-regular) var(--fs-2xs) / 1.3 var(--font-sans); }
+  .rankStatus { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rankStatus[data-rank-provisional] { color: var(--warning); font-weight: var(--fw-semibold); }
+  .mobileStatusRow { flex: none; min-height: 1lh; text-align: end; }
+  .region > [data-rank-tie-hint] { flex: none; }
+  .mobileCapsule { flex: none; }
+  .mobileCapsule > button { box-shadow: none; }
+  .card[data-mobile-rank] .head, .card[data-mobile-rank] .row, .mobileFullContent .head, .mobileFullContent .row { margin-inline: calc(-1 * var(--space-4)); padding-inline: var(--space-4); border-top-width: var(--capsule-hairline); }
+  .card[data-mobile-rank] .cRank, .card[data-mobile-rank] .head .cRank, .mobileFullContent .cRank, .mobileFullContent .head .cRank { width: var(--tap-min); }
+  .card[data-mobile-rank] .cNum, .mobileFullContent .cNum { width: var(--space-8); }
+  .card[data-mobile-rank] .cDiff, .mobileFullContent .cDiff { width: var(--space-12); }
+  .card[data-mobile-rank] .list { margin-inline: calc(-1 * var(--space-4)); }
+  .card[data-mobile-rank] .list .row { margin-inline: 0; }
+  .card[data-mobile-rank] .step, .mobileFullContent .step { border-width: var(--capsule-hairline); }
+  .card[data-mobile-rank] .gap, .mobileFullContent .gap { border-top-width: var(--capsule-hairline); }
+  .pendingHeader { margin: 0; height: var(--control-sm); display: flex; align-items: flex-end; padding: 0 var(--space-4) var(--space-1); border-bottom: var(--capsule-hairline) solid var(--border); color: var(--text-muted); font: var(--fw-bold) var(--fs-xs) / var(--lh-normal) var(--font-sans); }
+  .body[data-mobile-ranks] .dots { flex: none; height: calc(var(--space-5) + var(--border-w-thick)); align-items: center; gap: calc(var(--space-2) - var(--border-w-thick)); }
+  .body[data-mobile-ranks] .dots .dotButton.dotButton { position: relative; width: calc(var(--space-1) + var(--border-w-thick) + var(--border-w)); min-width: 0; height: var(--space-4); min-height: 0; }
+  .body[data-mobile-ranks] .dotButton::after { content: ''; position: absolute; height: var(--tap-min); inset-inline: calc(-1 * var(--space-1)); }
+  .body[data-mobile-ranks] .dot { width: calc(var(--space-1) + var(--border-w-thick) + var(--border-w)); height: calc(var(--space-1) + var(--border-w-thick) + var(--border-w)); }
+  .mobileFilterOverlay { position: fixed; inset: 0; z-index: 40; }
+  .mobileFilterOverlay [role='dialog'] { top: calc(var(--rank-edge-bottom) + var(--space-3)); }
+  .mobileFullContent { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .mobileFullContent .fullControls { display: flex; align-items: center; justify-content: flex-end; min-height: var(--tap-min); }
+  .mobileFullFilters { position: absolute; inset: 0; z-index: 40; }
+  :global(.public-board):has(.body[data-mobile-ranks]) > footer, :global(.public-board):has(.body[data-mobile-ranks]) > :has(> :global([id='public-panel-standings'])) { display: none; }
+}
+
+/* S4c：寬版沿用S3f的資料與卡內內容，只有寬度、側卡深度及字級不同。 */
+@media screen {
+  .body[data-wide-ranks] { position: relative; display: flex; flex-direction: column; gap: 0; }
+  .body[data-wide-ranks] [data-phone-division-row] { padding: 0; }
+  .body[data-wide-ranks] [data-phone-division-row] button { min-height: var(--capsule-height); }
+  .body[data-wide-ranks] [data-phone-division-row] > div { padding: var(--space-1) max(var(--space-4), var(--viewer-gutter, var(--space-4))) calc(var(--space-1) + var(--space-2) + var(--border-w-thick) + var(--capsule-hairline)); }
+  .body[data-wide-ranks] .viewport { margin-inline: calc(-1 * max(var(--space-4), var(--viewer-gutter, var(--space-4)))); --carousel-arrow-inset: max(var(--space-2), calc((100% - min(640px, calc(100% - 14px))) / 2 - var(--space-12) - var(--space-1))); }
+  .body[data-wide-ranks] .track { --card-w: min(640px, calc(100cqw - 14px)); padding-block: var(--space-3); }
+  .body[data-wide-ranks] .card[data-wide] { height: var(--rank-card-height); min-height: 0; border-width: var(--capsule-hairline); gap: calc(var(--space-2) - var(--border-w-thick)); box-shadow: var(--shadow-capsule-big); }
+  .body[data-wide-ranks] .depth { transform: scale(.95); opacity: 1; }
+  .body[data-wide-ranks] .depth[data-active] { transform: none; opacity: 1; }
+  .body[data-wide-ranks] .card[data-side-card] { padding-inline: var(--space-6); box-shadow: none; }
+  .body[data-wide-ranks] .region { flex: 1; }
+  .body[data-wide-ranks] .list { flex: 1; overflow: hidden; margin-inline: calc(-1 * var(--space-4)); }
+  .body[data-wide-ranks] .head, .body[data-wide-ranks] .row { margin-inline: calc(-1 * var(--space-4)); padding-inline: var(--space-4); border-top-width: var(--capsule-hairline); }
+  .body[data-wide-ranks] .list .row { margin-inline: 0; }
+  .body[data-wide-ranks] .cRank, .mobileFullContent[data-wide] .cRank { width: var(--space-10); }
+  .body[data-wide-ranks] .cNum, .body[data-wide-ranks] .cFor, .body[data-wide-ranks] .cDiff, .mobileFullContent[data-wide] .cNum, .mobileFullContent[data-wide] .cFor, .mobileFullContent[data-wide] .cDiff { width: calc(var(--space-12) + var(--space-1)); }
+  .body[data-wide-ranks] .team, .mobileFullContent[data-wide] .team { font-size: var(--fs-md); }
+  .body[data-wide-ranks] .dots { flex: none; height: calc(var(--space-5) + var(--border-w-thick)); align-items: center; gap: calc(var(--space-2) - var(--border-w-thick)); }
+  .body[data-wide-ranks] .dots .dotButton.dotButton { position: relative; width: calc(var(--space-1) + var(--border-w-thick) + var(--border-w)); min-width: 0; height: var(--space-4); min-height: 0; }
+  .body[data-wide-ranks] .dotButton::after { content: ''; position: absolute; height: var(--tap-min); inset-inline: calc(-1 * var(--space-1)); }
+  .body[data-wide-ranks] .dot { width: calc(var(--space-1) + var(--border-w-thick) + var(--border-w)); height: calc(var(--space-1) + var(--border-w-thick) + var(--border-w)); }
+  .wideFilterOverlay [role='dialog'] { top: calc(var(--rank-edge-bottom) + var(--space-12) - var(--space-1)); right: calc((100% - min(640px, calc(100% - 14px))) / 2 + var(--space-4)) !important; }
+  .mobileFullContent[data-wide] .mobileFullFilters [role='dialog'] { top: var(--space-8); }
+  :global(.public-board):has(.body[data-wide-ranks]) > footer, :global(.public-board):has(.body[data-wide-ranks]) > :has(> :global([id='public-panel-standings'])) { display: none; }
+  :global(.public-board.public-board):has(.body[data-wide-ranks]) { padding-bottom: var(--phone-bar-h); }
+}
+
+@media screen {
+  .track { --stride: calc(var(--card-w) - 8px); }
+  .slide { position: relative; padding-inline: 0; }
+  .depth { position: relative; isolation: isolate; width: var(--card-w); margin-left: -4px; transform-origin: center top; }
+  .depth::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: var(--radius-lg); box-shadow: var(--shadow-capsule-big); opacity: var(--rank-shadow, 1); pointer-events: none; }
+  .depth .card[data-mobile-rank], .body[data-wide-ranks] .depth .card[data-wide] { box-shadow: none; }
+  .body[data-mobile-ranks] .track { --card-w: max(0px, calc(100cqw - 40px)); }
+  .place[data-rank='1'] .step { background: linear-gradient(#F7D46A, var(--champion-gold)); }
+  .place[data-rank='2'] .step { background: linear-gradient(#E1E5EB, #AAB3BF); }
+  .place[data-rank='3'] .step { background: linear-gradient(#D29A68, #9C6235); }
+  .step { border: 0; border-radius: var(--radius-lg); box-shadow: 0 4px 10px rgba(0,0,0,.14); }
+  .medal { display: grid; place-items: center; width: 38px; height: 38px; border-radius: var(--radius-pill); background: rgba(255,255,255,.95); color: #1A1A19; font-size: 21px; }
+  .crown { justify-self: center; }
+  :global([data-theme='dark']) .place[data-rank='1'] .step { background: linear-gradient(var(--champion-gold), #8E6A14); }
+  :global([data-theme='dark']) .place[data-rank='2'] .step { background: linear-gradient(#9AA2AD, #5E6671); }
+  :global([data-theme='dark']) .place[data-rank='3'] .step { background: linear-gradient(#A26A3C, #6B3F1C); }
+  :global([data-theme='dark']) .depth::before { box-shadow: none; border: .5px solid rgba(255,255,255,.24); }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .track[data-multi] .depth::before { animation: rank-shadow linear both; animation-timeline: view(inline); animation-range: cover calc(50% - var(--stride)) cover calc(50% + var(--stride)); }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .depth, .depth::before { animation: none !important; transform: none !important; } }
+
+@media screen {
+  .fullPanel { background: var(--surface); transform: translateY(var(--sheet-drag, 0px)); transition: transform 220ms cubic-bezier(.32,.72,0,1); }
+  .full:has([data-dragging]), .full[data-leaving] { background: transparent; }
+  .fullPanel[data-dragging] { transition: none; }
+  .full[data-leaving] .fullPanel { animation: full-panel-out 220ms ease-in forwards; }
+}
+@keyframes full-panel-out { to { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .fullPanel { transition: none; } .full[data-leaving] .fullPanel { animation: none; opacity: 0; } }
+.cPoints { flex: none; width: 36px; text-align: end; font-variant-numeric: tabular-nums; }
+
+/* Empty tiers keep the same geometry in both themes without award decoration. */
+.place[data-rank] .step[data-empty], :global([data-theme='dark']) .place[data-rank] .step[data-empty] { background: transparent; border: var(--border-w) solid var(--border-strong); box-shadow: none; }
+
+/* 同對戰表：整表共用橫向捲動，名次＋隊伍至少 72px，不縮數字。 */
+@media screen {
+  .rankViewport { --rank-place: var(--rank-place-width, var(--rank-default-place)); container-type: inline-size; min-width: 0; flex: 1; min-height: 0; display: flex; }
+  .card[data-mobile-rank], .mobileFullContent { --rank-place-width: calc(var(--space-12) + var(--space-2)); }
+  .rankScroll { min-width: 0; flex: 1; overflow-x: auto; overflow-y: hidden; display: flex; flex-direction: column; overscroll-behavior-x: contain; }
+  .rankViewport .rankScroll :is(.head, .row[data-numeric]) { margin-inline: 0; padding-inline: 0; box-sizing: border-box; min-width: max(100%, calc(var(--rank-name-min, 72px) + var(--rank-numbers))); overflow: visible; background: var(--surface); }
+  .rankViewport .rankScroll .row[data-followed] { background: var(--my-team-bg); }
+  .rankScroll :is(.head, .row[data-numeric]) > :is(.cRank, .cTeam, .team) { position: sticky; z-index: 1; background: inherit; flex: none; }
+  .rankScroll :is(.head, .row[data-numeric]) > .cRank { left: 0; width: var(--rank-place); }
+  .rankScroll :is(.head, .row[data-numeric]) > :is(.cTeam, .team) { left: var(--rank-place); width: calc(max(var(--rank-name-min, 72px), 100cqw - var(--rank-numbers)) - var(--rank-place)); }
+  .rankViewport[data-swiss-rank] { --rank-name-min: 176px; }
+  .rankViewport[data-swiss-rank] :is(.cRank, .cTeam, .team) { align-self: stretch; display: flex; align-items: center; }
+  .rankViewport[data-swiss-rank] .head { flex-shrink: 0; }
+  .rankViewport[data-swiss-rank] .cNum { flex-shrink: 0; text-align: center; white-space: nowrap; }
+  .rankScroll > .region { min-width: max(100%, calc(var(--rank-name-min, 72px) + var(--rank-numbers))); }
+  .rankScroll .more { position: sticky; left: 0; width: 100cqw; }
+  .rankViewport .rankScroll .list { overflow: visible; margin-inline: 0; }
+  .fullBody .rankViewport { display: block; }
+}
+
+@media screen {
+  .order { display: flex; flex: none; height: var(--space-8); align-items: center; justify-content: flex-end; gap: var(--space-1); min-width: 0; color: var(--text-muted); font-size: var(--fs-xs); }
+  .order > p { min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .orderHelp.orderHelp { display: inline-flex; flex: none; align-items: center; justify-content: flex-end; width: var(--space-6); height: var(--space-6); min-height: 0; padding: 0; border: 0; background: transparent; position: relative; cursor: pointer; }
+  .orderHelp::after { content: ''; position: absolute; inset: calc((var(--space-6) - var(--tap-min)) / 2); }
+  .explanationHeading { margin: 0 0 var(--space-2); color: var(--text-muted); font: var(--fw-semibold) var(--fs-xs) / 1.3 var(--font-sans); }
+  .fullOrder { margin: 0 0 var(--space-4); }
+  .explanations { display: grid; gap: var(--space-2); margin: 0; font-size: var(--fs-sm); }
+  .explanations > div { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+  .explanations dt { font-weight: var(--fw-semibold); }
+  .explanations dd { margin: 0; color: var(--text-muted); }
+
+  .numericLayout { --rank-place: calc(var(--space-6) + var(--space-1)); display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
+  .numericLayout[data-swiss-rank] { --rank-place: var(--space-8); }
+  .numericLayout[data-wide] { --rank-place: var(--space-10); }
+  .numericLayout.numericLayout :is(.head, .row) { margin: 0; padding-inline: 0; box-sizing: border-box; min-width: 0; border-top-width: var(--capsule-hairline); }
+  .card[data-mobile-rank] .numericLayout .list { margin-inline: 0; }
+  .numericLayout .head { flex: none; height: var(--space-8); font-size: var(--fs-2xs); }
+  .numericLayout.numericLayout :is(.head, .row) .cRank { width: var(--rank-place); }
+  .numericLayout .head .cRank { white-space: nowrap; }
+  .numericLayout .row .cRank { display: flex; flex-direction: column; justify-content: center; }
+  .numericLayout .tieMark { margin: 0; font-size: var(--fs-3xs); }
+  .numericLayout .cNum { box-sizing: border-box; padding-inline-end: calc(var(--space-1) - var(--border-w)); white-space: nowrap; }
+  .numericLayout .row .cNum { font: inherit; font-family: var(--font-mono); font-size: var(--fs-sm); }
+
+  /* Both panes have the same row heights. Only the numbers receive native horizontal scrolling. */
+  .splitTable { display: grid; grid-template-columns: min(var(--space-32), 100%) minmax(0, 1fr); }
+  .fixedNames :is(.cTeam, .team) { padding-inline-end: var(--space-1); }
+  .valuesViewport { position: relative; }
+  .valuesScroller { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .valuesScroller::-webkit-scrollbar { display: none; }
+  .valuesScroller:focus-visible { outline: var(--border-w-thick) solid var(--accent); outline-offset: calc(-1 * var(--border-w-thick)); }
+  .valuesColumn { width: var(--rank-numbers); }
+  .scrollHint { display: inline-flex; align-items: center; align-self: flex-end; gap: var(--space-1); height: var(--space-6); color: var(--text-muted); font-size: var(--fs-2xs); }
+  .valuesFade { position: absolute; inset-block-start: 0; inset-inline-end: 0; width: min(var(--space-5), 100%); pointer-events: none; }
+  .valuesFade > span { display: block; background: linear-gradient(to right, transparent, var(--surface)); }
+  .valuesFade > span[data-followed] { background: linear-gradient(to right, transparent, var(--my-team-bg)); }
+  .fadeHead { height: var(--space-8); }
+}
+
+.row[role="button"], .champion[role="button"] { cursor: pointer; }
+.row[role="button"]:focus-visible, .champion[role="button"]:focus-visible { outline: var(--border-w-thick) solid var(--accent); outline-offset: calc(-1 * var(--border-w-thick)); }

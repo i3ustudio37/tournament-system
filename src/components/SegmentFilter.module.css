@@ -1,0 +1,10 @@
+.track { display: flex; flex-wrap: nowrap; gap: var(--space-1); padding: var(--space-1); border: var(--border-w) solid var(--border); border-radius: var(--radius-md); background: color-mix(in srgb, var(--n-900) 50%, var(--n-950)); }
+:global([data-theme='light']) .track { background: var(--n-100); }
+.track :is(button, [data-segment-copy]) { flex: 1; min-width: 0; height: var(--space-10); padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-muted); font: var(--fw-bold) var(--fs-xs) / 1 var(--font-sans); cursor: pointer; }
+.track :is(button, [data-segment-copy])[data-visual-selected='true'] { color: var(--on-accent); }
+.indicator { background: var(--accent); border-radius: var(--radius-sm); }
+
+.track { position: relative; overflow: hidden; isolation: isolate; }
+.track button { position: relative; }
+
+.track:not([data-indicator-ready]) button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); }

@@ -1,0 +1,87 @@
+.root {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-1) 0;
+  border-bottom: var(--border-w) solid var(--surface-3);
+  min-width: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) var(--tap-min);
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.number {
+  font: var(--fw-bold) var(--fs-xs)/1.5 var(--font-mono);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: var(--control-sm);
+  padding: 0 14px;
+  border: var(--border-w) solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text);
+  font: var(--fw-medium) var(--fs-sm)/1 var(--font-sans);
+  transition: border-color var(--dur-fade-fast) var(--ease-standard), background-color var(--dur-fade-fast) var(--ease-standard);
+}
+
+.input:hover:not(:disabled) {
+  border-color: var(--border-strong);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.input::placeholder {
+  color: var(--text-subtle);
+}
+
+.deleteButton {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.deleteButton:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.deleteButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.deleteButton:focus-visible {
+  outline: var(--border-w-thick) solid var(--focus-ring);
+  outline-offset: var(--border-w-thick);
+}
+
+.status {
+  min-width: 0;
+}

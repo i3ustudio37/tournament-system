@@ -1,0 +1,12 @@
+.frame {
+  --viewer-gutter: 16px;
+  --viewer-edge: max(var(--viewer-gutter), calc((100vw - 1440px) / 2 + var(--viewer-gutter)));
+  width: 100%; max-width: 1440px; margin-inline: auto;
+  padding-inline: max(var(--viewer-gutter), env(safe-area-inset-left, 0px)) max(var(--viewer-gutter), env(safe-area-inset-right, 0px));
+}
+.content { min-width: 0; container: viewer / inline-size; }
+@media (min-width: 768px) { .frame { --viewer-gutter: 24px; } }
+@media print {
+  .frame { display: block; padding: 0; max-width: none; }
+  .content { container-type: normal; }
+}

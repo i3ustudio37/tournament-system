@@ -1,0 +1,126 @@
+.page {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+  padding: var(--space-6);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: min(100%, 210mm);
+  margin: 0 auto;
+}
+
+.toolbar h1 {
+  margin: 0;
+  font: var(--text-h1);
+  letter-spacing: var(--ls-tight);
+}
+
+.toolbar p {
+  margin: var(--space-1) 0 0;
+  color: var(--text-muted);
+  font: var(--fw-regular) var(--fs-sm)/var(--lh-relaxed) var(--font-sans);
+}
+
+.toolbar .draft {
+  color: var(--text);
+  font-weight: var(--fw-semibold, 600);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.sheet {
+  width: min(100%, 210mm);
+  margin: 0 auto;
+  padding: 18mm 16mm;
+  background: #fff;
+  border: 1px solid var(--border, #ddd);
+  box-sizing: border-box;
+}
+
+@media print {
+  .page {
+    display: block;
+    padding: 0;
+  }
+
+  .sheet {
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+}
+
+.rulesBody {
+  display: flow-root;
+}
+
+.chapterHeading {
+  margin-block: 0;
+  color: var(--text);
+  font: var(--fw-bold) var(--fs-lg)/var(--lh-normal) var(--font-sans);
+  overflow-wrap: anywhere;
+}
+
+.paragraph {
+  margin-block: 0;
+  color: var(--text);
+  font: var(--fs-md)/var(--lh-relaxed) var(--font-sans);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.awardTable {
+  width: 50%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.rulesBody > * + .chapterHeading {
+  margin-block-start: var(--space-4);
+}
+
+.rulesBody > * + .paragraph {
+  margin-block-start: var(--space-1);
+}
+
+.rulesBody > * + :is(.awardTable, .paragraph[data-award]) {
+  margin-block-start: var(--space-2);
+}
+
+.rulesPage[data-print-page] {
+  padding-block: var(--space-8);
+  row-gap: var(--space-3);
+}
+
+/* Measure with the same physical sheet dimensions used during printing. */
+.measurePages {
+  position: absolute;
+}
+
+.measurePages > [data-print-page] {
+  width: var(--print-paper-width);
+  height: var(--print-paper-height);
+}
+
+.measureBudget {
+  height: 100%;
+}

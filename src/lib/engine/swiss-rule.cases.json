@@ -1,0 +1,45 @@
+{
+  "comment": "#67 and #579 Swiss rule strings. TS parseSwissRule and SQL private.stage_tiebreak_config_valid_v1 (Swiss) must agree. Regenerate the pgTAP fragment with: node scripts/pgtap-cases-sql.mjs",
+  "cases": [
+    { "label": "opponent-wins template", "value": "swiss-v1:ow.pd.pf.h2h;self=zero;opp=full", "valid": true },
+    { "label": "chess template", "value": "swiss-v1:owc1.ow.bow.h2h;self=virtual;opp=half", "valid": true },
+    { "label": "two-level template", "value": "swiss-v1:ow.oow.pd.pf.h2h;self=zero;opp=full", "valid": true },
+    { "label": "one criterion", "value": "swiss-v1:prog;self=zero;opp=full", "valid": true },
+    { "label": "h2h alone", "value": "swiss-v1:h2h;self=zero;opp=full", "valid": true },
+    { "label": "six criteria", "value": "swiss-v1:ow.owc1.owm.oow.bow.h2h;self=virtual;opp=none", "valid": true },
+    { "label": "ratio and points", "value": "swiss-v1:pr.pd.pf;self=zero;opp=full", "valid": true },
+    { "label": "non-default byes without opponents", "value": "swiss-v1:pd.pf;self=virtual;opp=none", "valid": true },
+    { "label": "seven criteria", "value": "swiss-v1:ow.owc1.owm.oow.bow.prog.h2h;self=zero;opp=full", "valid": false },
+    { "label": "repeated criterion", "value": "swiss-v1:ow.pd.ow;self=zero;opp=full", "valid": false },
+    { "label": "h2h not last", "value": "swiss-v1:h2h.ow;self=zero;opp=full", "valid": false },
+    { "label": "unknown criterion", "value": "swiss-v1:ow.xyz;self=zero;opp=full", "valid": false },
+    { "label": "no criteria", "value": "swiss-v1:;self=zero;opp=full", "valid": false },
+    { "label": "missing self", "value": "swiss-v1:ow.pd;opp=full", "valid": false },
+    { "label": "missing opp", "value": "swiss-v1:ow.pd;self=zero", "valid": false },
+    { "label": "options swapped", "value": "swiss-v1:ow.pd;opp=full;self=zero", "valid": false },
+    { "label": "unknown self", "value": "swiss-v1:ow;self=one;opp=full", "valid": false },
+    { "label": "unknown opp", "value": "swiss-v1:ow;self=zero;opp=all", "valid": false },
+    { "label": "upper case", "value": "SWISS-V1:ow;self=zero;opp=full", "valid": false },
+    { "label": "upper case code", "value": "swiss-v1:OW;self=zero;opp=full", "valid": false },
+    { "label": "space", "value": "swiss-v1:ow.pd; self=zero;opp=full", "valid": false },
+    { "label": "trailing dot", "value": "swiss-v1:ow.;self=zero;opp=full", "valid": false },
+    { "label": "trailing newline", "value": "swiss-v1:ow;self=zero;opp=full\n", "valid": false },
+    { "label": "wrong version", "value": "swiss-v3:ow;self=zero;opp=full", "valid": false },
+    { "label": "named round-robin rule", "value": "h2h-ratio-v1", "valid": false },
+    { "label": "W1 default", "value": "swiss-v2:ow.oow.pd;self=virtual;opp=full", "valid": true },
+    { "label": "W1 explicit options", "value": "swiss-v2:pr.h2h;self=zero;opp=half", "valid": true },
+    { "label": "W1 invalid h2h position", "value": "swiss-v2:h2h.ow;self=virtual;opp=full", "valid": false },
+    { "label": "W1 repeated criterion", "value": "swiss-v2:ow.ow;self=virtual;opp=full", "valid": false },
+    { "label": "empty", "value": "", "valid": false }
+  ],
+  "byeCases": [
+    {
+      "label": "W1 one 13-point bye",
+      "rule": "swiss-v2:ow.oow.pd;self=virtual;opp=full",
+      "pointsToWin": 13,
+      "teams": ["f6730000-0000-4000-8000-000000000001"],
+      "matches": [{ "roundNo": 1, "teamAId": null, "teamBId": "f6730000-0000-4000-8000-000000000001" }],
+      "expected": { "won": 1, "pf": 13, "pa": 7, "pd": 6, "ow": 1, "oow": 1, "ratio": [13, 7] }
+    }
+  ]
+}

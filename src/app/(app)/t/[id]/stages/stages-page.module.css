@@ -1,0 +1,34 @@
+.page {
+  --confirm-sheet-focus: var(--text);
+  min-width: 0;
+  min-height: 100%;
+  padding: 24px 32px 104px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.page > * {
+  min-width: 0;
+}
+
+.page :focus-visible {
+  outline-color: var(--text);
+}
+
+.page h3,
+.page p {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .page {
+    padding: 16px 16px 88px;
+  }
+}
+
+@media print {
+  .page {
+    padding: 0;
+  }
+}

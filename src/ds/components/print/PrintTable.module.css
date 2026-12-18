@@ -1,0 +1,51 @@
+.block {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.heading {
+  font: var(--fw-bold) var(--fs-lg)/var(--lh-normal) var(--font-sans);
+}
+
+.frame {
+  border: var(--print-border-w-strong) solid var(--text);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.table {
+  width: 100%;
+  border-spacing: 0;
+  table-layout: fixed;
+  color: var(--text);
+  font: var(--fs-md)/var(--lh-normal) var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(td, th) {
+  padding: var(--space-1) var(--space-2);
+  text-align: start;
+}
+
+.table :is(td, th) + :is(td, th) {
+  border-inline-start: var(--border-w) solid var(--text);
+}
+
+.table thead th {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+}
+
+.table thead tr:last-child > :is(td, th) {
+  border-bottom: var(--print-border-w-strong) solid var(--text);
+}
+
+.table tr + tr > :is(td, th),
+.table tbody + tbody tr:first-child > :is(td, th) {
+  border-top: var(--border-w) solid var(--text);
+}
+
+.table tr[data-print-separator] > :is(td, th) {
+  border-top: var(--print-border-w-strong) solid var(--text);
+}

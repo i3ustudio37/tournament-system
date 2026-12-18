@@ -1,0 +1,7 @@
+.row { position: relative; isolation: isolate; }
+.highlight { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: color-mix(in srgb, var(--amber-500) 32%, transparent); --feedback-duration: 1200ms; animation: match-highlight var(--feedback-duration) var(--ease-standard) 0s 1 both; }
+@keyframes match-highlight { 0%, 25% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes match-highlight-reduce { 0%, 71.4% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .highlight { animation: match-highlight-reduce 420ms var(--ease-standard) 0s 1 both !important; }
+}

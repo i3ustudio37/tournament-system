@@ -1,0 +1,12 @@
+.specimen {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: var(--space-6);
+}
+
+@media print {
+  .specimen {
+    max-width: none;
+    padding: 0;
+  }
+}

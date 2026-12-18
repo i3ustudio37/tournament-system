@@ -1,0 +1,18 @@
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  min-width: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  text-align: end;
+}
+.heading > p { margin: 0; overflow-wrap: anywhere; }
+.heading > button { flex: none; }
+/* Keep the dialog's focus host out of the fullscreen ranking's flex layout. */
+.dialogLayer { position: fixed; inset: 0; z-index: 1000; }
+.dialog > div:first-child > button { min-width: var(--control-lg); min-height: var(--control-lg); justify-content: center; align-items: center; }
+.explanations { display: grid; gap: var(--space-3); margin: 0; }
+.explanations dt { font-weight: var(--fw-semibold); }
+.explanations dd { margin: 0; color: var(--text-muted); }

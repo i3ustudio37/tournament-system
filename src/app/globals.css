@@ -1,0 +1,179 @@
+/* App-level styles. Design tokens and the base reset come from the 5071
+   design system (`@/ds/styles.css`), imported before this file in layout.tsx.
+   Only add rules here that are genuinely global to this product. */
+
+body {
+  min-height: 100dvh;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --board-rr-grid-border: var(--border);
+  --board-rr-seed-border: var(--border-strong);
+}
+
+[data-theme="dark"] {
+  --board-rr-grid-border: var(--n-500);
+  --board-rr-seed-border: var(--n-500);
+}
+
+/* Numbers that get compared down a column — scores, standings, times.
+   The design system uses mono for data readouts; this lines up the sans ones
+   too without switching family. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 1c 的白底欄位僅適用淺色；深色保留 DS 的 inset 層次。 */
+[data-theme="light"] body {
+  --surface-inset: var(--surface);
+}
+
+/* Visually hidden, still announced by screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Print-only alternatives stay out of the screen layout. */
+.print-only {
+  display: none !important;
+}
+
+/* SVG nodes keep the scheduled metadata for organizer print output. */
+[data-start-timing-scheduled="hidden"] {
+  display: none;
+}
+
+/* Animate the badge outline or a separate halo, never its text. */
+@keyframes bocce-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 65%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 var(--space-2) color-mix(in srgb, var(--accent) 0%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@keyframes bocce-pulse-info {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--info) 65%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 var(--space-2) color-mix(in srgb, var(--info) 0%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@keyframes bocce-breathe {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 0.45; }
+}
+
+@keyframes bocce-cell {
+  0%, 100% { box-shadow: inset 0 0 0 var(--border-w-thick) transparent; }
+  50% { box-shadow: inset 0 0 0 var(--border-w-thick) var(--accent); }
+}
+
+.bocce-live-pulse {
+  animation: bocce-pulse 2s ease-out infinite;
+}
+
+.bocce-live-pulse-info {
+  animation: bocce-pulse-info 2s ease-out infinite;
+}
+
+/* Apply only to a decorative halo element, separate from the label/line. */
+.bocce-live-breathe {
+  animation: bocce-breathe 2s ease-in-out infinite;
+}
+
+.bocce-live-cell {
+  animation: bocce-cell 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+  }
+
+  .bocce-live-breathe {
+    opacity: 0;
+  }
+}
+
+/* CSS also enforces light output when print events or JavaScript are absent. */
+@media print {
+  html,
+  body {
+    min-height: 0;
+  }
+
+  .print-only[data-print-document] {
+    display: block !important;
+  }
+
+  [data-print-document] [data-print-page-break] {
+    break-after: page;
+  }
+
+  /* Paper is white: below the last printed block the page background would
+     otherwise show as a grey band (#103 X6). */
+  html:has([data-organizer-workspace]),
+  body:has([data-organizer-workspace]) {
+    background: var(--n-0) !important;
+  }
+
+  [data-organizer-workspace] [data-start-timing] {
+    display: none !important;
+  }
+
+  [data-organizer-workspace] [data-start-timing-scheduled] {
+    display: inline !important;
+  }
+
+  :root {
+    color-scheme: light;
+    --bg: var(--n-50);
+    --bg-elevated: var(--n-0);
+    --surface: var(--n-0);
+    --surface-2: var(--n-50);
+    --surface-3: var(--n-100);
+    --surface-inset: var(--surface);
+    --border: color-mix(in srgb, var(--brand-ink) 12%, transparent);
+    --border-strong: color-mix(in srgb, var(--brand-ink) 22%, transparent);
+    --border-accent: var(--crimson-500);
+    --text: var(--brand-ink);
+    --text-muted: var(--n-600);
+    --text-subtle: var(--n-600);
+    --text-inverse: var(--n-0);
+    --accent: var(--crimson-500);
+    --accent-hover: var(--crimson-600);
+    --accent-press: var(--crimson-700);
+    --accent-soft: color-mix(in srgb, var(--brand-crimson) 10%, transparent);
+    --on-accent: var(--n-0);
+    --success: var(--green-600);
+    --warning: var(--amber-700);
+    --danger: var(--crimson-600);
+    --info: var(--steel-600);
+    --focus-ring: color-mix(in srgb, var(--brand-crimson) 35%, transparent);
+    --overlay: color-mix(in srgb, var(--brand-ink) 42%, transparent);
+    --grid-line: color-mix(in srgb, var(--brand-ink) 8%, transparent);
+  }
+}

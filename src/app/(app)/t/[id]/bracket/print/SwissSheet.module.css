@@ -1,0 +1,124 @@
+.rounds {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.roundHeading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.roundHeading > span {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-regular);
+}
+
+.pending > p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.rounds .table :is(th, td) {
+  box-sizing: border-box;
+  height: 32px;
+}
+
+.rounds .table tr[data-print-separator] > :is(td, th) {
+  padding-top: calc(var(--space-1) - (var(--print-border-w-strong) - var(--border-w)));
+}
+
+.rounds .table :is(.matchNo, .time, .court, .score) {
+  padding-inline: calc(var(--space-1) / 2);
+  text-align: center;
+}
+
+.matchNo {
+  width: var(--swiss-match-no-w);
+  font-weight: var(--fw-bold);
+}
+
+.time {
+  width: var(--swiss-time-w);
+  font-weight: var(--fw-bold);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.timeQualifier,
+.timeClock {
+  display: block;
+}
+
+.timeQualifier { font-size: var(--fs-sm); }
+
+/* Two lines plus a strong separator must fit inside the 32px row. */
+.rounds .table tr > .time[data-compact] {
+  padding-block: 0;
+  line-height: 15px;
+}
+
+.time[data-compact] .timeClock { line-height: 13px; }
+
+.time[data-compact]:has(> .timeQualifier + .timeQualifier) .timeQualifier {
+  line-height: 14px;
+}
+
+/* Keep the printed glyphs clear of the rules without changing the line boxes. */
+.time[data-compact] > .timeQualifier:has(+ .timeClock),
+.time[data-compact] > .timeQualifier + .timeQualifier {
+  position: relative;
+  inset-block-start: 1px;
+}
+
+.court {
+  width: var(--swiss-court-w);
+  font-weight: var(--fw-bold);
+}
+
+.score { width: 60px; }
+
+/* 跨組標記放在隊伍 B 欄，將剩餘欄寬留給隊伍 B。 */
+.table thead th:nth-child(4) { width: var(--swiss-team-a-w); }
+
+.rounds .table thead th:is(:nth-child(4), :nth-child(5)),
+.rounds .table td:has(> .team) {
+  padding-inline: 3px;
+}
+
+.groupLabel {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+}
+
+.groupLabel > span:last-child { color: var(--text-muted); }
+
+.team {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+
+.team > :first-child {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cross {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+
+.table [data-winner] { font-weight: var(--fw-bold); }

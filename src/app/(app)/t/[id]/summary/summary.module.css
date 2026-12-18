@@ -1,0 +1,20 @@
+.page { min-width: 0; max-width: var(--container); gap: var(--space-5); padding: var(--space-6); }
+.toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-4); }
+.title { color: var(--text); font: var(--fw-bold) var(--fs-3xl)/var(--lh-tight) var(--font-display); letter-spacing: var(--ls-tight); }
+.page .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); min-width: 0; }
+.stat { min-width: 0; padding: var(--space-5); border: var(--border-w) solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+.statValue { color: var(--text); font: var(--fw-bold) var(--fs-3xl)/var(--lh-tight) var(--font-display); font-variant-numeric: tabular-nums; }
+.statUnit { margin-left: var(--space-1); color: var(--text); font-size: var(--fs-lg); }
+.statLabel { display: block; margin-top: var(--space-2); color: var(--text-muted); font-size: var(--fs-xs); line-height: var(--lh-normal); overflow-wrap: anywhere; }
+.openingHours { margin-top: var(--space-2); color: var(--text-muted); font: var(--fw-regular) var(--fs-xs)/var(--lh-normal) var(--font-mono); }
+.summaryList, .summaryContent { min-width: 0; }
+.page .summaryList { gap: var(--space-4); }
+.summaryContent { padding: var(--space-5); border: var(--border-w) solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+.divisionHeader { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
+.divisionHeader h2 { color: var(--text); font: var(--fw-semibold) var(--fs-lg)/var(--lh-normal) var(--font-sans); text-wrap: pretty; overflow-wrap: anywhere; }
+.divisionCount { color: var(--text-muted); font: var(--fw-regular) var(--fs-xs)/var(--lh-normal) var(--font-mono); }
+.emptyState { padding: var(--space-10); border: var(--border-w) dashed var(--border-strong); border-radius: var(--radius-lg); background: var(--surface); }
+@media (max-width: 40rem) {
+  .page .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .summaryContent { padding: var(--space-4); }
+}

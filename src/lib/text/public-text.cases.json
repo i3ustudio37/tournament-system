@@ -1,0 +1,414 @@
+{
+  "description": "Shared cases for isValidPublicText (src/lib/text/public-text.ts) and private.public_text_valid_v1 (M4). \"valid\" is the verdict on the stored value as given (no trimming). A {\"repeat\",\"times\"} object expands to a repeated string. tsOnly cases are skipped by pgTAP (U+0000 cannot be stored in text).",
+  "cases": [
+    {
+      "label": "ordinary name",
+      "text": "風松君",
+      "max": 40,
+      "valid": true
+    },
+    {
+      "label": "empty string",
+      "text": "",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "Latin name with inner space",
+      "text": "Anna Lee",
+      "max": 40,
+      "valid": true
+    },
+    {
+      "label": "leading space",
+      "text": " 風松君",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "trailing space",
+      "text": "風松君 ",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "leading TAB",
+      "text": "\t風松君",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "trailing TAB",
+      "text": "風松君\t",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "leading LF",
+      "text": "\n風松君",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "trailing LF",
+      "text": "風松君\n",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "leading CR",
+      "text": "\r風松君",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "trailing CR",
+      "text": "風松君\r",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "leading FF",
+      "text": "\f風松君",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "trailing FF",
+      "text": "風松君\f",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "leading VT",
+      "text": "\u000b風松君",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "trailing VT",
+      "text": "風松君\u000b",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "leading U+00A0",
+      "text": "\u00A0風松君",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "trailing U+00A0",
+      "text": "風松君\u00A0",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "leading U+3000",
+      "text": "\u3000風松君",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "trailing U+3000",
+      "text": "風松君\u3000",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "leading U+FEFF",
+      "text": "\uFEFF風松君",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "trailing U+FEFF",
+      "text": "風松君\uFEFF",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "leading U+200B",
+      "text": "\u200B風松君",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "trailing U+200B",
+      "text": "風松君\u200B",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "inner space",
+      "text": "王 小明",
+      "max": 40,
+      "valid": true
+    },
+    {
+      "label": "inner U+00A0",
+      "text": "王\u00A0小明",
+      "max": 40,
+      "valid": true
+    },
+    {
+      "label": "inner U+3000",
+      "text": "王\u3000小明",
+      "max": 40,
+      "valid": true
+    },
+    {
+      "label": "inner U+FEFF",
+      "text": "王\uFEFF小明",
+      "max": 40,
+      "valid": true
+    },
+    {
+      "label": "inner U+200B",
+      "text": "王\u200B小明",
+      "max": 40,
+      "valid": true
+    },
+    {
+      "label": "inner TAB (control)",
+      "text": "王\t小明",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "inner LF (control)",
+      "text": "王\n小明",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "inner CR (control)",
+      "text": "王\r小明",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "inner FF (control)",
+      "text": "王\f小明",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "inner VT (control)",
+      "text": "王\u000b小明",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "U+0000 anywhere (cannot be stored in text; TS only)",
+      "text": "王\u0000小明",
+      "max": 40,
+      "valid": false,
+      "tsOnly": true
+    },
+    {
+      "label": "inner U+0001",
+      "text": "王\u0001小明",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "inner U+0008",
+      "text": "王\b小明",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "inner U+001B",
+      "text": "王\u001b小明",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "inner U+001F",
+      "text": "王\u001f小明",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "inner U+007F",
+      "text": "王\u007F小明",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "bidi control U+202A",
+      "text": "王\u202A小明",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "bidi control U+202B",
+      "text": "王\u202B小明",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "bidi control U+202C",
+      "text": "王\u202C小明",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "bidi control U+202D",
+      "text": "王\u202D小明",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "bidi control U+202E",
+      "text": "王\u202E小明",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "bidi control U+2066",
+      "text": "王\u2066小明",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "bidi control U+2067",
+      "text": "王\u2067小明",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "bidi control U+2068",
+      "text": "王\u2068小明",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "bidi control U+2069",
+      "text": "王\u2069小明",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "leading bidi override U+202E",
+      "text": "\u202E風松君",
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "U+200C ZWNJ inside (not in either set)",
+      "text": "王\u200C小明",
+      "max": 40,
+      "valid": true
+    },
+    {
+      "label": "U+200D ZWJ inside (not in either set)",
+      "text": "王\u200D小明",
+      "max": 40,
+      "valid": true
+    },
+    {
+      "label": "U+0085 NEL inside (C1, not in either set)",
+      "text": "王\u0085小明",
+      "max": 40,
+      "valid": true
+    },
+    {
+      "label": "U+2028 line separator inside (not in either set)",
+      "text": "王\u2028小明",
+      "max": 40,
+      "valid": true
+    },
+    {
+      "label": "combining accent counts as its own code point",
+      "text": "Jose\u0301",
+      "max": 5,
+      "valid": true
+    },
+    {
+      "label": "combining accent pushes past the limit",
+      "text": "Jose\u0301",
+      "max": 4,
+      "valid": false
+    },
+    {
+      "label": "40 ASCII characters",
+      "text": {
+        "repeat": "a",
+        "times": 40
+      },
+      "max": 40,
+      "valid": true
+    },
+    {
+      "label": "41 ASCII characters",
+      "text": {
+        "repeat": "a",
+        "times": 41
+      },
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "40 CJK characters",
+      "text": {
+        "repeat": "王",
+        "times": 40
+      },
+      "max": 40,
+      "valid": true
+    },
+    {
+      "label": "41 CJK characters",
+      "text": {
+        "repeat": "王",
+        "times": 41
+      },
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "40 four-byte characters (U+20000)",
+      "text": {
+        "repeat": "\uD840\uDC00",
+        "times": 40
+      },
+      "max": 40,
+      "valid": true
+    },
+    {
+      "label": "41 four-byte characters (U+20000)",
+      "text": {
+        "repeat": "\uD840\uDC00",
+        "times": 41
+      },
+      "max": 40,
+      "valid": false
+    },
+    {
+      "label": "single character",
+      "text": "王",
+      "max": 40,
+      "valid": true
+    },
+    {
+      "label": "100 four-byte characters, unit limit",
+      "text": {
+        "repeat": "\uD840\uDC00",
+        "times": 100
+      },
+      "max": 100,
+      "valid": true
+    },
+    {
+      "label": "101 characters, unit limit",
+      "text": {
+        "repeat": "協",
+        "times": 101
+      },
+      "max": 100,
+      "valid": false
+    }
+  ]
+}

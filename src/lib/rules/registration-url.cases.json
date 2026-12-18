@@ -1,0 +1,183 @@
+{
+  "description": "Shared cases for isValidRegistrationUrl (src/lib/rules/validate.ts) and private.rules_url_valid_v1 (M8). {\"prefix\",\"repeat\",\"times\"} expands to prefix + repeat * times. Every case must hold in both TS and SQL.",
+  "cases": [
+    {
+      "label": "plain https",
+      "url": "https://example.com",
+      "valid": true
+    },
+    {
+      "label": "path, query and fragment",
+      "url": "https://example.com/signup?x=1&y=2#top",
+      "valid": true
+    },
+    {
+      "label": "non-ASCII path",
+      "url": "https://a.example/\u5831\u540d",
+      "valid": true
+    },
+    {
+      "label": "port",
+      "url": "https://example.com:8443/a",
+      "valid": true
+    },
+    {
+      "label": "500 characters",
+      "url": {
+        "prefix": "https://example.com/",
+        "repeat": "a",
+        "times": 480
+      },
+      "valid": true
+    },
+    {
+      "label": "501 characters",
+      "url": {
+        "prefix": "https://example.com/",
+        "repeat": "a",
+        "times": 481
+      },
+      "valid": false
+    },
+    {
+      "label": "http",
+      "url": "http://example.com",
+      "valid": false
+    },
+    {
+      "label": "javascript",
+      "url": "javascript:alert(1)",
+      "valid": false
+    },
+    {
+      "label": "uppercase scheme",
+      "url": "HTTPS://example.com",
+      "valid": false
+    },
+    {
+      "label": "no host",
+      "url": "https://",
+      "valid": false
+    },
+    {
+      "label": "host is only a path",
+      "url": "https:///path",
+      "valid": false
+    },
+    {
+      "label": "userinfo",
+      "url": "https://a@b.example/",
+      "valid": false
+    },
+    {
+      "label": "userinfo with password",
+      "url": "https://user:pw@b.example/",
+      "valid": false
+    },
+    {
+      "label": "backslash before @",
+      "url": "https://example.com\\@evil.example/",
+      "valid": false
+    },
+    {
+      "label": "space",
+      "url": "https://example.com/a b",
+      "valid": false
+    },
+    {
+      "label": "tab",
+      "url": "https://example.com/a\tb",
+      "valid": false
+    },
+    {
+      "label": "newline",
+      "url": "https://example.com/a\nb",
+      "valid": false
+    },
+    {
+      "label": "NBSP",
+      "url": "https://example.com/a\u00a0b",
+      "valid": false
+    },
+    {
+      "label": "ideographic space",
+      "url": "https://example.com/a\u3000b",
+      "valid": false
+    },
+    {
+      "label": "less-than",
+      "url": "https://example.com/<x>",
+      "valid": false
+    },
+    {
+      "label": "double quote",
+      "url": "https://example.com/\"x",
+      "valid": false
+    },
+    {
+      "label": "single quote",
+      "url": "https://example.com/'x",
+      "valid": false
+    },
+    {
+      "label": "backtick",
+      "url": "https://example.com/`x",
+      "valid": false
+    },
+    {
+      "label": "RLO U+202E",
+      "url": "https://a.example/\u202ex",
+      "valid": false
+    },
+    {
+      "label": "ZWSP U+200B",
+      "url": "https://a.example/\u200bx",
+      "valid": false
+    },
+    {
+      "label": "ALM U+061C",
+      "url": "https://a.example/\u061cx",
+      "valid": false
+    },
+    {
+      "label": "LRM U+200E",
+      "url": "https://a.example/\u200ex",
+      "valid": false
+    },
+    {
+      "label": "RLM U+200F",
+      "url": "https://a.example/\u200fx",
+      "valid": false
+    },
+    {
+      "label": "LRE U+202A",
+      "url": "https://a.example/\u202ax",
+      "valid": false
+    },
+    {
+      "label": "word joiner U+2060",
+      "url": "https://a.example/\u2060x",
+      "valid": false
+    },
+    {
+      "label": "RLI U+2067",
+      "url": "https://a.example/\u2067x",
+      "valid": false
+    },
+    {
+      "label": "PDI U+2069",
+      "url": "https://a.example/\u2069x",
+      "valid": false
+    },
+    {
+      "label": "BOM U+FEFF",
+      "url": "https://a.example/\ufeffx",
+      "valid": false
+    },
+    {
+      "label": "DEL",
+      "url": "https://example.com/\u007fx",
+      "valid": false
+    }
+  ]
+}

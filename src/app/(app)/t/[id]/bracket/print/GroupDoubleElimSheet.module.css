@@ -1,0 +1,115 @@
+.page[data-print-page] {
+  row-gap: var(--space-2);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  width: 1027px;
+}
+
+.grid[data-columns="2"] {
+  grid-template-columns: repeat(2, 494px);
+  justify-content: space-between;
+}
+
+.group { position: relative; }
+
+.diagram {
+  position: absolute;
+  transform-origin: top left;
+}
+
+.groupHeader {
+  position: relative;
+  height: 24px;
+  border-bottom: var(--border-w) solid var(--text);
+}
+
+.groupHeader h3 {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  line-height: 1.2;
+}
+
+.groupHeader > .heading { top: 5px; }
+.groupHeader > .heading:first-of-type {
+  padding-left: var(--space-12);
+}
+
+.heading {
+  position: absolute;
+  width: 150px;
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-semibold);
+  line-height: 1.2;
+}
+
+.paths {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--text);
+  stroke-width: var(--border-w);
+}
+
+.match,
+.place {
+  position: absolute;
+  width: 150px;
+}
+
+.match .matchBox {
+  font-size: var(--fs-xs);
+  background: var(--n-0);
+}
+
+.matchBox > :first-child { display: none; }
+
+.metadata,
+.source {
+  position: absolute;
+  inset-inline: 0;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--fs-3xs);
+  font-weight: var(--fw-regular);
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.metadata { top: -15px; }
+.source { top: calc(100% + 2px); }
+
+.diagram .place {
+  display: block;
+  height: 34px;
+  padding-block: 0;
+  background: var(--n-0);
+  font-size: var(--fs-xs);
+  line-height: 26px;
+}
+
+.place .metadata { top: -19px; left: -4px; }
+.place > strong { display: block; }
+
+@media print {
+  .page[data-print-page] {
+    padding-block: var(--space-8);
+  }
+
+  .grid {
+    zoom: 0.875;
+    margin-inline: auto;
+  }
+
+  /* Give continuation diagrams clearance below the group heading rule. */
+  .page[data-print-continuation] .diagram > :not(.groupHeader) {
+    translate: 0 var(--space-1);
+  }
+}

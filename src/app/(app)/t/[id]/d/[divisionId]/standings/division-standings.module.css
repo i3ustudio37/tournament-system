@@ -1,0 +1,50 @@
+/* Keeps organizer division standings centered at 1200px (--container), matching layout.module.css regardless of CSS chunk order. */
+.divisionStandings.divisionStandings {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+}
+
+.divisionStandings :global(.standings-block) > h4 {
+  overflow-wrap: anywhere;
+}
+
+@media screen {
+  .divisionStandings {
+    container: organizer-standings / inline-size;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tableGrid {
+    container: organizer-standings-table / inline-size;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* 768px table + two borders + 16px gap + 320px advancement panel. */
+  @container organizer-standings (width < 1106px) {
+    .divisionStandings .stageLayout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stageLayout > aside {
+      position: static;
+    }
+  }
+
+  @container organizer-standings-table (width < 960px) {
+    .tableGrid :global(.data-table) [data-team-id] {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  @container organizer-standings-table (width < 768px) {
+    .tableGrid :global(.data-table) :is(th, td) {
+      padding-inline: var(--space-2) !important;
+    }
+
+    .tableGrid :global(.data-table) th {
+      white-space: normal !important;
+    }
+  }
+}

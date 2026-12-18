@@ -1,0 +1,36 @@
+.anchor {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+}
+
+.panel {
+  position: absolute;
+  z-index: 10;
+  inset-block-start: calc(100% + var(--space-1));
+  inset-inline-start: 50%;
+  box-sizing: border-box;
+  inline-size: min(calc(var(--space-32) * 3), 80vw);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-surface-lg);
+  color: var(--text);
+  font: var(--fw-regular) var(--fs-xs)/var(--lh-relaxed) var(--font-sans);
+  white-space: normal;
+  letter-spacing: normal;
+  cursor: auto;
+}
+
+.panel:focus {
+  outline: none;
+}
+
+.panel > p {
+  margin: 0;
+}
+
+.panel > p + p {
+  margin-block-start: var(--space-2);
+}

@@ -1,0 +1,21 @@
+@media screen {
+  .edges { position: sticky; top: var(--phone-header-offset); z-index: 20; flex-shrink: 0; min-width: 0; margin-inline: calc(-1 * var(--space-4)); border-bottom: var(--border-w) solid var(--phone-filter-border); background: var(--bg); transition: none; }
+  .edges [data-edge-hint] { position: relative; top: auto; z-index: auto; margin: 0; border-bottom: 0; }
+  .fade { position: absolute; inset-block: 0; right: 0; width: var(--space-10); pointer-events: none; background: linear-gradient(to right, transparent, var(--bg)); }
+}
+@media screen and (width < 40rem) {
+  /* 畫板 hdr 的 10px 尾距，加上 dchips 的 4px，Chip 到細線共 14px。 */
+  .edges { padding-bottom: calc(var(--space-2) + var(--border-w-thick)); border-bottom: var(--capsule-hairline) solid var(--border); }
+  .edges [data-edge-hint] { padding-block: var(--space-1); }
+}
+@media (prefers-reduced-motion: reduce) { .edges { transition: none; } }
+
+@media screen {
+  .edges { display: flex; align-items: center; border-bottom: var(--border-w) solid var(--phone-filter-border); }
+  .edges > [data-edge-hint] { flex: 1 1 auto; min-width: 0; }
+  .scrollArea { position: relative; flex: 1; min-width: 0; }
+  .scrollArea > [data-edge-hint] { margin: 0; border: 0; top: auto; padding-inline: var(--space-4); position: relative; }
+  .fixed { position: relative; flex: none; z-index: 1; padding-left: var(--space-4); }
+  .edges[data-pinned] .scrollArea > [data-edge-hint] { padding-left: var(--space-2); }
+  .leading { position: absolute; inset: 0 auto 0 0; width: var(--space-6); pointer-events: none; background: linear-gradient(to right, var(--bg), transparent); }
+}

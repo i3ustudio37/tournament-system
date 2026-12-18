@@ -1,0 +1,10 @@
+@media print {
+  @page qr-poster {
+    size: 210mm 297mm;
+    margin: 0;
+  }
+
+  html, body { background: #fff !important; }
+  body:has([data-poster-page]) footer { display: none !important; }
+  [data-poster-page] .no-print { display: none !important; }
+}

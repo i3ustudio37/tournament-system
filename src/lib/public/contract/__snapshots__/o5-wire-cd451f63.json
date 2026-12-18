@@ -1,0 +1,4011 @@
+{
+  "contractVersion": 1,
+  "readAt": "2026-12-12T02:35:00.000Z",
+  "timeZone": "Asia/Taipei",
+  "tournament": {
+    "code": "starfield-o5",
+    "id": "7a1f0c1e-0000-4000-8000-000000000001",
+    "name": "星芽盃 · O5 驗收",
+    "venue": "河濱滾球場",
+    "units": {
+      "supervisor": [
+        "雲月運動推廣處"
+      ],
+      "sponsor": [
+        "E 公司"
+      ]
+    }
+  },
+  "schedule": {
+    "days": [
+      {
+        "id": "day-1",
+        "date": "2026-12-12",
+        "dayOrder": 1,
+        "startMinute": 540,
+        "endMinute": 1080,
+        "breaks": [
+          {
+            "startMinute": 720,
+            "durationMinutes": 60,
+            "label": "午休"
+          }
+        ]
+      }
+    ],
+    "courts": [
+      {
+        "id": "court-1",
+        "courtNo": 1,
+        "name": "中央球場"
+      },
+      {
+        "id": "court-2",
+        "courtNo": 2,
+        "name": null
+      }
+    ],
+    "divisions": [
+      {
+        "id": "div-1",
+        "divisionOrder": 1,
+        "name": "公開組",
+        "courtNos": [
+          1,
+          2
+        ],
+        "dayIndexes": [
+          0
+        ],
+        "dayWindows": [
+          {
+            "eventDayId": "day-1",
+            "startMinute": null,
+            "endMinute": null
+          }
+        ],
+        "teamCap": 16,
+        "playFormat": "custom",
+        "playFormatCustom": "混合 3 對 3",
+        "targetDistance": {
+          "min": 6,
+          "max": 10
+        }
+      },
+      {
+        "id": "div-u13",
+        "divisionOrder": 2,
+        "name": "U13",
+        "courtNos": [
+          1,
+          2
+        ],
+        "dayIndexes": [
+          0
+        ],
+        "dayWindows": [
+          {
+            "eventDayId": "day-1",
+            "startMinute": null,
+            "endMinute": null
+          }
+        ],
+        "teamCap": 16,
+        "playFormat": "custom",
+        "playFormatCustom": "混合 3 對 3",
+        "targetDistance": {
+          "min": 6,
+          "max": 10
+        }
+      },
+      {
+        "id": "div-cycles",
+        "divisionOrder": 3,
+        "name": "雙循環組",
+        "courtNos": [
+          1,
+          2
+        ],
+        "dayIndexes": [
+          0
+        ],
+        "dayWindows": [
+          {
+            "eventDayId": "day-1",
+            "startMinute": null,
+            "endMinute": null
+          }
+        ],
+        "teamCap": 16,
+        "playFormat": "custom",
+        "playFormatCustom": "混合 3 對 3",
+        "targetDistance": {
+          "min": 6,
+          "max": 10
+        }
+      },
+      {
+        "id": "div-de",
+        "divisionOrder": 4,
+        "name": "雙敗組",
+        "courtNos": [
+          1,
+          2
+        ],
+        "dayIndexes": [
+          0
+        ],
+        "dayWindows": [
+          {
+            "eventDayId": "day-1",
+            "startMinute": null,
+            "endMinute": null
+          }
+        ],
+        "teamCap": 16,
+        "playFormat": "custom",
+        "playFormatCustom": "混合 3 對 3",
+        "targetDistance": {
+          "min": 6,
+          "max": 10
+        }
+      },
+      {
+        "id": "div-gde",
+        "divisionOrder": 5,
+        "name": "分組雙敗組",
+        "courtNos": [
+          1,
+          2
+        ],
+        "dayIndexes": [
+          0
+        ],
+        "dayWindows": [
+          {
+            "eventDayId": "day-1",
+            "startMinute": null,
+            "endMinute": null
+          }
+        ],
+        "teamCap": 16,
+        "playFormat": "custom",
+        "playFormatCustom": "混合 3 對 3",
+        "targetDistance": {
+          "min": 6,
+          "max": 10
+        }
+      }
+    ]
+  },
+  "teams": [
+    {
+      "id": "team-1",
+      "divisionId": "div-1",
+      "name": "公開隊 1",
+      "org": "雲杏市滾球協會",
+      "seed": 1,
+      "teamNo": 1,
+      "staff": {
+        "leader": "風杏君",
+        "manager": null,
+        "coach": "風雲君",
+        "members": [
+          "張一",
+          "林三"
+        ]
+      }
+    },
+    {
+      "id": "team-2",
+      "divisionId": "div-1",
+      "name": "公開隊 2",
+      "org": "雲杏市滾球協會",
+      "seed": 2,
+      "teamNo": 2,
+      "staff": {
+        "leader": "風杏君",
+        "manager": null,
+        "coach": "風雲君",
+        "members": [
+          "張一",
+          "林三"
+        ]
+      }
+    },
+    {
+      "id": "team-3",
+      "divisionId": "div-1",
+      "name": "公開隊 3",
+      "org": "雲杏市滾球協會",
+      "seed": 3,
+      "teamNo": 3,
+      "staff": {
+        "leader": "風杏君",
+        "manager": null,
+        "coach": "風雲君",
+        "members": [
+          "張一",
+          "林三"
+        ]
+      }
+    },
+    {
+      "id": "team-4",
+      "divisionId": "div-1",
+      "name": "公開隊 4",
+      "org": "雲杏市滾球協會",
+      "seed": 4,
+      "teamNo": 4,
+      "staff": {
+        "leader": "風杏君",
+        "manager": null,
+        "coach": "風雲君",
+        "members": [
+          "張一",
+          "林三"
+        ]
+      }
+    },
+    {
+      "id": "team-5",
+      "divisionId": "div-1",
+      "name": "公開隊 5",
+      "org": "雲杏市滾球協會",
+      "seed": 5,
+      "teamNo": 5,
+      "staff": {
+        "leader": "風杏君",
+        "manager": null,
+        "coach": "風雲君",
+        "members": [
+          "張一",
+          "林三"
+        ]
+      }
+    },
+    {
+      "id": "team-6",
+      "divisionId": "div-1",
+      "name": "公開隊 6",
+      "org": "雲杏市滾球協會",
+      "seed": 6,
+      "teamNo": 6,
+      "staff": {
+        "leader": "風杏君",
+        "manager": null,
+        "coach": "風雲君",
+        "members": [
+          "張一",
+          "林三"
+        ]
+      }
+    },
+    {
+      "id": "team-7",
+      "divisionId": "div-1",
+      "name": "公開隊 7",
+      "org": "雲杏市滾球協會",
+      "seed": 7,
+      "teamNo": 7,
+      "staff": {
+        "leader": "風杏君",
+        "manager": null,
+        "coach": "風雲君",
+        "members": [
+          "張一",
+          "林三"
+        ]
+      }
+    },
+    {
+      "id": "team-8",
+      "divisionId": "div-1",
+      "name": "公開隊 8",
+      "org": "雲杏市滾球協會",
+      "seed": 8,
+      "teamNo": 8,
+      "staff": {
+        "leader": "風杏君",
+        "manager": null,
+        "coach": "風雲君",
+        "members": [
+          "張一",
+          "林三"
+        ]
+      }
+    },
+    {
+      "id": "team-9",
+      "divisionId": "div-1",
+      "name": "公開隊 9",
+      "org": "雲杏市滾球協會",
+      "seed": 9,
+      "teamNo": 9,
+      "staff": {
+        "leader": "風杏君",
+        "manager": null,
+        "coach": "風雲君",
+        "members": [
+          "張一",
+          "林三"
+        ]
+      }
+    },
+    {
+      "id": "team-10",
+      "divisionId": "div-1",
+      "name": "公開隊 10",
+      "org": "雲杏市滾球協會",
+      "seed": 10,
+      "teamNo": 10,
+      "staff": {
+        "leader": "風杏君",
+        "manager": null,
+        "coach": "風雲君",
+        "members": [
+          "張一",
+          "林三"
+        ]
+      }
+    },
+    {
+      "id": "team-11",
+      "divisionId": "div-1",
+      "name": "公開隊 11",
+      "org": "雲杏市滾球協會",
+      "seed": 11,
+      "teamNo": 11,
+      "staff": {
+        "leader": "風杏君",
+        "manager": null,
+        "coach": "風雲君",
+        "members": [
+          "張一",
+          "林三"
+        ]
+      }
+    },
+    {
+      "id": "team-12",
+      "divisionId": "div-1",
+      "name": "公開隊 12",
+      "org": "雲杏市滾球協會",
+      "seed": 12,
+      "teamNo": 12,
+      "staff": {
+        "leader": "風杏君",
+        "manager": null,
+        "coach": "風雲君",
+        "members": [
+          "張一",
+          "林三"
+        ]
+      }
+    },
+    {
+      "id": "team-13",
+      "divisionId": "div-1",
+      "name": "公開隊 13",
+      "org": "雲杏市滾球協會",
+      "seed": 13,
+      "teamNo": 13,
+      "staff": {
+        "leader": "風杏君",
+        "manager": null,
+        "coach": "風雲君",
+        "members": [
+          "張一",
+          "林三"
+        ]
+      }
+    },
+    {
+      "id": "team-14",
+      "divisionId": "div-1",
+      "name": "公開隊 14",
+      "org": "雲杏市滾球協會",
+      "seed": 14,
+      "teamNo": 14,
+      "staff": {
+        "leader": "風杏君",
+        "manager": null,
+        "coach": "風雲君",
+        "members": [
+          "張一",
+          "林三"
+        ]
+      }
+    },
+    {
+      "id": "team-15",
+      "divisionId": "div-1",
+      "name": "公開隊 15",
+      "org": "雲杏市滾球協會",
+      "seed": 15,
+      "teamNo": 15,
+      "staff": {
+        "leader": "風杏君",
+        "manager": null,
+        "coach": "風雲君",
+        "members": [
+          "張一",
+          "林三"
+        ]
+      }
+    },
+    {
+      "id": "stage-u13-1",
+      "divisionId": "div-u13",
+      "name": "循環賽 1 隊",
+      "org": "雲杏市滾球協會",
+      "seed": 1,
+      "teamNo": 1,
+      "staff": {
+        "leader": "風杏君",
+        "manager": null,
+        "coach": "風雲君",
+        "members": [
+          "張一",
+          "林三"
+        ]
+      }
+    },
+    {
+      "id": "stage-u13-2",
+      "divisionId": "div-u13",
+      "name": "循環賽 2 隊",
+      "org": "雲杏市滾球協會",
+      "seed": 2,
+      "teamNo": 2,
+      "staff": {
+        "leader": "風杏君",
+        "manager": null,
+        "coach": "風雲君",
+        "members": [
+          "張一",
+          "林三"
+        ]
+      }
+    },
+    {
+      "id": "stage-u13-3",
+      "divisionId": "div-u13",
+      "name": "循環賽 3 隊",
+      "org": "雲杏市滾球協會",
+      "seed": 3,
+      "teamNo": 3,
+      "staff": {
+        "leader": "風杏君",
+        "manager": null,
+        "coach": "風雲君",
+        "members": [
+          "張一",
+          "林三"
+        ]
+      }
+    },
+    {
+      "id": "stage-u13-4",
+      "divisionId": "div-u13",
+      "name": "循環賽 4 隊",
+      "org": "雲杏市滾球協會",
+      "seed": 4,
+      "teamNo": 4,
+      "staff": {
+        "leader": "風杏君",
+        "manager": null,
+        "coach": "風雲君",
+        "members": [
+          "張一",
+          "林三"
+        ]
+      }
+    },
+    {
+      "id": "stage-cycles-1",
+      "divisionId": "div-cycles",
+      "name": "分組循環 1 隊",
+      "org": "雲杏市滾球協會",
+      "seed": 1,
+      "teamNo": 1,
+      "staff": {
+        "leader": "風杏君",
+        "manager": null,
+        "coach": "風雲君",
+        "members": [
+          "張一",
+          "林三"
+        ]
+      }
+    },
+    {
+      "id": "stage-cycles-2",
+      "divisionId": "div-cycles",
+      "name": "分組循環 2 隊",
+      "org": "雲杏市滾球協會",
+      "seed": 2,
+      "teamNo": 2,
+      "staff": {
+        "leader": "風杏君",
+        "manager": null,
+        "coach": "風雲君",
+        "members": [
+          "張一",
+          "林三"
+        ]
+      }
+    },
+    {
+      "id": "stage-cycles-3",
+      "divisionId": "div-cycles",
+      "name": "分組循環 3 隊",
+      "org": "雲杏市滾球協會",
+      "seed": 3,
+      "teamNo": 3,
+      "staff": {
+        "leader": "風杏君",
+        "manager": null,
+        "coach": "風雲君",
+        "members": [
+          "張一",
+          "林三"
+        ]
+      }
+    },
+    {
+      "id": "stage-cycles-4",
+      "divisionId": "div-cycles",
+      "name": "分組循環 4 隊",
+      "org": "雲杏市滾球協會",
+      "seed": 4,
+      "teamNo": 4,
+      "staff": {
+        "leader": "風杏君",
+        "manager": null,
+        "coach": "風雲君",
+        "members": [
+          "張一",
+          "林三"
+        ]
+      }
+    },
+    {
+      "id": "div-de-team-1",
+      "divisionId": "div-de",
+      "name": "雙敗組 1 號",
+      "org": null,
+      "seed": 1,
+      "teamNo": 1,
+      "staff": {
+        "leader": null,
+        "manager": null,
+        "coach": null,
+        "members": []
+      }
+    },
+    {
+      "id": "div-de-team-2",
+      "divisionId": "div-de",
+      "name": "雙敗組 2 號",
+      "org": null,
+      "seed": 2,
+      "teamNo": 2,
+      "staff": {
+        "leader": null,
+        "manager": null,
+        "coach": null,
+        "members": []
+      }
+    },
+    {
+      "id": "div-de-team-3",
+      "divisionId": "div-de",
+      "name": "雙敗組 3 號",
+      "org": null,
+      "seed": 3,
+      "teamNo": 3,
+      "staff": {
+        "leader": null,
+        "manager": null,
+        "coach": null,
+        "members": []
+      }
+    },
+    {
+      "id": "div-de-team-4",
+      "divisionId": "div-de",
+      "name": "雙敗組 4 號",
+      "org": null,
+      "seed": 4,
+      "teamNo": 4,
+      "staff": {
+        "leader": null,
+        "manager": null,
+        "coach": null,
+        "members": []
+      }
+    },
+    {
+      "id": "div-gde-team-1",
+      "divisionId": "div-gde",
+      "name": "分組雙敗組 1 號",
+      "org": null,
+      "seed": 1,
+      "teamNo": 1,
+      "staff": {
+        "leader": null,
+        "manager": null,
+        "coach": null,
+        "members": []
+      }
+    },
+    {
+      "id": "div-gde-team-2",
+      "divisionId": "div-gde",
+      "name": "分組雙敗組 2 號",
+      "org": null,
+      "seed": 2,
+      "teamNo": 2,
+      "staff": {
+        "leader": null,
+        "manager": null,
+        "coach": null,
+        "members": []
+      }
+    },
+    {
+      "id": "div-gde-team-3",
+      "divisionId": "div-gde",
+      "name": "分組雙敗組 3 號",
+      "org": null,
+      "seed": 3,
+      "teamNo": 3,
+      "staff": {
+        "leader": null,
+        "manager": null,
+        "coach": null,
+        "members": []
+      }
+    },
+    {
+      "id": "div-gde-team-4",
+      "divisionId": "div-gde",
+      "name": "分組雙敗組 4 號",
+      "org": null,
+      "seed": 4,
+      "teamNo": 4,
+      "staff": {
+        "leader": null,
+        "manager": null,
+        "coach": null,
+        "members": []
+      }
+    },
+    {
+      "id": "div-gde-team-5",
+      "divisionId": "div-gde",
+      "name": "分組雙敗組 5 號",
+      "org": null,
+      "seed": 5,
+      "teamNo": 5,
+      "staff": {
+        "leader": null,
+        "manager": null,
+        "coach": null,
+        "members": []
+      }
+    },
+    {
+      "id": "div-gde-team-6",
+      "divisionId": "div-gde",
+      "name": "分組雙敗組 6 號",
+      "org": null,
+      "seed": 6,
+      "teamNo": 6,
+      "staff": {
+        "leader": null,
+        "manager": null,
+        "coach": null,
+        "members": []
+      }
+    },
+    {
+      "id": "div-gde-team-7",
+      "divisionId": "div-gde",
+      "name": "分組雙敗組 7 號",
+      "org": null,
+      "seed": 7,
+      "teamNo": 7,
+      "staff": {
+        "leader": null,
+        "manager": null,
+        "coach": null,
+        "members": []
+      }
+    },
+    {
+      "id": "div-gde-team-8",
+      "divisionId": "div-gde",
+      "name": "分組雙敗組 8 號",
+      "org": null,
+      "seed": 8,
+      "teamNo": 8,
+      "staff": {
+        "leader": null,
+        "manager": null,
+        "coach": null,
+        "members": []
+      }
+    },
+    {
+      "id": "div-gde-team-9",
+      "divisionId": "div-gde",
+      "name": "分組雙敗組 9 號",
+      "org": null,
+      "seed": 9,
+      "teamNo": 9,
+      "staff": {
+        "leader": null,
+        "manager": null,
+        "coach": null,
+        "members": []
+      }
+    },
+    {
+      "id": "div-gde-team-10",
+      "divisionId": "div-gde",
+      "name": "分組雙敗組 10 號",
+      "org": null,
+      "seed": 10,
+      "teamNo": 10,
+      "staff": {
+        "leader": null,
+        "manager": null,
+        "coach": null,
+        "members": []
+      }
+    },
+    {
+      "id": "div-gde-team-11",
+      "divisionId": "div-gde",
+      "name": "分組雙敗組 11 號",
+      "org": null,
+      "seed": 11,
+      "teamNo": 11,
+      "staff": {
+        "leader": null,
+        "manager": null,
+        "coach": null,
+        "members": []
+      }
+    },
+    {
+      "id": "div-gde-team-12",
+      "divisionId": "div-gde",
+      "name": "分組雙敗組 12 號",
+      "org": null,
+      "seed": 12,
+      "teamNo": 12,
+      "staff": {
+        "leader": null,
+        "manager": null,
+        "coach": null,
+        "members": []
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "stage-sw1",
+      "divisionId": "div-1",
+      "stageOrder": 1,
+      "name": "瑞士預賽",
+      "format": "swiss",
+      "formatLabel": "瑞士制",
+      "status": "active",
+      "progress": "in_progress"
+    },
+    {
+      "id": "stage-ko",
+      "divisionId": "div-1",
+      "stageOrder": 2,
+      "name": "淘汰賽",
+      "format": "single_elim",
+      "formatLabel": "單敗淘汰",
+      "status": "draft",
+      "progress": "not_started"
+    },
+    {
+      "id": "stage-u13",
+      "divisionId": "div-u13",
+      "stageOrder": 1,
+      "name": "循環賽",
+      "format": "round_robin",
+      "formatLabel": "分組循環",
+      "status": "active",
+      "progress": "not_started"
+    },
+    {
+      "id": "stage-cycles",
+      "divisionId": "div-cycles",
+      "stageOrder": 1,
+      "name": "分組循環",
+      "format": "round_robin",
+      "formatLabel": "分組循環",
+      "status": "active",
+      "progress": "not_started",
+      "cycles": 2
+    },
+    {
+      "id": "stage-de",
+      "divisionId": "div-de",
+      "stageOrder": 1,
+      "name": "雙敗淘汰",
+      "format": "double_elim",
+      "formatLabel": "雙敗淘汰",
+      "status": "active",
+      "progress": "in_progress"
+    },
+    {
+      "id": "stage-gde",
+      "divisionId": "div-gde",
+      "stageOrder": 1,
+      "name": "分組雙敗",
+      "format": "group_double_elim",
+      "formatLabel": "分組雙敗淘汰",
+      "status": "active",
+      "progress": "in_progress"
+    }
+  ],
+  "matches": [
+    {
+      "id": "m-stage-sw1-swiss:r1:m1",
+      "stageId": "stage-sw1",
+      "matchKey": "swiss:r1:m1",
+      "label": "第 1 輪 第 1 場",
+      "roundNo": 1,
+      "groupNo": null,
+      "matchNo": 1,
+      "courtNo": 1,
+      "teamAId": "team-1",
+      "teamBId": "team-2",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": 13,
+      "scoreB": 5,
+      "scheduledAt": "2026-12-12T01:00:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": "2026-12-12T01:00:00.000Z",
+      "conditional": false,
+      "status": "done",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": null
+    },
+    {
+      "id": "m-stage-sw1-swiss:r1:m2",
+      "stageId": "stage-sw1",
+      "matchKey": "swiss:r1:m2",
+      "label": "第 1 輪 第 2 場",
+      "roundNo": 1,
+      "groupNo": null,
+      "matchNo": 2,
+      "courtNo": 2,
+      "teamAId": "team-3",
+      "teamBId": "team-4",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": 13,
+      "scoreB": 7,
+      "scheduledAt": "2026-12-12T01:00:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": "2026-12-12T01:00:00.000Z",
+      "conditional": false,
+      "status": "done",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": null
+    },
+    {
+      "id": "m-stage-sw1-swiss:r1:m3",
+      "stageId": "stage-sw1",
+      "matchKey": "swiss:r1:m3",
+      "label": "第 1 輪 第 3 場",
+      "roundNo": 1,
+      "groupNo": null,
+      "matchNo": null,
+      "courtNo": null,
+      "teamAId": "team-5",
+      "teamBId": null,
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": null,
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": true,
+      "reserved": false,
+      "voided": false,
+      "bracket": null
+    },
+    {
+      "id": "m-stage-sw1-swiss:r2:m1",
+      "stageId": "stage-sw1",
+      "matchKey": "swiss:r2:m1",
+      "label": "第 2 輪 第 1 場",
+      "roundNo": 2,
+      "groupNo": null,
+      "matchNo": 4,
+      "courtNo": 2,
+      "teamAId": "team-1",
+      "teamBId": "team-3",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": 13,
+      "scoreB": 10,
+      "scheduledAt": "2026-12-12T01:45:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": "2026-12-12T01:45:00.000Z",
+      "conditional": false,
+      "status": "done",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": null
+    },
+    {
+      "id": "m-stage-sw1-swiss:r2:m2",
+      "stageId": "stage-sw1",
+      "matchKey": "swiss:r2:m2",
+      "label": "第 2 輪 第 2 場",
+      "roundNo": 2,
+      "groupNo": null,
+      "matchNo": 5,
+      "courtNo": 1,
+      "teamAId": "team-5",
+      "teamBId": "team-2",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": 13,
+      "scoreB": 9,
+      "scheduledAt": "2026-12-12T01:45:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": "2026-12-12T01:45:00.000Z",
+      "conditional": false,
+      "status": "done",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": null
+    },
+    {
+      "id": "m-stage-sw1-swiss:r2:m3",
+      "stageId": "stage-sw1",
+      "matchKey": "swiss:r2:m3",
+      "label": "第 2 輪 第 3 場",
+      "roundNo": 2,
+      "groupNo": null,
+      "matchNo": null,
+      "courtNo": null,
+      "teamAId": "team-4",
+      "teamBId": null,
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": null,
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": true,
+      "reserved": false,
+      "voided": false,
+      "bracket": null
+    },
+    {
+      "id": "m-stage-sw1-swiss:r3:m1",
+      "stageId": "stage-sw1",
+      "matchKey": "swiss:r3:m1",
+      "label": "第 3 輪 第 1 場",
+      "roundNo": 3,
+      "groupNo": null,
+      "matchNo": 7,
+      "courtNo": 1,
+      "teamAId": "team-1",
+      "teamBId": "team-4",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T02:30:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": "2026-12-12T02:30:00.000Z",
+      "conditional": false,
+      "status": "playing",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": null
+    },
+    {
+      "id": "m-stage-sw1-swiss:r3:m2",
+      "stageId": "stage-sw1",
+      "matchKey": "swiss:r3:m2",
+      "label": "第 3 輪 第 2 場",
+      "roundNo": 3,
+      "groupNo": null,
+      "matchNo": 8,
+      "courtNo": 2,
+      "teamAId": "team-3",
+      "teamBId": "team-5",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": 13,
+      "scoreB": 12,
+      "scheduledAt": "2026-12-12T02:30:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": "2026-12-12T02:30:00.000Z",
+      "conditional": false,
+      "status": "done",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": null
+    },
+    {
+      "id": "m-stage-sw1-swiss:r3:m3",
+      "stageId": "stage-sw1",
+      "matchKey": "swiss:r3:m3",
+      "label": "第 3 輪 第 3 場",
+      "roundNo": 3,
+      "groupNo": null,
+      "matchNo": null,
+      "courtNo": null,
+      "teamAId": "team-2",
+      "teamBId": null,
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": null,
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": true,
+      "reserved": false,
+      "voided": false,
+      "bracket": null
+    },
+    {
+      "id": "stage-ko/se:r1:m1",
+      "stageId": "stage-ko",
+      "matchKey": "se:r1:m1",
+      "label": "第 1 輪 第 1 場",
+      "roundNo": 1,
+      "groupNo": null,
+      "matchNo": null,
+      "courtNo": null,
+      "teamAId": "team-1",
+      "teamBId": null,
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": null,
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": true,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "winners",
+        "round": 1,
+        "index": 1,
+        "group": null,
+        "roundLabel": "16 強",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "stage-ko/se:r1:m2",
+      "stageId": "stage-ko",
+      "matchKey": "se:r1:m2",
+      "label": "第 1 輪 第 2 場",
+      "roundNo": 1,
+      "groupNo": null,
+      "matchNo": 11,
+      "courtNo": 1,
+      "teamAId": "team-8",
+      "teamBId": "team-9",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T03:25:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "winners",
+        "round": 1,
+        "index": 2,
+        "group": null,
+        "roundLabel": "16 強",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "stage-ko/se:r1:m3",
+      "stageId": "stage-ko",
+      "matchKey": "se:r1:m3",
+      "label": "第 1 輪 第 3 場",
+      "roundNo": 1,
+      "groupNo": null,
+      "matchNo": 12,
+      "courtNo": 2,
+      "teamAId": "team-4",
+      "teamBId": "team-13",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T03:25:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "winners",
+        "round": 1,
+        "index": 3,
+        "group": null,
+        "roundLabel": "16 強",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "stage-ko/se:r1:m4",
+      "stageId": "stage-ko",
+      "matchKey": "se:r1:m4",
+      "label": "第 1 輪 第 4 場",
+      "roundNo": 1,
+      "groupNo": null,
+      "matchNo": 13,
+      "courtNo": 1,
+      "teamAId": "team-5",
+      "teamBId": "team-12",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T03:25:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "winners",
+        "round": 1,
+        "index": 4,
+        "group": null,
+        "roundLabel": "16 強",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "stage-ko/se:r1:m5",
+      "stageId": "stage-ko",
+      "matchKey": "se:r1:m5",
+      "label": "第 1 輪 第 5 場",
+      "roundNo": 1,
+      "groupNo": null,
+      "matchNo": 14,
+      "courtNo": 2,
+      "teamAId": "team-2",
+      "teamBId": "team-15",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T03:25:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "winners",
+        "round": 1,
+        "index": 5,
+        "group": null,
+        "roundLabel": "16 強",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "stage-ko/se:r1:m6",
+      "stageId": "stage-ko",
+      "matchKey": "se:r1:m6",
+      "label": "第 1 輪 第 6 場",
+      "roundNo": 1,
+      "groupNo": null,
+      "matchNo": 15,
+      "courtNo": 1,
+      "teamAId": "team-7",
+      "teamBId": "team-10",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T03:25:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "winners",
+        "round": 1,
+        "index": 6,
+        "group": null,
+        "roundLabel": "16 強",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "stage-ko/se:r1:m7",
+      "stageId": "stage-ko",
+      "matchKey": "se:r1:m7",
+      "label": "第 1 輪 第 7 場",
+      "roundNo": 1,
+      "groupNo": null,
+      "matchNo": 16,
+      "courtNo": 2,
+      "teamAId": "team-3",
+      "teamBId": "team-14",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T03:25:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "winners",
+        "round": 1,
+        "index": 7,
+        "group": null,
+        "roundLabel": "16 強",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "stage-ko/se:r1:m8",
+      "stageId": "stage-ko",
+      "matchKey": "se:r1:m8",
+      "label": "第 1 輪 第 8 場",
+      "roundNo": 1,
+      "groupNo": null,
+      "matchNo": 17,
+      "courtNo": 1,
+      "teamAId": "team-6",
+      "teamBId": "team-11",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T03:25:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "winners",
+        "round": 1,
+        "index": 8,
+        "group": null,
+        "roundLabel": "16 強",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "stage-ko/se:r2:m1",
+      "stageId": "stage-ko",
+      "matchKey": "se:r2:m1",
+      "label": "第 2 輪 第 1 場",
+      "roundNo": 2,
+      "groupNo": null,
+      "matchNo": 18,
+      "courtNo": 2,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T04:05:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "winners",
+        "round": 2,
+        "index": 1,
+        "group": null,
+        "roundLabel": "8 強",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "stage-ko/se:r2:m2",
+      "stageId": "stage-ko",
+      "matchKey": "se:r2:m2",
+      "label": "第 2 輪 第 2 場",
+      "roundNo": 2,
+      "groupNo": null,
+      "matchNo": 19,
+      "courtNo": 1,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T04:05:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "winners",
+        "round": 2,
+        "index": 2,
+        "group": null,
+        "roundLabel": "8 強",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "stage-ko/se:r2:m3",
+      "stageId": "stage-ko",
+      "matchKey": "se:r2:m3",
+      "label": "第 2 輪 第 3 場",
+      "roundNo": 2,
+      "groupNo": null,
+      "matchNo": 20,
+      "courtNo": 2,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T04:05:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "winners",
+        "round": 2,
+        "index": 3,
+        "group": null,
+        "roundLabel": "8 強",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "stage-ko/se:r2:m4",
+      "stageId": "stage-ko",
+      "matchKey": "se:r2:m4",
+      "label": "第 2 輪 第 4 場",
+      "roundNo": 2,
+      "groupNo": null,
+      "matchNo": 21,
+      "courtNo": 1,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T04:05:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "winners",
+        "round": 2,
+        "index": 4,
+        "group": null,
+        "roundLabel": "8 強",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "stage-ko/pl:p5-8:s1",
+      "stageId": "stage-ko",
+      "matchKey": "pl:p5-8:s1",
+      "label": "第 5–8 名分類準決賽 1",
+      "roundNo": 3,
+      "groupNo": null,
+      "matchNo": 26,
+      "courtNo": 2,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T04:45:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "placement",
+        "round": 1,
+        "index": 2,
+        "group": null,
+        "roundLabel": "名次賽",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "stage-ko/pl:p5-8:s2",
+      "stageId": "stage-ko",
+      "matchKey": "pl:p5-8:s2",
+      "label": "第 5–8 名分類準決賽 2",
+      "roundNo": 3,
+      "groupNo": null,
+      "matchNo": 27,
+      "courtNo": 1,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T04:45:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "placement",
+        "round": 1,
+        "index": 3,
+        "group": null,
+        "roundLabel": "名次賽",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "stage-ko/se:r3:m1",
+      "stageId": "stage-ko",
+      "matchKey": "se:r3:m1",
+      "label": "第 3 輪 第 1 場",
+      "roundNo": 3,
+      "groupNo": null,
+      "matchNo": 22,
+      "courtNo": 2,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T04:45:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "winners",
+        "round": 3,
+        "index": 1,
+        "group": null,
+        "roundLabel": "4 強",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "stage-ko/se:r3:m2",
+      "stageId": "stage-ko",
+      "matchKey": "se:r3:m2",
+      "label": "第 3 輪 第 2 場",
+      "roundNo": 3,
+      "groupNo": null,
+      "matchNo": 23,
+      "courtNo": 1,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T04:45:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "winners",
+        "round": 3,
+        "index": 2,
+        "group": null,
+        "roundLabel": "4 強",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "stage-ko/pl:p3-4",
+      "stageId": "stage-ko",
+      "matchKey": "pl:p3-4",
+      "label": "第 3、4 名決定戰",
+      "roundNo": 4,
+      "groupNo": null,
+      "matchNo": 25,
+      "courtNo": 1,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T05:25:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "placement",
+        "round": 1,
+        "index": 1,
+        "group": null,
+        "roundLabel": "名次賽",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "stage-ko/pl:p5-6",
+      "stageId": "stage-ko",
+      "matchKey": "pl:p5-6",
+      "label": "第 5、6 名決定戰",
+      "roundNo": 4,
+      "groupNo": null,
+      "matchNo": 28,
+      "courtNo": 2,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T05:25:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "placement",
+        "round": 2,
+        "index": 1,
+        "group": null,
+        "roundLabel": "名次賽",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "stage-ko/pl:p7-8",
+      "stageId": "stage-ko",
+      "matchKey": "pl:p7-8",
+      "label": "第 7、8 名決定戰",
+      "roundNo": 4,
+      "groupNo": null,
+      "matchNo": 29,
+      "courtNo": 1,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T05:25:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "placement",
+        "round": 2,
+        "index": 2,
+        "group": null,
+        "roundLabel": "名次賽",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "stage-ko/se:r4:m1",
+      "stageId": "stage-ko",
+      "matchKey": "se:r4:m1",
+      "label": "第 4 輪 第 1 場",
+      "roundNo": 4,
+      "groupNo": null,
+      "matchNo": 24,
+      "courtNo": 2,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T05:25:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "winners",
+        "round": 4,
+        "index": 1,
+        "group": null,
+        "roundLabel": "決賽",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "stage-u13/rr:g1:r1:m1",
+      "stageId": "stage-u13",
+      "matchKey": "rr:g1:r1:m1",
+      "label": "A 組 · 第 1 輪",
+      "roundNo": 1,
+      "groupNo": 1,
+      "matchNo": 30,
+      "courtNo": 2,
+      "teamAId": "stage-u13-1",
+      "teamBId": "stage-u13-4",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T04:30:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": null
+    },
+    {
+      "id": "stage-u13/rr:g1:r1:m2",
+      "stageId": "stage-u13",
+      "matchKey": "rr:g1:r1:m2",
+      "label": "A 組 · 第 1 輪",
+      "roundNo": 1,
+      "groupNo": 1,
+      "matchNo": 31,
+      "courtNo": 1,
+      "teamAId": "stage-u13-2",
+      "teamBId": "stage-u13-3",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T04:30:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": null
+    },
+    {
+      "id": "stage-u13/rr:g1:r2:m1",
+      "stageId": "stage-u13",
+      "matchKey": "rr:g1:r2:m1",
+      "label": "A 組 · 第 2 輪",
+      "roundNo": 2,
+      "groupNo": 1,
+      "matchNo": 32,
+      "courtNo": 2,
+      "teamAId": "stage-u13-1",
+      "teamBId": "stage-u13-3",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T05:00:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": null
+    },
+    {
+      "id": "stage-u13/rr:g1:r2:m2",
+      "stageId": "stage-u13",
+      "matchKey": "rr:g1:r2:m2",
+      "label": "A 組 · 第 2 輪",
+      "roundNo": 2,
+      "groupNo": 1,
+      "matchNo": 33,
+      "courtNo": 1,
+      "teamAId": "stage-u13-4",
+      "teamBId": "stage-u13-2",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T05:00:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": null
+    },
+    {
+      "id": "stage-u13/rr:g1:r3:m1",
+      "stageId": "stage-u13",
+      "matchKey": "rr:g1:r3:m1",
+      "label": "A 組 · 第 3 輪",
+      "roundNo": 3,
+      "groupNo": 1,
+      "matchNo": 34,
+      "courtNo": 2,
+      "teamAId": "stage-u13-1",
+      "teamBId": "stage-u13-2",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T05:30:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": null
+    },
+    {
+      "id": "stage-u13/rr:g1:r3:m2",
+      "stageId": "stage-u13",
+      "matchKey": "rr:g1:r3:m2",
+      "label": "A 組 · 第 3 輪",
+      "roundNo": 3,
+      "groupNo": 1,
+      "matchNo": 35,
+      "courtNo": 1,
+      "teamAId": "stage-u13-3",
+      "teamBId": "stage-u13-4",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T05:30:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": null
+    },
+    {
+      "id": "stage-cycles/rr:g1:r1:m1",
+      "stageId": "stage-cycles",
+      "matchKey": "rr:g1:r1:m1",
+      "label": "A 組 · 第 1 輪",
+      "roundNo": 1,
+      "cycleNo": 1,
+      "groupNo": 1,
+      "matchNo": 36,
+      "courtNo": 2,
+      "teamAId": "stage-cycles-1",
+      "teamBId": "stage-cycles-2",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T04:30:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": null
+    },
+    {
+      "id": "stage-cycles/rr:g2:r1:m1",
+      "stageId": "stage-cycles",
+      "matchKey": "rr:g2:r1:m1",
+      "label": "B 組 · 第 1 輪",
+      "roundNo": 1,
+      "cycleNo": 1,
+      "groupNo": 2,
+      "matchNo": 38,
+      "courtNo": 2,
+      "teamAId": "stage-cycles-3",
+      "teamBId": "stage-cycles-4",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T04:30:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": null
+    },
+    {
+      "id": "stage-cycles/rr:g1:r2:m1",
+      "stageId": "stage-cycles",
+      "matchKey": "rr:g1:r2:m1",
+      "label": "A 組 · 第 2 輪",
+      "roundNo": 2,
+      "cycleNo": 2,
+      "groupNo": 1,
+      "matchNo": 37,
+      "courtNo": 1,
+      "teamAId": "stage-cycles-2",
+      "teamBId": "stage-cycles-1",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T05:00:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": null
+    },
+    {
+      "id": "stage-cycles/rr:g2:r2:m1",
+      "stageId": "stage-cycles",
+      "matchKey": "rr:g2:r2:m1",
+      "label": "B 組 · 第 2 輪",
+      "roundNo": 2,
+      "cycleNo": 2,
+      "groupNo": 2,
+      "matchNo": 39,
+      "courtNo": 1,
+      "teamAId": "stage-cycles-4",
+      "teamBId": "stage-cycles-3",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T05:00:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": null
+    },
+    {
+      "id": "m-stage-de-de:wb:r1:m1",
+      "stageId": "stage-de",
+      "matchKey": "de:wb:r1:m1",
+      "label": "勝部 · 第 1 輪 第 1 場",
+      "roundNo": 1,
+      "groupNo": null,
+      "matchNo": 40,
+      "courtNo": 2,
+      "teamAId": "div-de-team-1",
+      "teamBId": "div-de-team-4",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": 13,
+      "scoreB": 6,
+      "scheduledAt": "2026-12-12T04:30:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": "2026-12-12T04:30:00.000Z",
+      "conditional": false,
+      "status": "done",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "winners",
+        "round": 1,
+        "index": 1,
+        "group": null,
+        "roundLabel": "第 1 輪",
+        "onLeaderPath": true
+      }
+    },
+    {
+      "id": "m-stage-de-de:wb:r1:m2",
+      "stageId": "stage-de",
+      "matchKey": "de:wb:r1:m2",
+      "label": "勝部 · 第 1 輪 第 2 場",
+      "roundNo": 1,
+      "groupNo": null,
+      "matchNo": 41,
+      "courtNo": 1,
+      "teamAId": "div-de-team-2",
+      "teamBId": "div-de-team-3",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T04:30:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "winners",
+        "round": 1,
+        "index": 2,
+        "group": null,
+        "roundLabel": "第 1 輪",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "m-stage-de-de:lb:r1:m1",
+      "stageId": "stage-de",
+      "matchKey": "de:lb:r1:m1",
+      "label": "敗部 · 第 1 輪 第 1 場",
+      "roundNo": 2,
+      "groupNo": null,
+      "matchNo": 43,
+      "courtNo": 1,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": "場次 40 敗隊",
+      "slotBLabel": "場次 41 敗隊",
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T05:00:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "losers",
+        "round": 1,
+        "index": 1,
+        "group": null,
+        "roundLabel": "敗部 · 第 1 輪",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "m-stage-de-de:wb:r2:m1",
+      "stageId": "stage-de",
+      "matchKey": "de:wb:r2:m1",
+      "label": "勝部 · 第 2 輪 第 1 場",
+      "roundNo": 2,
+      "groupNo": null,
+      "matchNo": 42,
+      "courtNo": 2,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": "場次 40 勝隊",
+      "slotBLabel": "場次 41 勝隊",
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T05:00:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "winners",
+        "round": 2,
+        "index": 1,
+        "group": null,
+        "roundLabel": "第 2 輪",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "m-stage-de-de:lb:r2:m1",
+      "stageId": "stage-de",
+      "matchKey": "de:lb:r2:m1",
+      "label": "敗部 · 第 2 輪 第 1 場",
+      "roundNo": 3,
+      "groupNo": null,
+      "matchNo": 44,
+      "courtNo": 2,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": "場次 43 勝隊",
+      "slotBLabel": "場次 42 敗隊",
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T05:30:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "losers",
+        "round": 2,
+        "index": 1,
+        "group": null,
+        "roundLabel": "敗部 · 第 2 輪",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "m-stage-de-de:gf:1",
+      "stageId": "stage-de",
+      "matchKey": "de:gf:1",
+      "label": "冠軍賽",
+      "roundNo": 4,
+      "groupNo": null,
+      "matchNo": 45,
+      "courtNo": 1,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": "場次 42 勝隊",
+      "slotBLabel": "場次 44 勝隊",
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T06:00:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "grand_final",
+        "round": 1,
+        "index": 1,
+        "group": null,
+        "roundLabel": "冠軍賽",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "m-stage-de-de:gf:2",
+      "stageId": "stage-de",
+      "matchKey": "de:gf:2",
+      "label": "冠軍賽 第 2 場",
+      "roundNo": 5,
+      "groupNo": null,
+      "matchNo": 46,
+      "courtNo": 2,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": "場次 45 勝隊",
+      "slotBLabel": "場次 45 敗隊",
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T06:30:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": true,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "grand_final",
+        "round": 2,
+        "index": 1,
+        "group": null,
+        "roundLabel": "冠軍賽 第 2 場",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "stage-de/pl:de:p5-8:f",
+      "stageId": "stage-de",
+      "matchKey": "pl:de:p5-8:f",
+      "label": "第 5、6 名決定戰",
+      "roundNo": 7,
+      "groupNo": null,
+      "matchNo": 77,
+      "courtNo": 1,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T07:30:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": null
+    },
+    {
+      "id": "stage-de/pl:de:p5-8:s1",
+      "stageId": "stage-de",
+      "matchKey": "pl:de:p5-8:s1",
+      "label": "第 5–8 名分類準決賽 1",
+      "roundNo": 7,
+      "groupNo": null,
+      "matchNo": 75,
+      "courtNo": 1,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T07:30:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": null
+    },
+    {
+      "id": "stage-de/pl:de:p5-8:s2",
+      "stageId": "stage-de",
+      "matchKey": "pl:de:p5-8:s2",
+      "label": "第 5–8 名分類準決賽 2",
+      "roundNo": 7,
+      "groupNo": null,
+      "matchNo": 76,
+      "courtNo": 2,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T07:30:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": null
+    },
+    {
+      "id": "stage-de/pl:de:p5-8:t",
+      "stageId": "stage-de",
+      "matchKey": "pl:de:p5-8:t",
+      "label": "第 7、8 名決定戰",
+      "roundNo": 7,
+      "groupNo": null,
+      "matchNo": 78,
+      "courtNo": 2,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T07:30:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": null
+    },
+    {
+      "id": "m-stage-gde-gde:g1:wb:r1:m1",
+      "stageId": "stage-gde",
+      "matchKey": "gde:g1:wb:r1:m1",
+      "label": "A 組 勝部第 1 輪第 1 場",
+      "roundNo": 1,
+      "groupNo": 1,
+      "matchNo": 47,
+      "courtNo": 1,
+      "teamAId": "div-gde-team-1",
+      "teamBId": null,
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T04:30:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "winners",
+        "round": 1,
+        "index": 1,
+        "group": 1,
+        "roundLabel": "勝部 · 第 1 輪",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "m-stage-gde-gde:g1:wb:r1:m2",
+      "stageId": "stage-gde",
+      "matchKey": "gde:g1:wb:r1:m2",
+      "label": "A 組 勝部第 1 輪第 2 場",
+      "roundNo": 1,
+      "groupNo": 1,
+      "matchNo": 48,
+      "courtNo": 2,
+      "teamAId": "div-gde-team-8",
+      "teamBId": "div-gde-team-9",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": 13,
+      "scoreB": 6,
+      "scheduledAt": "2026-12-12T04:30:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": "2026-12-12T04:30:00.000Z",
+      "conditional": false,
+      "status": "done",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "winners",
+        "round": 1,
+        "index": 2,
+        "group": 1,
+        "roundLabel": "勝部 · 第 1 輪",
+        "onLeaderPath": true
+      }
+    },
+    {
+      "id": "m-stage-gde-gde:g1:wb:r1:m3",
+      "stageId": "stage-gde",
+      "matchKey": "gde:g1:wb:r1:m3",
+      "label": "A 組 勝部第 1 輪第 3 場",
+      "roundNo": 1,
+      "groupNo": 1,
+      "matchNo": 49,
+      "courtNo": 1,
+      "teamAId": "div-gde-team-4",
+      "teamBId": null,
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T04:30:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "winners",
+        "round": 1,
+        "index": 3,
+        "group": 1,
+        "roundLabel": "勝部 · 第 1 輪",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "m-stage-gde-gde:g1:wb:r1:m4",
+      "stageId": "stage-gde",
+      "matchKey": "gde:g1:wb:r1:m4",
+      "label": "A 組 勝部第 1 輪第 4 場",
+      "roundNo": 1,
+      "groupNo": 1,
+      "matchNo": 50,
+      "courtNo": 2,
+      "teamAId": "div-gde-team-5",
+      "teamBId": "div-gde-team-12",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T04:30:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "winners",
+        "round": 1,
+        "index": 4,
+        "group": 1,
+        "roundLabel": "勝部 · 第 1 輪",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "m-stage-gde-gde:g2:wb:r1:m1",
+      "stageId": "stage-gde",
+      "matchKey": "gde:g2:wb:r1:m1",
+      "label": "B 組 勝部第 1 輪第 1 場",
+      "roundNo": 1,
+      "groupNo": 2,
+      "matchNo": 61,
+      "courtNo": 1,
+      "teamAId": "div-gde-team-2",
+      "teamBId": null,
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T04:30:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "winners",
+        "round": 1,
+        "index": 1,
+        "group": 2,
+        "roundLabel": "勝部 · 第 1 輪",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "m-stage-gde-gde:g2:wb:r1:m2",
+      "stageId": "stage-gde",
+      "matchKey": "gde:g2:wb:r1:m2",
+      "label": "B 組 勝部第 1 輪第 2 場",
+      "roundNo": 1,
+      "groupNo": 2,
+      "matchNo": 62,
+      "courtNo": 2,
+      "teamAId": "div-gde-team-7",
+      "teamBId": "div-gde-team-10",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T04:30:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "winners",
+        "round": 1,
+        "index": 2,
+        "group": 2,
+        "roundLabel": "勝部 · 第 1 輪",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "m-stage-gde-gde:g2:wb:r1:m3",
+      "stageId": "stage-gde",
+      "matchKey": "gde:g2:wb:r1:m3",
+      "label": "B 組 勝部第 1 輪第 3 場",
+      "roundNo": 1,
+      "groupNo": 2,
+      "matchNo": 63,
+      "courtNo": 1,
+      "teamAId": "div-gde-team-3",
+      "teamBId": null,
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T04:30:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "winners",
+        "round": 1,
+        "index": 3,
+        "group": 2,
+        "roundLabel": "勝部 · 第 1 輪",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "m-stage-gde-gde:g2:wb:r1:m4",
+      "stageId": "stage-gde",
+      "matchKey": "gde:g2:wb:r1:m4",
+      "label": "B 組 勝部第 1 輪第 4 場",
+      "roundNo": 1,
+      "groupNo": 2,
+      "matchNo": 64,
+      "courtNo": 2,
+      "teamAId": "div-gde-team-6",
+      "teamBId": "div-gde-team-11",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T04:30:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "winners",
+        "round": 1,
+        "index": 4,
+        "group": 2,
+        "roundLabel": "勝部 · 第 1 輪",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "m-stage-gde-gde:g1:lb:r1:m1",
+      "stageId": "stage-gde",
+      "matchKey": "gde:g1:lb:r1:m1",
+      "label": "A 組 敗部第 1 輪第 1 場",
+      "roundNo": 2,
+      "groupNo": 1,
+      "matchNo": 54,
+      "courtNo": 2,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": null,
+      "slotBLabel": "場次 48 敗隊",
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T05:00:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "losers",
+        "round": 1,
+        "index": 1,
+        "group": 1,
+        "roundLabel": "敗部 · 第 1 輪",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "m-stage-gde-gde:g1:lb:r1:m2",
+      "stageId": "stage-gde",
+      "matchKey": "gde:g1:lb:r1:m2",
+      "label": "A 組 敗部第 1 輪第 2 場",
+      "roundNo": 2,
+      "groupNo": 1,
+      "matchNo": 55,
+      "courtNo": 1,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": null,
+      "slotBLabel": "場次 50 敗隊",
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T05:00:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "losers",
+        "round": 1,
+        "index": 2,
+        "group": 1,
+        "roundLabel": "敗部 · 第 1 輪",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "m-stage-gde-gde:g1:wb:r2:m1",
+      "stageId": "stage-gde",
+      "matchKey": "gde:g1:wb:r2:m1",
+      "label": "A 組 勝部第 2 輪第 1 場",
+      "roundNo": 2,
+      "groupNo": 1,
+      "matchNo": 51,
+      "courtNo": 1,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": "場次 47 勝隊",
+      "slotBLabel": "場次 48 勝隊",
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T05:00:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "winners",
+        "round": 2,
+        "index": 1,
+        "group": 1,
+        "roundLabel": "勝部 · 第 2 輪",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "m-stage-gde-gde:g1:wb:r2:m2",
+      "stageId": "stage-gde",
+      "matchKey": "gde:g1:wb:r2:m2",
+      "label": "A 組 勝部第 2 輪第 2 場",
+      "roundNo": 2,
+      "groupNo": 1,
+      "matchNo": 52,
+      "courtNo": 2,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": "場次 49 勝隊",
+      "slotBLabel": "場次 50 勝隊",
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T05:00:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "winners",
+        "round": 2,
+        "index": 2,
+        "group": 1,
+        "roundLabel": "勝部 · 第 2 輪",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "m-stage-gde-gde:g2:lb:r1:m1",
+      "stageId": "stage-gde",
+      "matchKey": "gde:g2:lb:r1:m1",
+      "label": "B 組 敗部第 1 輪第 1 場",
+      "roundNo": 2,
+      "groupNo": 2,
+      "matchNo": 68,
+      "courtNo": 2,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": null,
+      "slotBLabel": "場次 62 敗隊",
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T05:00:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "losers",
+        "round": 1,
+        "index": 1,
+        "group": 2,
+        "roundLabel": "敗部 · 第 1 輪",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "m-stage-gde-gde:g2:lb:r1:m2",
+      "stageId": "stage-gde",
+      "matchKey": "gde:g2:lb:r1:m2",
+      "label": "B 組 敗部第 1 輪第 2 場",
+      "roundNo": 2,
+      "groupNo": 2,
+      "matchNo": 69,
+      "courtNo": 1,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": null,
+      "slotBLabel": "場次 64 敗隊",
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T05:00:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "losers",
+        "round": 1,
+        "index": 2,
+        "group": 2,
+        "roundLabel": "敗部 · 第 1 輪",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "m-stage-gde-gde:g2:wb:r2:m1",
+      "stageId": "stage-gde",
+      "matchKey": "gde:g2:wb:r2:m1",
+      "label": "B 組 勝部第 2 輪第 1 場",
+      "roundNo": 2,
+      "groupNo": 2,
+      "matchNo": 65,
+      "courtNo": 1,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": "場次 61 勝隊",
+      "slotBLabel": "場次 62 勝隊",
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T05:00:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "winners",
+        "round": 2,
+        "index": 1,
+        "group": 2,
+        "roundLabel": "勝部 · 第 2 輪",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "m-stage-gde-gde:g2:wb:r2:m2",
+      "stageId": "stage-gde",
+      "matchKey": "gde:g2:wb:r2:m2",
+      "label": "B 組 勝部第 2 輪第 2 場",
+      "roundNo": 2,
+      "groupNo": 2,
+      "matchNo": 66,
+      "courtNo": 2,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": "場次 63 勝隊",
+      "slotBLabel": "場次 64 勝隊",
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T05:00:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "winners",
+        "round": 2,
+        "index": 2,
+        "group": 2,
+        "roundLabel": "勝部 · 第 2 輪",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "m-stage-gde-gde:g1:lb:r2:m1",
+      "stageId": "stage-gde",
+      "matchKey": "gde:g1:lb:r2:m1",
+      "label": "A 組 敗部第 2 輪第 1 場",
+      "roundNo": 3,
+      "groupNo": 1,
+      "matchNo": 56,
+      "courtNo": 2,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": "場次 54 勝隊",
+      "slotBLabel": "場次 52 敗隊",
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T05:30:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "losers",
+        "round": 2,
+        "index": 1,
+        "group": 1,
+        "roundLabel": "敗部 · 第 2 輪",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "m-stage-gde-gde:g1:lb:r2:m2",
+      "stageId": "stage-gde",
+      "matchKey": "gde:g1:lb:r2:m2",
+      "label": "A 組 敗部第 2 輪第 2 場",
+      "roundNo": 3,
+      "groupNo": 1,
+      "matchNo": 57,
+      "courtNo": 1,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": "場次 55 勝隊",
+      "slotBLabel": "場次 51 敗隊",
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T05:30:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "losers",
+        "round": 2,
+        "index": 2,
+        "group": 1,
+        "roundLabel": "敗部 · 第 2 輪",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "m-stage-gde-gde:g1:wb:r3:m1",
+      "stageId": "stage-gde",
+      "matchKey": "gde:g1:wb:r3:m1",
+      "label": "A 組 勝部第 3 輪第 1 場",
+      "roundNo": 3,
+      "groupNo": 1,
+      "matchNo": 53,
+      "courtNo": 1,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": "場次 51 勝隊",
+      "slotBLabel": "場次 52 勝隊",
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T05:30:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "winners",
+        "round": 3,
+        "index": 1,
+        "group": 1,
+        "roundLabel": "勝部 · 第 3 輪",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "m-stage-gde-gde:g2:lb:r2:m1",
+      "stageId": "stage-gde",
+      "matchKey": "gde:g2:lb:r2:m1",
+      "label": "B 組 敗部第 2 輪第 1 場",
+      "roundNo": 3,
+      "groupNo": 2,
+      "matchNo": 70,
+      "courtNo": 2,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": "場次 68 勝隊",
+      "slotBLabel": "場次 66 敗隊",
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T05:30:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "losers",
+        "round": 2,
+        "index": 1,
+        "group": 2,
+        "roundLabel": "敗部 · 第 2 輪",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "m-stage-gde-gde:g2:lb:r2:m2",
+      "stageId": "stage-gde",
+      "matchKey": "gde:g2:lb:r2:m2",
+      "label": "B 組 敗部第 2 輪第 2 場",
+      "roundNo": 3,
+      "groupNo": 2,
+      "matchNo": 71,
+      "courtNo": 1,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": "場次 69 勝隊",
+      "slotBLabel": "場次 65 敗隊",
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T05:30:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "losers",
+        "round": 2,
+        "index": 2,
+        "group": 2,
+        "roundLabel": "敗部 · 第 2 輪",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "m-stage-gde-gde:g2:wb:r3:m1",
+      "stageId": "stage-gde",
+      "matchKey": "gde:g2:wb:r3:m1",
+      "label": "B 組 勝部第 3 輪第 1 場",
+      "roundNo": 3,
+      "groupNo": 2,
+      "matchNo": 67,
+      "courtNo": 1,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": "場次 65 勝隊",
+      "slotBLabel": "場次 66 勝隊",
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T05:30:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "winners",
+        "round": 3,
+        "index": 1,
+        "group": 2,
+        "roundLabel": "勝部 · 第 3 輪",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "m-stage-gde-gde:g1:lb:r3:m1",
+      "stageId": "stage-gde",
+      "matchKey": "gde:g1:lb:r3:m1",
+      "label": "A 組 敗部第 3 輪第 1 場",
+      "roundNo": 4,
+      "groupNo": 1,
+      "matchNo": 58,
+      "courtNo": 2,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": "場次 56 勝隊",
+      "slotBLabel": "場次 57 勝隊",
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T06:00:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "losers",
+        "round": 3,
+        "index": 1,
+        "group": 1,
+        "roundLabel": "敗部 · 第 3 輪",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "m-stage-gde-gde:g1:pl:p5-6",
+      "stageId": "stage-gde",
+      "matchKey": "gde:g1:pl:p5-6",
+      "label": "A 組 第 5、6 名決定戰",
+      "roundNo": 4,
+      "groupNo": 1,
+      "matchNo": 60,
+      "courtNo": 2,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T06:00:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "placement",
+        "round": 1,
+        "index": 1,
+        "group": 1,
+        "roundLabel": "名次決定戰",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "m-stage-gde-gde:g2:lb:r3:m1",
+      "stageId": "stage-gde",
+      "matchKey": "gde:g2:lb:r3:m1",
+      "label": "B 組 敗部第 3 輪第 1 場",
+      "roundNo": 4,
+      "groupNo": 2,
+      "matchNo": 72,
+      "courtNo": 2,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": "場次 70 勝隊",
+      "slotBLabel": "場次 71 勝隊",
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T06:00:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "losers",
+        "round": 3,
+        "index": 1,
+        "group": 2,
+        "roundLabel": "敗部 · 第 3 輪",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "m-stage-gde-gde:g2:pl:p5-6",
+      "stageId": "stage-gde",
+      "matchKey": "gde:g2:pl:p5-6",
+      "label": "B 組 第 5、6 名決定戰",
+      "roundNo": 4,
+      "groupNo": 2,
+      "matchNo": 74,
+      "courtNo": 2,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T06:00:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "placement",
+        "round": 1,
+        "index": 1,
+        "group": 2,
+        "roundLabel": "名次決定戰",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "m-stage-gde-gde:g1:lb:r4:m1",
+      "stageId": "stage-gde",
+      "matchKey": "gde:g1:lb:r4:m1",
+      "label": "A 組 敗部第 4 輪第 1 場",
+      "roundNo": 5,
+      "groupNo": 1,
+      "matchNo": 59,
+      "courtNo": 1,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": "場次 58 勝隊",
+      "slotBLabel": "場次 53 敗隊",
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T06:30:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "losers",
+        "round": 4,
+        "index": 1,
+        "group": 1,
+        "roundLabel": "敗部 · 第 4 輪",
+        "onLeaderPath": false
+      }
+    },
+    {
+      "id": "m-stage-gde-gde:g2:lb:r4:m1",
+      "stageId": "stage-gde",
+      "matchKey": "gde:g2:lb:r4:m1",
+      "label": "B 組 敗部第 4 輪第 1 場",
+      "roundNo": 5,
+      "groupNo": 2,
+      "matchNo": 73,
+      "courtNo": 1,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": "場次 72 勝隊",
+      "slotBLabel": "場次 67 敗隊",
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-12-12T06:30:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false,
+      "bracket": {
+        "region": "losers",
+        "round": 4,
+        "index": 1,
+        "group": 2,
+        "roundLabel": "敗部 · 第 4 輪",
+        "onLeaderPath": false
+      }
+    }
+  ],
+  "results": {
+    "standings": [
+      {
+        "stageId": "stage-sw1",
+        "groupNo": null,
+        "groupLabel": null,
+        "outstanding": 1,
+        "provisional": true,
+        "guaranteedPlaces": null,
+        "tiePlayoffNotice": false,
+        "tiebreakers": [
+          "勝場數",
+          "對手勝場（所有對手的勝場加總；自己輪空那輪算 0，對手的輪空勝算 1）",
+          "得失分差（得分減失分）",
+          "得分",
+          "兩隊對戰成績"
+        ],
+        "rows": [
+          {
+            "rank": 1,
+            "teamId": "team-3",
+            "played": 3,
+            "won": 2,
+            "lost": 1,
+            "pointsFor": 36,
+            "pointsAgainst": 32,
+            "pointsDiff": 4,
+            "advancement": "advanced",
+            "pointsRatio": 1.125,
+            "decidedBy": "對手勝場",
+            "tieResolution": null,
+            "tiebreakValues": [
+              {
+                "criterion": "ow",
+                "label": "對手勝場",
+                "value": 5
+              },
+              {
+                "criterion": "pd",
+                "label": "得失分差",
+                "value": 4
+              },
+              {
+                "criterion": "pf",
+                "label": "得分",
+                "value": 36
+              }
+            ]
+          },
+          {
+            "rank": 2,
+            "teamId": "team-1",
+            "played": 2,
+            "won": 2,
+            "lost": 0,
+            "pointsFor": 26,
+            "pointsAgainst": 15,
+            "pointsDiff": 11,
+            "advancement": "advanced",
+            "pointsRatio": 1.733,
+            "decidedBy": "得失分差",
+            "tieResolution": null,
+            "tiebreakValues": [
+              {
+                "criterion": "ow",
+                "label": "對手勝場",
+                "value": 3
+              },
+              {
+                "criterion": "pd",
+                "label": "得失分差",
+                "value": 11
+              },
+              {
+                "criterion": "pf",
+                "label": "得分",
+                "value": 26
+              }
+            ]
+          },
+          {
+            "rank": 3,
+            "teamId": "team-5",
+            "played": 3,
+            "won": 2,
+            "lost": 1,
+            "pointsFor": 25,
+            "pointsAgainst": 22,
+            "pointsDiff": 3,
+            "advancement": "advanced",
+            "pointsRatio": 1.136,
+            "decidedBy": null,
+            "tieResolution": null,
+            "tiebreakValues": [
+              {
+                "criterion": "ow",
+                "label": "對手勝場",
+                "value": 3
+              },
+              {
+                "criterion": "pd",
+                "label": "得失分差",
+                "value": 3
+              },
+              {
+                "criterion": "pf",
+                "label": "得分",
+                "value": 25
+              }
+            ]
+          },
+          {
+            "rank": 4,
+            "teamId": "team-2",
+            "played": 3,
+            "won": 1,
+            "lost": 2,
+            "pointsFor": 14,
+            "pointsAgainst": 26,
+            "pointsDiff": -12,
+            "advancement": "advanced",
+            "pointsRatio": 0.538,
+            "decidedBy": "對手勝場",
+            "tieResolution": null,
+            "tiebreakValues": [
+              {
+                "criterion": "ow",
+                "label": "對手勝場",
+                "value": 4
+              },
+              {
+                "criterion": "pd",
+                "label": "得失分差",
+                "value": -12
+              },
+              {
+                "criterion": "pf",
+                "label": "得分",
+                "value": 14
+              }
+            ]
+          },
+          {
+            "rank": 5,
+            "teamId": "team-4",
+            "played": 2,
+            "won": 1,
+            "lost": 1,
+            "pointsFor": 7,
+            "pointsAgainst": 13,
+            "pointsDiff": -6,
+            "advancement": "advanced",
+            "pointsRatio": 0.538,
+            "decidedBy": null,
+            "tieResolution": null,
+            "tiebreakValues": [
+              {
+                "criterion": "ow",
+                "label": "對手勝場",
+                "value": 2
+              },
+              {
+                "criterion": "pd",
+                "label": "得失分差",
+                "value": -6
+              },
+              {
+                "criterion": "pf",
+                "label": "得分",
+                "value": 7
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "stageId": "stage-u13",
+        "groupNo": null,
+        "groupLabel": null,
+        "outstanding": 6,
+        "provisional": true,
+        "guaranteedPlaces": null,
+        "tiePlayoffNotice": false,
+        "tiebreakers": [
+          "勝場數",
+          "小分差（得分減失分）",
+          "得分",
+          "兩隊對戰成績"
+        ],
+        "rows": [
+          {
+            "rank": 1,
+            "teamId": "stage-u13-1",
+            "played": 0,
+            "won": 0,
+            "lost": 0,
+            "pointsFor": 0,
+            "pointsAgainst": 0,
+            "pointsDiff": 0,
+            "advancement": null,
+            "pointsRatio": null,
+            "decidedBy": null,
+            "tieResolution": null,
+            "tiebreakValues": null
+          },
+          {
+            "rank": 1,
+            "teamId": "stage-u13-2",
+            "played": 0,
+            "won": 0,
+            "lost": 0,
+            "pointsFor": 0,
+            "pointsAgainst": 0,
+            "pointsDiff": 0,
+            "advancement": null,
+            "pointsRatio": null,
+            "decidedBy": null,
+            "tieResolution": null,
+            "tiebreakValues": null
+          },
+          {
+            "rank": 1,
+            "teamId": "stage-u13-3",
+            "played": 0,
+            "won": 0,
+            "lost": 0,
+            "pointsFor": 0,
+            "pointsAgainst": 0,
+            "pointsDiff": 0,
+            "advancement": null,
+            "pointsRatio": null,
+            "decidedBy": null,
+            "tieResolution": null,
+            "tiebreakValues": null
+          },
+          {
+            "rank": 1,
+            "teamId": "stage-u13-4",
+            "played": 0,
+            "won": 0,
+            "lost": 0,
+            "pointsFor": 0,
+            "pointsAgainst": 0,
+            "pointsDiff": 0,
+            "advancement": null,
+            "pointsRatio": null,
+            "decidedBy": null,
+            "tieResolution": null,
+            "tiebreakValues": null
+          }
+        ]
+      },
+      {
+        "stageId": "stage-cycles",
+        "groupNo": 1,
+        "groupLabel": "A",
+        "outstanding": 2,
+        "provisional": true,
+        "guaranteedPlaces": null,
+        "tiePlayoffNotice": false,
+        "tiebreakers": [
+          "勝場數",
+          "小分差（得分減失分）",
+          "得分",
+          "兩隊對戰成績"
+        ],
+        "rows": [
+          {
+            "rank": 1,
+            "teamId": "stage-cycles-1",
+            "played": 0,
+            "won": 0,
+            "lost": 0,
+            "pointsFor": 0,
+            "pointsAgainst": 0,
+            "pointsDiff": 0,
+            "advancement": null,
+            "pointsRatio": null,
+            "decidedBy": null,
+            "tieResolution": null,
+            "tiebreakValues": null
+          },
+          {
+            "rank": 1,
+            "teamId": "stage-cycles-2",
+            "played": 0,
+            "won": 0,
+            "lost": 0,
+            "pointsFor": 0,
+            "pointsAgainst": 0,
+            "pointsDiff": 0,
+            "advancement": null,
+            "pointsRatio": null,
+            "decidedBy": null,
+            "tieResolution": null,
+            "tiebreakValues": null
+          }
+        ]
+      },
+      {
+        "stageId": "stage-cycles",
+        "groupNo": 2,
+        "groupLabel": "B",
+        "outstanding": 2,
+        "provisional": true,
+        "guaranteedPlaces": null,
+        "tiePlayoffNotice": false,
+        "tiebreakers": [
+          "勝場數",
+          "小分差（得分減失分）",
+          "得分",
+          "兩隊對戰成績"
+        ],
+        "rows": [
+          {
+            "rank": 1,
+            "teamId": "stage-cycles-3",
+            "played": 0,
+            "won": 0,
+            "lost": 0,
+            "pointsFor": 0,
+            "pointsAgainst": 0,
+            "pointsDiff": 0,
+            "advancement": null,
+            "pointsRatio": null,
+            "decidedBy": null,
+            "tieResolution": null,
+            "tiebreakValues": null
+          },
+          {
+            "rank": 1,
+            "teamId": "stage-cycles-4",
+            "played": 0,
+            "won": 0,
+            "lost": 0,
+            "pointsFor": 0,
+            "pointsAgainst": 0,
+            "pointsDiff": 0,
+            "advancement": null,
+            "pointsRatio": null,
+            "decidedBy": null,
+            "tieResolution": null,
+            "tiebreakValues": null
+          }
+        ]
+      }
+    ],
+    "finalPlacements": [
+      {
+        "stageId": "stage-ko",
+        "scope": 8,
+        "complete": false,
+        "outstanding": 19,
+        "places": [
+          {
+            "place": 1,
+            "teamId": null,
+            "groupNo": null
+          },
+          {
+            "place": 2,
+            "teamId": null,
+            "groupNo": null
+          },
+          {
+            "place": 3,
+            "teamId": null,
+            "groupNo": null
+          },
+          {
+            "place": 4,
+            "teamId": null,
+            "groupNo": null
+          },
+          {
+            "place": 5,
+            "teamId": null,
+            "groupNo": null
+          },
+          {
+            "place": 6,
+            "teamId": null,
+            "groupNo": null
+          },
+          {
+            "place": 7,
+            "teamId": null,
+            "groupNo": null
+          },
+          {
+            "place": 8,
+            "teamId": null,
+            "groupNo": null
+          }
+        ]
+      },
+      {
+        "stageId": "stage-de",
+        "scope": 2,
+        "complete": false,
+        "outstanding": 10,
+        "places": [
+          {
+            "place": 1,
+            "teamId": null,
+            "groupNo": null
+          },
+          {
+            "place": 2,
+            "teamId": null,
+            "groupNo": null
+          }
+        ]
+      },
+      {
+        "stageId": "stage-gde",
+        "scope": 6,
+        "complete": false,
+        "outstanding": 27,
+        "places": [
+          {
+            "place": 1,
+            "teamId": null,
+            "groupNo": 1
+          },
+          {
+            "place": 2,
+            "teamId": null,
+            "groupNo": 1
+          },
+          {
+            "place": 3,
+            "teamId": null,
+            "groupNo": 1
+          },
+          {
+            "place": 4,
+            "teamId": null,
+            "groupNo": 1
+          },
+          {
+            "place": 5,
+            "teamId": null,
+            "groupNo": 1
+          },
+          {
+            "place": 6,
+            "teamId": null,
+            "groupNo": 1
+          },
+          {
+            "place": 1,
+            "teamId": null,
+            "groupNo": 2
+          },
+          {
+            "place": 2,
+            "teamId": null,
+            "groupNo": 2
+          },
+          {
+            "place": 3,
+            "teamId": null,
+            "groupNo": 2
+          },
+          {
+            "place": 4,
+            "teamId": null,
+            "groupNo": 2
+          },
+          {
+            "place": 5,
+            "teamId": null,
+            "groupNo": 2
+          },
+          {
+            "place": 6,
+            "teamId": null,
+            "groupNo": 2
+          }
+        ]
+      }
+    ],
+    "champions": [
+      {
+        "divisionId": "div-1",
+        "stageId": null,
+        "teamId": null
+      },
+      {
+        "divisionId": "div-u13",
+        "stageId": null,
+        "teamId": null
+      },
+      {
+        "divisionId": "div-cycles",
+        "stageId": null,
+        "teamId": null
+      },
+      {
+        "divisionId": "div-de",
+        "stageId": null,
+        "teamId": null
+      },
+      {
+        "divisionId": "div-gde",
+        "stageId": null,
+        "teamId": null
+      }
+    ],
+    "overallPlacements": []
+  },
+  "summary": [
+    {
+      "divisionId": "div-1",
+      "tiebreakers": [
+        "勝場數",
+        "對手勝場（所有對手的勝場加總；自己輪空那輪算 0，對手的輪空勝算 1）",
+        "得失分差（得分減失分）",
+        "得分",
+        "兩隊對戰成績"
+      ],
+      "tiebreakNote": "對手勝場與累進分只算已完成的比賽，全部輪次打完前為暫定。比序全部用完仍然相同時，依主辦方記錄的加賽或抽籤結果排序；沒有紀錄的並列同一個名次。輪空算一勝，但不計得失分。",
+      "estimateNote": null,
+      "stages": [
+        {
+          "stageId": "stage-sw1",
+          "stageOrder": 1,
+          "name": "瑞士預賽",
+          "formatLabel": "瑞士制",
+          "formatLine": "每一輪由目前成績相近的隊伍捉對廝殺，同樣的對手不會再碰到第二次。輸了也不會被淘汰，全部輪次打完之後依成績排名。",
+          "items": [
+            {
+              "label": "輪次",
+              "value": "共 3 輪"
+            },
+            {
+              "label": "分數",
+              "value": "每場先拿到 13 分的隊伍獲勝"
+            },
+            {
+              "label": "時間",
+              "value": "每場限時 30 分鐘，時間到時領先的隊伍獲勝；若在時間內先拿到 13 分，比賽即結束。"
+            },
+            {
+              "label": "場地",
+              "value": "30 分鐘 加上 10 分鐘場地整理，一場佔用場地 40 分鐘。"
+            },
+            {
+              "label": "晉級",
+              "value": "這是最後一個階段，成績即為最終名次"
+            }
+          ],
+          "grandFinal": null,
+          "estimated": false,
+          "tiebreakers": [
+            "勝場數",
+            "對手勝場（所有對手的勝場加總；自己輪空那輪算 0，對手的輪空勝算 1）",
+            "得失分差（得分減失分）",
+            "得分",
+            "兩隊對戰成績"
+          ],
+          "tiebreakNote": "對手勝場與累進分只算已完成的比賽，全部輪次打完前為暫定。比序全部用完仍然相同時，依主辦方記錄的加賽或抽籤結果排序；沒有紀錄的並列同一個名次。輪空算一勝，但不計得失分。",
+          "estimateNote": null
+        },
+        {
+          "stageId": "stage-ko",
+          "stageOrder": 2,
+          "name": "淘汰賽",
+          "formatLabel": "單敗淘汰",
+          "formatLine": "輸一場就結束，贏的隊伍晉級下一輪，直到只剩一隊為止。",
+          "items": [
+            {
+              "label": "輪次",
+              "value": "輪數依實際參賽隊數決定，隊數不足的位置以輪空補齊"
+            },
+            {
+              "label": "分數",
+              "value": "每場先拿到 13 分的隊伍獲勝"
+            },
+            {
+              "label": "時間",
+              "value": "每場限時 30 分鐘，時間到時領先的隊伍獲勝；若在時間內先拿到 13 分，比賽即結束。"
+            },
+            {
+              "label": "場地",
+              "value": "30 分鐘 加上 10 分鐘場地整理，一場佔用場地 40 分鐘。"
+            },
+            {
+              "label": "晉級",
+              "value": "這是最後一個階段，成績即為最終名次"
+            }
+          ],
+          "grandFinal": null,
+          "estimated": false,
+          "tiebreakers": null,
+          "tiebreakNote": null,
+          "estimateNote": null
+        }
+      ]
+    },
+    {
+      "divisionId": "div-u13",
+      "tiebreakers": [
+        "勝場數",
+        "小分差（得分減失分）",
+        "得分",
+        "兩隊對戰成績"
+      ],
+      "tiebreakNote": "四項全部比完仍然相同的隊伍並列同一個名次，不再另外抽籤。輪空算一勝，但不計得失分。",
+      "estimateNote": null,
+      "stages": [
+        {
+          "stageId": "stage-u13",
+          "stageOrder": 1,
+          "name": "循環賽",
+          "formatLabel": "分組循環",
+          "formatLine": "所有隊伍互相對戰各一次，最後依成績排名，不淘汰任何隊伍。",
+          "items": [
+            {
+              "label": "分組",
+              "value": "不分組，只有一張積分榜"
+            },
+            {
+              "label": "分數",
+              "value": "每場先拿到 13 分的隊伍獲勝"
+            },
+            {
+              "label": "時間",
+              "value": "每場限時 30 分鐘，時間到時領先的隊伍獲勝；若在時間內先拿到 13 分，比賽即結束。"
+            },
+            {
+              "label": "場地",
+              "value": "30 分鐘 加上 10 分鐘場地整理，一場佔用場地 40 分鐘。"
+            },
+            {
+              "label": "晉級",
+              "value": "這是最後一個階段，成績即為最終名次"
+            }
+          ],
+          "grandFinal": null,
+          "estimated": false,
+          "tiebreakers": [
+            "勝場數",
+            "小分差（得分減失分）",
+            "得分",
+            "兩隊對戰成績"
+          ],
+          "tiebreakNote": "四項全部比完仍然相同的隊伍並列同一個名次，不再另外抽籤。輪空算一勝，但不計得失分。",
+          "estimateNote": null
+        }
+      ]
+    },
+    {
+      "divisionId": "div-cycles",
+      "tiebreakers": [
+        "勝場數",
+        "小分差（得分減失分）",
+        "得分",
+        "兩隊對戰成績"
+      ],
+      "tiebreakNote": "四項全部比完仍然相同的隊伍並列同一個名次，不再另外抽籤。輪空算一勝，但不計得失分。",
+      "estimateNote": null,
+      "stages": [
+        {
+          "stageId": "stage-cycles",
+          "stageOrder": 1,
+          "name": "分組循環",
+          "formatLabel": "分組循環",
+          "formatLine": "全部隊伍分成 2 組，同組之內每一隊都要對上其他每一隊各 2 次，最後依成績排名。",
+          "items": [
+            {
+              "label": "分組",
+              "value": "2 組"
+            },
+            {
+              "label": "分數",
+              "value": "每場先拿到 13 分的隊伍獲勝"
+            },
+            {
+              "label": "時間",
+              "value": "每場限時 30 分鐘，時間到時領先的隊伍獲勝；若在時間內先拿到 13 分，比賽即結束。"
+            },
+            {
+              "label": "場地",
+              "value": "30 分鐘 加上 10 分鐘場地整理，一場佔用場地 40 分鐘。"
+            },
+            {
+              "label": "晉級",
+              "value": "這是最後一個階段，成績即為最終名次"
+            }
+          ],
+          "grandFinal": null,
+          "estimated": false,
+          "tiebreakers": [
+            "勝場數",
+            "小分差（得分減失分）",
+            "得分",
+            "兩隊對戰成績"
+          ],
+          "tiebreakNote": "四項全部比完仍然相同的隊伍並列同一個名次，不再另外抽籤。輪空算一勝，但不計得失分。",
+          "estimateNote": null
+        }
+      ]
+    },
+    {
+      "divisionId": "div-de",
+      "tiebreakers": [
+        "勝場數",
+        "小分差（得分減失分）",
+        "得分",
+        "兩隊對戰成績"
+      ],
+      "tiebreakNote": "四項全部比完仍然相同的隊伍並列同一個名次，不再另外抽籤。輪空算一勝，但不計得失分。",
+      "estimateNote": null,
+      "stages": [
+        {
+          "stageId": "stage-de",
+          "stageOrder": 1,
+          "name": "雙敗淘汰",
+          "formatLabel": "雙敗淘汰",
+          "formatLine": "第一次輸球掉到敗部，在敗部再輸一場才淘汰；勝部冠軍與敗部冠軍最後在冠軍賽相遇。",
+          "items": [
+            {
+              "label": "輪次",
+              "value": "輪數依實際參賽隊數決定，隊數不足的位置以輪空補齊"
+            },
+            {
+              "label": "分數",
+              "value": "每場先拿到 13 分的隊伍獲勝"
+            },
+            {
+              "label": "時間",
+              "value": "每場限時 30 分鐘，時間到時領先的隊伍獲勝；若在時間內先拿到 13 分，比賽即結束。"
+            },
+            {
+              "label": "場地",
+              "value": "30 分鐘 加上 10 分鐘場地整理，一場佔用場地 40 分鐘。"
+            },
+            {
+              "label": "晉級",
+              "value": "這是最後一個階段，成績即為最終名次"
+            }
+          ],
+          "grandFinal": {
+            "label": "敗部需連勝兩場",
+            "hint": "真正的雙敗制：敗部冠軍必須連贏勝部冠軍兩場才能奪冠。"
+          },
+          "estimated": false,
+          "tiebreakers": null,
+          "tiebreakNote": null,
+          "estimateNote": null
+        }
+      ]
+    },
+    {
+      "divisionId": "div-gde",
+      "tiebreakers": [
+        "勝場數",
+        "小分差（得分減失分）",
+        "得分",
+        "兩隊對戰成績"
+      ],
+      "tiebreakNote": "四項全部比完仍然相同的隊伍並列同一個名次，不再另外抽籤。輪空算一勝，但不計得失分。",
+      "estimateNote": null,
+      "stages": [
+        {
+          "stageId": "stage-gde",
+          "stageOrder": 1,
+          "name": "分組雙敗",
+          "formatLabel": "分組雙敗淘汰",
+          "formatLine": "各組分開進行雙敗淘汰，輸兩場才淘汰；各組勝部冠軍列第 1 名、敗部冠軍列第 2 名，不打冠軍賽。",
+          "items": [
+            {
+              "label": "分組",
+              "value": "2 組"
+            },
+            {
+              "label": "輪次",
+              "value": "各組輪數依組內實際參賽隊數決定，隊數不足的位置以輪空補齊"
+            },
+            {
+              "label": "分數",
+              "value": "每場先拿到 13 分的隊伍獲勝"
+            },
+            {
+              "label": "時間",
+              "value": "每場限時 30 分鐘，時間到時領先的隊伍獲勝；若在時間內先拿到 13 分，比賽即結束。"
+            },
+            {
+              "label": "場地",
+              "value": "30 分鐘 加上 10 分鐘場地整理，一場佔用場地 40 分鐘。"
+            },
+            {
+              "label": "晉級",
+              "value": "這是最後一個階段，成績即為最終名次"
+            }
+          ],
+          "grandFinal": null,
+          "estimated": false,
+          "tiebreakers": null,
+          "tiebreakNote": null,
+          "estimateNote": null
+        }
+      ]
+    }
+  ],
+  "rules": null,
+  "advancementAdjustments": []
+}

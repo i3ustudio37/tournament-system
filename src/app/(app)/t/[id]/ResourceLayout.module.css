@@ -1,0 +1,152 @@
+.label {
+  font: var(--fw-bold) var(--fs-2xs) / var(--lh-normal) var(--font-mono);
+  letter-spacing: var(--ls-widest);
+  color: var(--text-muted);
+}
+.meta, .panelNote, .allocationSummary {
+  font: var(--fw-regular) var(--fs-xs) / var(--lh-relaxed) var(--font-sans);
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+.basicCard, .basicForm { display: grid; gap: var(--space-5); min-width: 0; }
+.basicCard h2, .panelHeader h2, .formTitle {
+  margin: 0;
+  font: var(--fw-semibold) var(--fs-lg) / var(--lh-normal) var(--font-sans);
+}
+.basicFields, .overviewGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+.basicFields > *, .eventDayRow > *, .breakFields > *, .windowFields > * { min-width: 0; }
+.formActions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-3); }
+.unitSection { display: grid; gap: var(--space-4); min-width: 0; padding-top: var(--space-5); border-top: var(--border-w) solid var(--surface-3); }
+.unitHeading { display: grid; gap: var(--space-1); }
+.unitHeading h3 { margin: 0; font: var(--fw-semibold) var(--fs-md) / var(--lh-normal) var(--font-sans); }
+.unitHeading p { margin: 0; }
+.unitGroups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-6); }
+.unitGroup { display: grid; align-content: start; gap: var(--space-2); min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.unitGroup > legend { padding: 0; margin-bottom: var(--space-2); font: var(--text-label); }
+.unitList { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.unitRow { display: flex; align-items: center; gap: var(--space-1); min-width: 0; }
+.unitRow > div:first-child { flex: 1; min-width: 0; }
+.unitAdd { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.formActions > span { display: inline-flex; align-items: center; gap: var(--space-1); }
+/* Keyed fade wrapper must keep the icon and text on one line. */
+.formSaved { display: inline-flex; align-items: center; gap: var(--space-1); }
+/* #14 報名與頒獎 */
+.registrationRows { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.registrationRow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr) auto; align-items: center; gap: var(--space-2); }
+.registrationRow > * { min-width: 0; }
+.awardRow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font: var(--fs-sm) / var(--lh-normal) var(--font-sans); }
+.awardRow > div:has(input) { width: calc(var(--space-20) + var(--space-2)); }
+.registrationLink { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--text); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.registrationLink:focus-visible { outline: var(--border-w-thick) solid var(--focus-ring); outline-offset: var(--border-w-thick); }
+.managementGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+.managementGrid[data-view='resources'], .managementGrid[data-view='divisions'] { grid-template-columns: minmax(0, 1fr); }
+.managementColumn, .managementPanel, .allocationColumn { min-width: 0; }
+.managementPanel { padding: var(--space-6); border: var(--border-w) solid var(--border); border-radius: var(--radius-lg); background: var(--surface); scroll-margin-top: var(--space-6); }
+.panelHeader { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-4); }
+.panelHeader span { color: var(--text-muted); font: var(--fs-xs) / var(--lh-normal) var(--font-mono); }
+.panelNote { margin: var(--space-4) 0 0; }
+.managementList, .managementStack { display: grid; min-width: 0; gap: var(--space-4); }
+.eventDayCard { min-width: 0; box-shadow: none !important; overflow: visible; }
+.eventDayForm { display: grid; gap: var(--space-4); min-width: 0; }
+.eventDayRow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .5fr) minmax(0, .5fr) auto auto; align-items: end; gap: var(--space-4); padding-bottom: var(--space-4); border-bottom: var(--border-w) solid var(--border); }
+.eventDayInfo { display: grid; gap: var(--space-2); align-self: center; min-width: 0; }
+.eventDayInfo h3 { margin: 0; font: var(--fw-semibold) var(--fs-md) / var(--lh-normal) var(--font-sans); }
+.eventDayStatus, .actionStatus { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.actionStatus { color: var(--text-muted); font: var(--fs-xs) / var(--lh-relaxed) var(--font-sans); overflow-wrap: anywhere; }
+.actionStatusText { display: inline-flex; align-items: center; gap: var(--space-2); }
+.actionStatus:empty,.eventDayStatus:has(> .actionStatus:empty):not(:has(> .actionStatus:not(:empty))) { display: none; }
+.breakSection { min-width: 0; }
+.breakList { display: grid; gap: var(--space-3); min-inline-size: 0; padding: 0; margin: 0; border: 0; }
+.breakList > legend { margin-bottom: var(--space-3); }
+.breakList > button { justify-self: start; }
+.breakRow { min-inline-size: 0; margin: 0; padding: var(--space-3); border: var(--border-w) solid var(--border); border-radius: var(--radius-md); background: var(--surface-2); }
+.breakFields { display: grid; grid-template-columns: minmax(0, .6fr) minmax(0, .6fr) minmax(0, 1.4fr) auto; align-items: end; gap: var(--space-3); }
+.courtsList { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--space-32) * 2), 1fr)); column-gap: var(--space-6); border-top: var(--border-w) solid var(--surface-3); }
+.courtItem { min-width: 0; padding: var(--space-1) 0; border-bottom: var(--border-w) solid var(--surface-3); }
+.courtItemRow { display: flex; align-items: center; gap: var(--space-1); }
+.courtName { flex: 1; min-width: 0; display: grid; gap: var(--space-1); }
+.courtRow { display: grid; grid-template-columns: var(--space-8) minmax(0, 1fr); align-items: center; gap: var(--space-1); }
+.courtNo, .divisionOrder { font: var(--fw-bold) var(--fs-xs) / var(--lh-normal) var(--font-mono); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.courtName .saveStatus:has(> span:empty:only-child) { display: none; }
+.courtNameInput { box-sizing: border-box; width: 100%; min-width: 0; height: var(--control-sm); padding: 0 var(--space-2); border: var(--border-w) solid transparent; border-radius: var(--radius-sm); background: transparent; color: var(--text); font: var(--fw-medium) var(--fs-sm) / 1 var(--font-sans); transition: border-color var(--dur-fade-fast), box-shadow var(--dur-fast); }
+.courtNameInput:hover { border-color: var(--border-strong); }
+.courtNameInput:focus { outline: none; border-color: var(--accent); background: var(--surface); box-shadow: 0 0 0 3px var(--focus-ring); }
+.courtNameInput::placeholder { color: var(--text-muted); }
+.panelCount { font: var(--fw-medium) var(--fs-sm) / 1 var(--font-mono); color: var(--text-muted); }
+.addCourtForm { display: grid; gap: var(--space-2); min-width: 0; margin-top: var(--space-4); }
+.addCourtRow { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+.addCourtRow > label { font: var(--text-label); }
+.addCourtCount { width: var(--space-20); }
+.addCourtName { width: calc(var(--space-32) + var(--space-8)); }
+.addCourtSubmit { flex: none; margin-left: auto; }
+.addDetails > summary, .allocationDetails > summary { display: flex; align-items: center; gap: var(--space-2); min-height: var(--control-md); padding: var(--space-3) var(--space-4); cursor: pointer; border: var(--border-w) dashed var(--border-strong); border-radius: var(--radius-md); color: var(--text); font: var(--text-label); }
+.addDetails[open] > summary { margin-bottom: var(--space-3); }
+.addDayForm { display: grid; gap: var(--space-4); }
+.addDayForm > fieldset { background: var(--surface-2); }
+.allocationColumn { grid-column: 1 / -1; scroll-margin-top: var(--space-6); }
+.addDivisionCard { box-shadow: none !important; }
+.addDivisionCard form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; }
+.addDivisionCard form > [role='alert'] { grid-column: 1 / -1; }
+.divisionGroup { min-width: 0; border: var(--border-w) solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+.divisionCard { border: 0 !important; background: transparent !important; box-shadow: none !important; }
+.divisionHeader { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.divisionNameForm { flex: 1; min-width: calc(var(--space-32) * 2); display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.divisionNameForm > div:has(input) { flex: 1; min-width: 0; }
+.divisionTeamCount { font: var(--fs-sm) / var(--lh-normal) var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.divisionActions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); margin-left: auto; }
+.divisionActions > .actionStatus { width: 100%; justify-content: flex-end; }
+.allocationDetails > summary { margin: 0 var(--space-4) var(--space-4); border-style: solid; }
+.allocation { display: grid; gap: var(--space-5); min-width: 0; padding: var(--space-5); border-top: var(--border-w) solid var(--border); background: var(--bg-elevated); border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+.allocation fieldset { display: grid; gap: var(--space-3); border: 0; padding: 0; margin: 0; min-inline-size: 0; }
+.allocation legend { margin-bottom: var(--space-3); font: var(--fw-semibold) var(--fs-xs) / var(--lh-normal) var(--font-mono); letter-spacing: var(--ls-wide); color: var(--text-muted); }
+.dayChoices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: var(--space-3); }
+.dayChoice { display: grid; gap: var(--space-2); min-width: 0; padding: var(--space-3); border: var(--border-w) solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+.dayChoice[data-selected='true'] { border-color: var(--border-strong); }
+.dayChoice > button { display: flex; align-items: center; gap: var(--space-2); text-align: left; min-height: var(--control-sm); padding: 0; border: 0; background: transparent; color: var(--text); font: var(--text-label); cursor: pointer; overflow-wrap: anywhere; }
+.dayChoice > button svg { flex: none; }
+.chips { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: var(--space-1); }
+.chips > p { grid-column: 1 / -1; }
+.chips button { display: flex; align-items: center; justify-content: center; gap: var(--space-1); min-height: var(--control-sm); padding: var(--space-1); border: var(--border-w) solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text-muted); font: var(--fs-xs) / var(--lh-normal) var(--font-mono); cursor: pointer; }
+.chips button[aria-pressed='true'] { background: var(--surface-3); color: var(--text); border-color: var(--border-strong); font-weight: var(--fw-bold); }
+.chips button:disabled, .dayChoice button:disabled { cursor: not-allowed; opacity: .55; }
+.windowFields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.saveStatus { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); color: var(--text-muted); font: var(--fs-xs) / var(--lh-relaxed) var(--font-sans); }
+.saveStatus > span { display: inline-flex; align-items: center; gap: var(--space-1); overflow-wrap: anywhere; }
+.saveStatusText { display: inline-flex; align-items: center; gap: var(--space-1); }
+.saveStatus > div { flex: 1 1 100%; min-width: 0; }
+.retryActions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.readinessTable { width: 100%; min-width: calc(var(--space-32) * 6); border-collapse: collapse; font-size: var(--fs-sm); }
+.readinessTable th, .readinessTable td { overflow-wrap: anywhere; }
+.srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.managementGrid:focus-within { outline-color: var(--focus-ring); }
+.managementGrid button:focus-visible, .managementGrid summary:focus-visible { outline: var(--border-w-thick) solid var(--focus-ring); outline-offset: var(--border-w-thick); }
+.managementGrid .chips button, .managementGrid .dayChoice > button { min-height: var(--control-sm); min-width: 0; }
+.managementGrid .divisionActions > button, .managementGrid .divisionActions form > button { min-height: var(--control-sm); min-width: var(--control-sm); }
+.managementGrid div:has(> input:user-invalid), .basicFields div:has(> input:user-invalid) { border-color: var(--danger) !important; }
+@media (max-width: 68.75rem) {
+  .managementGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .eventDayRow { grid-template-columns: minmax(0, 1fr) repeat(2, minmax(0, .6fr)) auto auto; gap: var(--space-3); }
+  .dayChoices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chips { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .allocationSummary { flex-basis: 100%; }
+}
+@media (max-width: 50rem) {
+  .basicFields, .overviewGrid, .managementGrid, .dayChoices, .unitGroups { grid-template-columns: minmax(0, 1fr); }
+  .registrationRow { grid-template-columns: minmax(0, 1fr) auto; }
+  .registrationRow > :nth-child(2), .registrationRow > :nth-child(3) { grid-column: 1; }
+  .registrationRow > :nth-child(4) { grid-column: 2; grid-row: 1; }
+  .eventDayRow, .breakFields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .eventDayInfo { grid-column: 1 / -1; }
+  .addDivisionCard form { grid-template-columns: minmax(0, 1fr); }
+  .chips { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .divisionNameForm { min-width: 0; flex-basis: 100%; }
+}
+/* #44 共用場地排法 */
+.policyGroup { display: grid; gap: var(--space-3); margin: 0; padding: 0; border: 0; min-width: 0; }
+.policyGroup legend { margin-bottom: var(--space-2); font: var(--fw-semibold) var(--fs-sm) / var(--lh-normal) var(--font-sans); }
+.policyGroup label { display: flex; align-items: flex-start; gap: var(--space-2); font-size: var(--fs-sm); }
+.policyGroup input { accent-color: var(--text); margin-top: var(--space-1); }
+.policyGroup label > span { display: grid; gap: var(--space-1); }
+.policyGroup small { color: var(--text-muted); font-size: var(--fs-xs); }
+.policyGroup label[data-disabled='true'] { color: var(--text-muted); }
+.policyNote { margin: 0; color: var(--text-muted); font: var(--fs-sm) / var(--lh-normal) var(--font-sans); }

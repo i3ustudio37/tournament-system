@@ -1,0 +1,75 @@
+/* ============================================================
+   5071 — ELEVATION & MOTION
+   Shadows are cool/neutral and restrained (no glow, no neon).
+   A dedicated crimson-tinted shadow is used ONLY for the
+   primary CTA to lift it off dark surfaces.
+   ============================================================ */
+
+:root {
+  /* Neutral elevation (dark UI reads mostly via borders + fills;
+     shadows stay subtle) */
+  --shadow-xs:  0 1px 2px rgba(0,0,0,0.30);
+  --shadow-sm:  0 2px 6px rgba(0,0,0,0.35);
+  --shadow-md:  0 6px 18px rgba(0,0,0,0.40);
+  --shadow-lg:  0 16px 40px rgba(0,0,0,0.48);
+  --shadow-xl:  0 28px 70px rgba(0,0,0,0.55);
+
+  /* Accent lift for primary actions */
+  --shadow-accent: 0 8px 24px rgba(220,16,69,0.32);
+
+  /* Inset for pressed / track wells */
+  --shadow-inset: inset 0 1px 2px rgba(0,0,0,0.35);
+
+  /* Motion — snappy + athletic. Short durations, decisive easing.
+     No bounce, no long fades. */
+  --dur-fast:   120ms; /* @kind other */
+  --dur-base:   180ms; /* @kind other */
+  --dur-slow:   280ms; /* @kind other */
+  --dur-fade-fast: var(--dur-fast); /* @kind other */
+  --dur-fade-base: var(--dur-base); /* @kind other */
+  --dur-fade-slow: var(--dur-slow); /* @kind other */
+  --ease-out:   cubic-bezier(0.16, 1, 0.3, 1);   /* @kind other */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* @kind other */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1); /* @kind other */
+
+  /* Press feedback */
+  --press-scale: 0.97; /* @kind other */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms; /* @kind other */
+    --dur-base: 0ms; /* @kind other */
+    --dur-slow: 0ms; /* @kind other */
+    --dur-fade-fast: 120ms; /* @kind other */
+    --dur-fade-base: 120ms; /* @kind other */
+    --dur-fade-slow: 120ms; /* @kind other */
+  }
+}
+
+:root {
+  --shadow-capsule: 0 2px 8px rgba(0,0,0,.12);
+  --shadow-capsule-floating: 0 2px 8px rgba(0,0,0,.14);
+  --shadow-capsule-big: 0 8px 24px rgba(0,0,0,.16);
+}
+
+/* Light-surface softer neutral shadows (G10) */
+:root {
+  --shadow-light-sm: 0 2px 6px rgba(26, 26, 25, 0.08);
+  --shadow-light-md: 0 6px 18px rgba(26, 26, 25, 0.12);
+  --shadow-light-lg: 0 16px 40px rgba(26, 26, 25, 0.16);
+  --shadow-light-xl: 0 28px 70px rgba(26, 26, 25, 0.22);
+}
+
+/* Surface elevation follows the nearest themed container. */
+:root, [data-theme="dark"] {
+  --shadow-surface-md: var(--shadow-md);
+  --shadow-surface-lg: var(--shadow-lg);
+  --shadow-surface-xl: var(--shadow-xl);
+}
+
+[data-theme="light"] {
+  --shadow-surface-md: var(--shadow-light-md);
+  --shadow-surface-lg: var(--shadow-light-lg);
+  --shadow-surface-xl: var(--shadow-light-xl);
+}

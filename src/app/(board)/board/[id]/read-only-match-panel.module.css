@@ -1,0 +1,28 @@
+.host [role='dialog'] > div > div > div:first-child { position: relative; padding: 24px 72px 20px 26px; }
+.host [role='dialog'] h2 { font-weight: 400; line-height: normal; }
+.host [role='dialog'] button { position: absolute; top: 22px; right: 22px; }
+.done [role='dialog'] > div > div > div:first-child { border-bottom: 0; }
+.header { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 20px; align-items: start; }
+.number { min-width: 52px; text-align: center; padding-top: 4px; font: 700 64px/.9 var(--font-display); font-variant-numeric: tabular-nums; }
+.meta { display: block; }
+.caption { display: block; font-size: var(--fs-sm); color: var(--text-muted); font-variant-numeric: tabular-nums; margin-bottom: 6px; }
+.teams, .result { display: flex; flex-direction: column; gap: 2px; font-size: 20px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.result { display: grid; grid-template-columns: max-content max-content; justify-content: start; column-gap: 24px; row-gap: 2px; align-items: baseline; }
+.resultRow { display: contents; }
+.result b { font: 600 26px/1.2 var(--font-display); font-variant-numeric: tabular-nums; text-align: right; }
+.winner { color: var(--success); }
+.result b.winner { font-weight: 700; }
+.loser { color: var(--text-subtle); font-weight: 400; }
+.minutes { display: flex; align-items: baseline; gap: 4px; margin-top: 8px; color: var(--danger); white-space: nowrap; }
+.minutes em { font-style: normal; font-size: var(--fs-sm); font-weight: 600; }
+.minutes b { font: 700 30px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.minutes small { font-size: 15px; font-weight: 600; }
+.start { color: var(--text-muted); }
+.host [role='dialog'] > div > div > div:first-child > div { width: 100%; }
+.host [role='dialog'] button { border: 0; font-size: 16px; }
+.result b.loser { font-weight: 400; }
+.host [role='dialog'] { line-height: normal; }
+.host [role='dialog'] h2 { letter-spacing: normal; }
+.minutes { font-size: 16px; }
+.minutes em { font-variant-numeric: tabular-nums; }
+.host [role='dialog'] > div > div > div:first-child { line-height: normal; }

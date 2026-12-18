@@ -1,0 +1,20 @@
+[
+  {"id":"W6-01","scenario":"pending","code":null},
+  {"id":"W6-02","scenario":"called","code":null},
+  {"id":"W6-03","scenario":"first-round","code":"not_latest_round"},
+  {"id":"W6-04","scenario":"earlier-round","code":"not_latest_round"},
+  {"id":"W6-05","scenario":"reserved-round","code":"not_latest_round"},
+  {"id":"W6-06","scenario":"playing","code":"round_started"},
+  {"id":"W6-07","scenario":"scored","code":"round_started"},
+  {"id":"W6-08","scenario":"end-scores","code":"round_started"},
+  {"id":"W6-09","scenario":"advancement-entries","code":"advancement_submitted"},
+  {"id":"W6-10","scenario":"advancement-draw","code":"advancement_submitted"},
+  {"id":"W6-11","scenario":"later-stage-started","code":"advancement_submitted"},
+  {"id":"W6-12","scenario":"unpublished","code":"not_published"},
+  {"id":"W6-13","scenario":"non-swiss","code":"not_swiss"},
+  {"id":"W6-14","scenario":"malformed-round","code":"stale_snapshot"},
+  {"id":"W6-15","scenario":"pre-w5-reservations","code":null},
+  {"id":"W6-16","scenario":"pre-w5-no-restorable-slots","code":"stale_snapshot"},
+  {"id":"W6-17","scenario":"snapshot-mismatch","code":"stale_snapshot"},
+  {"id":"W6-18","scenario":"different-bye","code":"stale_snapshot"}
+]

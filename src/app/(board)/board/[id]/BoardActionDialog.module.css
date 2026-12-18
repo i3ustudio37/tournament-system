@@ -1,0 +1,8 @@
+.host [role=dialog]{max-height:calc(100dvh - var(--space-12));display:flex;flex-direction:column}
+.host [role=dialog]>div{flex:none}
+.host [role=dialog]>div:first-child{gap:var(--space-3)}
+.host [role=dialog]>div:first-child h3{flex:1;min-width:0;line-height:1.5 !important}
+.host [role=dialog]>div:first-child button:disabled{opacity:.45;cursor:not-allowed}
+.host [role=dialog]>div:nth-child(2){min-height:0;flex:1 1 auto;overflow:auto;overscroll-behavior:contain}
+.host [role=dialog]>div:nth-child(2):empty{display:none}
+.host [role=dialog]>div:nth-child(2):empty+[data-footer-compact]{border-top:0 !important}

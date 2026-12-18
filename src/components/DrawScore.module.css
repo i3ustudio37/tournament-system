@@ -1,0 +1,2 @@
+.score { display: inline-flex; align-items: center; gap: var(--border-w-thick); white-space: nowrap; }
+.score > span { display: inline-block; padding: var(--space-0) calc(var(--space-1) - var(--border-w)); border-radius: var(--radius-sm); background: var(--n-300); color: var(--on-accent); font-weight: 700; font-variant-numeric: tabular-nums; }

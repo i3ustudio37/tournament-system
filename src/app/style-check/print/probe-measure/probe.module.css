@@ -1,0 +1,11 @@
+.block {
+  height: 420px;
+}
+
+/* The PDF harness switches media after the two screen pages have mounted.
+   The shared beforeprint handler then measures three larger print blocks. */
+@media print {
+  .block {
+    height: 600px;
+  }
+}

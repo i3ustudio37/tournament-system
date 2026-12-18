@@ -1,0 +1,41 @@
+.cell.cell {
+  padding: 0;
+  text-align: center;
+  vertical-align: top;
+}
+
+.diagonal {
+  background: linear-gradient(to top right,
+    transparent calc(50% - var(--border-w) / 2),
+    var(--text) calc(50% - var(--border-w) / 2),
+    var(--text) calc(50% + var(--border-w) / 2),
+    transparent calc(50% + var(--border-w) / 2));
+  print-color-adjust: exact;
+}
+
+.match {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  min-height: 56px;
+  padding: var(--space-1) 0;
+}
+
+.match + .match {
+  border-top: var(--border-w) dashed var(--text);
+}
+
+.matchNo {
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+
+.score {
+  white-space: nowrap;
+  font-size: var(--fs-md);
+  font-variant-numeric: tabular-nums;
+}
+
+.score [data-winner] {
+  font-weight: var(--fw-bold);
+}

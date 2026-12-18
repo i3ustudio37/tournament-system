@@ -1,0 +1,81 @@
+.identity {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  max-width: 100%;
+  color: var(--text);
+}
+
+.appIcon {
+  display: block;
+  flex: 0 0 auto;
+  width: var(--space-12);
+  height: var(--space-12);
+  border-radius: var(--radius-lg);
+  object-fit: contain;
+}
+
+.productName {
+  min-width: 0;
+  overflow: hidden;
+  color: inherit;
+  font: var(--fw-semibold) var(--fs-xl) / var(--lh-snug) var(--font-sans);
+  letter-spacing: var(--ls-tight);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.compact {
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+}
+
+.compact .appIcon {
+  width: var(--space-10);
+  height: var(--space-10);
+  border-radius: var(--radius-md);
+}
+
+.compact .productName {
+  font-size: var(--fs-sm);
+  letter-spacing: var(--ls-normal);
+}
+
+.brandFooter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding-block: var(--space-4);
+  border-top: var(--border-w) solid var(--border);
+  color: var(--text-muted);
+}
+
+.studioName {
+  font: var(--fw-medium) var(--fs-2xs) / var(--lh-normal) var(--font-sans);
+  white-space: nowrap;
+}
+
+.studioLogoLight {
+  display: none;
+}
+
+:global([data-theme="light"]) .studioLogoLight {
+  display: block;
+}
+
+:global([data-theme="light"]) .studioLogoDark {
+  display: none;
+}
+
+@media print {
+  .studioLogoLight {
+    display: block;
+  }
+
+  .studioLogoDark {
+    display: none;
+  }
+}

@@ -1,0 +1,3 @@
+@media (prefers-reduced-motion: reduce) {
+  .scrim { animation: global(fade-in) 120ms var(--ease-out) 0s 1 both !important; }
+}

@@ -1,0 +1,495 @@
+/* Frozen legacy bracket print layout. */
+.bracketPrint { display: none; }
+
+@media print {
+  @page organizer-bracket-landscape {
+    size: 297mm 210mm;
+    margin: 0;
+  }
+
+  .bracketPrint {
+    display: block;
+    color: var(--text);
+    background: var(--n-0);
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .bracketPrint tr {
+    break-inside: avoid;
+  }
+
+  .bracketPrint thead {
+    display: table-header-group;
+  }
+
+  .bracketPrint a[href] {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  /* Bracket sheet classes come from PrintBracketSheets. */
+  .bracketPrint > :global(.print-bracket-sheets) { display: block !important; }
+
+  .bracketPrint :global(.print-sheet) {
+    display: grid;
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+    min-height: 188mm;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 4mm;
+    color: var(--text);
+    background: var(--surface);
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .bracketPrint :global(.print-sheet--landscape) {
+    page: organizer-bracket-landscape;
+    width: 297mm;
+    height: 192mm;
+    min-height: 0;
+    padding: 8mm 10mm;
+  }
+
+  .bracketPrint :global(.print-sheet--landscape .print-sheet-content) {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .bracketPrint :global(.print-sheet--portrait) {
+    page: organizer-bracket-portrait;
+    min-height: 271mm;
+  }
+
+  .bracketPrint :global(.print-bracket-sheets > .print-sheet:last-child) {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .bracketPrint :global(.print-sheet-header) {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 8mm;
+    padding-bottom: 3mm;
+    border-bottom: 2px solid var(--text);
+  }
+
+  .bracketPrint :global(.print-sheet-header h1),
+  .bracketPrint :global(.print-sheet-title),
+  .bracketPrint :global(.print-sheet-eyebrow),
+  .bracketPrint :global(.print-sheet-event-meta) {
+    margin: 0;
+  }
+
+  .bracketPrint :global(.print-sheet-header h1) {
+    font-size: 17pt;
+    line-height: 1.1;
+  }
+
+  .bracketPrint :global(.print-sheet-title) {
+    margin-top: 1.5mm;
+    font-size: 10pt;
+    font-weight: 600;
+  }
+
+  .bracketPrint :global(.print-sheet-eyebrow),
+  .bracketPrint :global(.print-sheet-event-meta) {
+    color: var(--text-muted);
+    font-size: 8.5pt;
+  }
+
+  .bracketPrint :global(.print-sheet-event-meta) {
+    max-width: 42%;
+    text-align: right;
+  }
+
+  .bracketPrint :global(.print-sheet-content) {
+    min-width: 0;
+  }
+
+  .bracketPrint :global(.print-bracket-area) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 35mm;
+    align-items: center;
+    gap: 4mm;
+    min-height: 0;
+    height: 100%;
+  }
+
+  .bracketPrint :global(.print-bracket-area:not(.print-bracket-area--double)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bracketPrint :global(.print-bracket-diagram) {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    /* Leave room below the header for a title that wraps. A percentage does not resolve here under print
+       layout, so a large draw would be cut off instead of scaled. */
+    max-height: 133mm;
+    overflow: visible;
+  }
+
+  .bracketPrint :global(.print-bracket-connectors path) {
+    fill: none;
+    stroke: var(--text-muted);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .bracketPrint :global(.print-bracket-round),
+  .bracketPrint :global(.print-bracket-region),
+  .bracketPrint :global(.print-bracket-match-meta),
+  .bracketPrint :global(.print-bracket-note) {
+    font-family: var(--font-mono);
+    fill: var(--text-muted);
+  }
+
+  .bracketPrint :global(.print-bracket-round) {
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .bracketPrint :global(.print-bracket-region) {
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .bracketPrint :global(.print-bracket-match rect),
+  .bracketPrint :global(.print-bracket-champion rect) {
+    fill: var(--surface);
+    stroke: var(--text-muted);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .bracketPrint :global(.print-bracket-match line),
+  .bracketPrint :global(.print-bracket-champion line) {
+    stroke: var(--border-strong);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .bracketPrint :global(.print-bracket-match-meta) {
+    font-family: var(--font-sans);
+    font-size: 8px;
+  }
+
+  .bracketPrint :global(.print-bracket-loser) {
+    fill: var(--text-muted);
+    text-decoration: line-through;
+  }
+
+  .bracketPrint :global(.print-bracket-team) {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    fill: var(--text);
+  }
+
+  .bracketPrint :global(.print-bracket-score) {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    fill: var(--text);
+  }
+
+  .bracketPrint :global(.print-bracket-note) {
+    font-size: 8px;
+  }
+
+  .bracketPrint :global(.print-placement-list) {
+    align-self: center;
+    border-left: 1px solid var(--border-strong);
+    padding-left: 3mm;
+  }
+
+  .bracketPrint :global(.print-placement-list h2),
+  .bracketPrint :global(.print-placement-list p) {
+    margin: 0;
+  }
+
+  .bracketPrint :global(.print-placement-list h2) {
+    margin-bottom: 3mm;
+    font-size: 11pt;
+  }
+
+  .bracketPrint :global(.print-placement-list p) {
+    display: grid;
+    gap: 2mm;
+    margin-bottom: 5mm;
+    font-size: 8.5pt;
+  }
+
+  .bracketPrint :global(.print-placement-list strong) {
+    min-height: 8mm;
+    border-bottom: 1px solid var(--text-muted);
+    font-weight: 400;
+  }
+
+  .bracketPrint :global(.print-group-heading),
+  .bracketPrint :global(.print-swiss-rounds h2) {
+    margin: 0 0 2mm;
+    font-size: 10pt;
+  }
+
+  .bracketPrint :global(.print-cross-table) {
+    width: 100%;
+    margin-bottom: 5mm;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 7.5pt;
+  }
+
+  .bracketPrint :global(.print-cross-table thead),
+  .bracketPrint :global(.print-match-list thead) {
+    display: table-header-group;
+  }
+
+  .bracketPrint :global(.print-cross-table th),
+  .bracketPrint :global(.print-cross-table td) {
+    padding: 1mm 1.2mm;
+    border: 0.2mm solid var(--border);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .bracketPrint :global(.print-cross-table th:first-child),
+  .bracketPrint :global(.print-cross-table td:first-child) {
+    width: 30mm;
+    text-align: left;
+  }
+
+  .bracketPrint :global(.print-cross-table .print-table-context),
+  .bracketPrint :global(.print-match-list .print-table-context) {
+    border: 0;
+    border-bottom: 1px solid var(--text-muted);
+    padding: 1.5mm 0;
+    color: var(--text-muted);
+    text-align: left;
+    font-size: 7.5pt;
+    font-weight: 600;
+  }
+
+  .bracketPrint :global(.print-sheet--portrait .cross-table) {
+    margin-bottom: 5mm;
+  }
+
+  .bracketPrint :global(.print-sheet--portrait .data-table) {
+    overflow: visible !important;
+  }
+
+  .bracketPrint :global(.print-sheet--portrait .data-table table) {
+    min-width: 0 !important;
+    width: 100% !important;
+    table-layout: fixed;
+  }
+
+  .bracketPrint :global(.print-sheet--portrait .data-table th),
+  .bracketPrint :global(.print-sheet--portrait .data-table td) {
+    padding: 1mm 1.2mm !important;
+    font-size: 7.5pt;
+    overflow-wrap: anywhere;
+  }
+
+  .bracketPrint :global(.print-match-list) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.5pt;
+  }
+
+  .bracketPrint :global(.print-match-list th) {
+    padding: 1.5mm 2mm;
+    border-bottom: 1px solid var(--text-muted);
+    color: var(--text-muted);
+    text-align: left;
+    font-size: 7.5pt;
+  }
+
+  .bracketPrint :global(.print-match-list tbody tr) {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .bracketPrint :global(.print-match-list td) {
+    padding: 1.5mm 2mm;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .bracketPrint :global(.print-match-number) {
+    display: block;
+    margin-bottom: 0.4mm;
+    color: var(--text-muted);
+    font-size: 6.5pt;
+    font-family: var(--font-mono);
+  }
+
+  .bracketPrint :global(.print-round-start td) {
+    border-top: 2px solid var(--text);
+  }
+
+  .bracketPrint :global(.print-score) {
+    font-family: var(--font-mono);
+    white-space: nowrap;
+  }
+
+  .bracketPrint :global(.print-versus),
+  .bracketPrint :global(.print-match-note),
+  .bracketPrint :global(.print-pending) {
+    color: var(--text-muted);
+  }
+
+  .bracketPrint :global(.print-swiss-rounds) {
+    display: grid;
+    gap: 5mm;
+  }
+
+  .bracketPrint :global(.print-swiss-rounds section) {
+    break-inside: avoid-page;
+  }
+
+  .bracketPrint :global(.print-pending) {
+    font-size: 9pt;
+  }
+
+  .bracketPrint :global(.print-gde-grid) {
+    display: grid;
+    height: 100%;
+    min-height: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 4mm;
+  }
+
+  .bracketPrint :global(.print-gde-grid--1) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .bracketPrint :global(.print-gde-grid--2) {
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .bracketPrint :global(.print-gde-grid--3 > :last-child) {
+    grid-column: 1 / -1;
+  }
+
+  .bracketPrint :global(.print-gde-group) {
+    display: grid;
+    min-width: 0;
+    min-height: 0;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    align-content: start;
+    gap: 1.5mm;
+    overflow: hidden;
+    padding: 2mm;
+    border: 1px solid var(--border-strong);
+    break-inside: avoid-page;
+  }
+
+  .bracketPrint :global(.print-gde-group-header) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 1mm 2mm;
+    color: var(--text-muted);
+    font-size: 7pt;
+  }
+
+  .bracketPrint :global(.print-gde-group-header strong) {
+    color: var(--text);
+    font-size: 10pt;
+  }
+
+  .bracketPrint :global(.print-gde-bracket) {
+    display: grid;
+    min-width: 0;
+    min-height: 0;
+    place-items: center;
+    overflow: hidden;
+  }
+
+  .bracketPrint :global(.print-gde-bracket .bracket-scroll) {
+    display: grid;
+    width: 100%;
+    min-width: 0;
+    place-items: center;
+    overflow: visible !important;
+    padding-bottom: 0 !important;
+  }
+
+  .bracketPrint :global(.print-gde-bracket .bracket-svg) {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 43mm !important;
+  }
+
+  .bracketPrint :global(.print-gde-bracket .bracket-region-band) {
+    fill: var(--surface-2);
+  }
+
+  .bracketPrint :global(.print-gde-schedule) {
+    display: grid;
+    gap: 0.5mm;
+    margin: 0;
+    padding: 1mm 0 0;
+    border-top: 1px solid var(--border);
+    list-style: none;
+  }
+
+  .bracketPrint :global(.print-gde-schedule li) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 1mm 2mm;
+    color: var(--text-muted);
+    font-size: 6.2pt;
+    line-height: 1.15;
+  }
+
+  .bracketPrint :global(.print-gde-schedule li > :first-child) {
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+
+  .bracketPrint :global(.print-gde-placements) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7mm 2mm;
+    margin: 0;
+    padding: 1mm 0 0;
+    border-top: 1px solid var(--border);
+    list-style: none;
+  }
+
+  .bracketPrint :global(.print-gde-placements li) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 0.8fr) auto;
+    align-items: baseline;
+    gap: 1mm;
+    min-width: 0;
+    font-size: 6.5pt;
+  }
+
+  .bracketPrint :global(.print-gde-placements li strong) {
+    white-space: nowrap;
+  }
+
+  .bracketPrint :global(.print-gde-placements li span) {
+    overflow-wrap: anywhere;
+  }
+
+  .bracketPrint :global(.print-gde-placements li small) {
+    color: var(--text-muted);
+    font-size: 5.2pt;
+    overflow-wrap: anywhere;
+  }
+
+  .bracketPrint :global(.print-gde-placements li b) {
+    color: var(--success);
+    font-size: 6pt;
+  }
+}

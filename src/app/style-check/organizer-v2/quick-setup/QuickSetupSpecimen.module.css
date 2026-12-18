@@ -1,0 +1,6 @@
+.index {
+  margin-inline: auto;
+  max-width: var(--container);
+  padding: var(--space-8) var(--space-6);
+}
+.index li { margin-block: var(--space-2); }

@@ -1,0 +1,17 @@
+.canvas {
+  width: 100%;
+  margin: 0 auto;
+}
+.canvas[data-width="1440"] { max-width: 1440px; }
+.canvas[data-width="1024"] { max-width: 1024px; }
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 12px 20px;
+  font-size: 13px;
+}
+.controls a[aria-current="page"] {
+  font-weight: 700;
+  color: var(--accent);
+}

@@ -1,0 +1,43 @@
+.timeline { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); min-width: 0; }
+.hint { color: var(--text-muted); font-size: var(--fs-xs); }
+.viewport { min-width: 0; max-height: calc(var(--space-32) * 5); max-width: 100%; overflow: auto; border: var(--border-w) solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+.viewport:focus-visible { outline: var(--border-w-thick) solid var(--focus-ring); outline-offset: var(--space-1); }
+.table { width: max-content; border-collapse: separate; border-spacing: 0; text-align: left; }
+.caption { position: absolute; width: var(--space-1); height: var(--space-1); overflow: hidden; clip-path: inset(50%); }
+.table th, .table td { min-width: calc(var(--space-32) * 1.75); max-width: calc(var(--space-32) * 1.75); padding: var(--space-2); border-right: var(--border-w) solid var(--border); border-bottom: var(--border-w) solid var(--border); vertical-align: top; }
+.table th { color: var(--text-muted); font: var(--fw-bold) var(--fs-xs)/var(--lh-normal) var(--font-mono); background: var(--surface-2); }
+.table thead th { position: sticky; top: 0; z-index: 2; }
+.table th small { display: block; margin-top: var(--space-1); font: var(--fw-medium) var(--fs-2xs)/var(--lh-normal) var(--font-sans); overflow-wrap: anywhere; }
+.table .time, .table .corner { position: sticky; left: 0; min-width: var(--space-24); max-width: var(--space-24); }
+.table .time { z-index: 1; color: var(--text); font-variant-numeric: tabular-nums; }
+.table .corner { z-index: 3; }
+.table [data-current='true'] { background: color-mix(in srgb, var(--accent) 7%, var(--surface-2)); }
+.cellStack { display: grid; gap: var(--space-2); }
+.match { display: grid; gap: var(--space-2); padding: var(--space-3); border: var(--border-w) solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); min-width: 0; }
+.match[data-conditional='true'] { border-style: dashed; }
+.match[data-conflicted='true'] { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 9%, var(--surface)); }
+.match[data-dimmed='true'] { opacity: 0.5; }
+.number { font: var(--fw-bold) var(--fs-md)/var(--lh-tight) var(--font-display); font-variant-numeric: tabular-nums; }
+.meta, .notice { color: var(--text-muted); font: var(--fw-regular) var(--fs-xs)/var(--lh-normal) var(--font-sans); overflow-wrap: anywhere; }
+.score { font: var(--fw-bold) var(--fs-md)/var(--lh-tight) var(--font-mono); font-variant-numeric: tabular-nums; }
+.actions { display: flex; flex-wrap: wrap; justify-content: flex-end; }
+.printTimeline { display: none; }
+@media print {
+  .viewport { display: none; }
+  /* Block, not grid: a grid that breaks across pages keeps later siblings at
+     their unfragmented offset, so the bye list landed on the table (#103 X1). */
+  .timeline { display: block; }
+  .printTimeline { display: block; }
+  .printBlock + .printBlock { margin-top: 6mm; }
+  .printBlock { break-before: page; }
+  .printBlock:first-child { break-before: auto; }
+  .table { width: 100%; table-layout: fixed; }
+  .table th, .table td { min-width: 0; max-width: none; width: auto; padding: 1mm; }
+  .table thead { display: table-header-group; }
+  .table thead th, .table .time, .table .corner { position: static; }
+  .table .time, .table .corner { width: 16mm; min-width: 0; max-width: none; }
+  .match { padding: 1.5mm; break-inside: avoid; }
+  .number, .score { font-size: var(--fs-xs); }
+  .meta, .notice { font-size: var(--fs-3xs); }
+  .table tr { break-inside: avoid; }
+}

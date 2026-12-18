@@ -1,0 +1,12 @@
+.press[data-pressed='true']:not(:disabled), .press:focus-visible:active:not(:disabled) {
+  transform: scale(var(--press-scale));
+  filter: brightness(.96);
+  transition-duration: 0ms !important;
+}
+.spinner { animation: pressSpin .8s linear infinite; }
+@keyframes pressSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .press { transition: background-color var(--dur-fade-fast) var(--ease-standard), border-color var(--dur-fade-fast) var(--ease-standard) !important; }
+  .press[data-pressed='true'], .press:focus-visible:active { transform: none !important; }
+  .spinner { animation: none; }
+}

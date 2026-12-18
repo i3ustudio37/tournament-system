@@ -1,0 +1,165 @@
+.page[data-print-page] {
+  gap: var(--space-3);
+}
+
+.diagram {
+  position: relative;
+  width: 1027px;
+  height: 584px;
+  color: var(--text);
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: var(--text);
+  stroke-width: var(--border-w);
+}
+
+.heading,
+.match,
+.place {
+  position: absolute;
+  width: 150px;
+}
+
+.heading {
+  top: 0;
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-semibold);
+}
+
+.match[data-align="right"] { text-align: right; }
+.match[data-align="center"] { text-align: center; }
+
+.metadata {
+  position: absolute;
+  inset: -15px 0 auto;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--fs-3xs);
+  font-weight: var(--fw-regular);
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.match .matchBox {
+  font-size: var(--fs-xs);
+  background: var(--n-0);
+}
+
+/* Match metadata is positioned separately so it doesn't move the box or its connectors. */
+.matchBox > :first-child { display: none; }
+
+.match[data-align="right"] .matchBox { direction: rtl; }
+.match[data-align="right"] .matchBox span { direction: ltr; }
+.matchBox span:nth-child(2) { text-align: left; }
+.match[data-align="right"] .matchBox span:nth-child(2) { text-align: right; }
+.match[data-align="right"] .matchBox span:last-child {
+  border-inline-start: 0;
+  border-right: var(--border-w) solid var(--text);
+}
+
+.diagram .place {
+  display: block;
+  height: 34px;
+  padding-block: 0;
+  background: var(--n-0);
+  text-align: center;
+  font-size: var(--fs-xs);
+  line-height: 26px;
+}
+
+.place > strong { display: block; }
+.place .metadata { top: -19px; }
+
+.tilePage[data-print-page] {
+  position: relative;
+  gap: var(--space-3);
+}
+
+.tilePage[data-print-page] > header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  height: 32px;
+}
+
+.tilePage[data-print-page] > header > h1,
+.tilePage[data-print-page] > header h2 {
+  color: var(--text);
+  font-size: var(--fs-md);
+}
+
+.tilePage[data-print-page] > header > h1 { white-space: nowrap; }
+.tilePage[data-first-tile] > header > h1::after { content: " ·"; }
+.tilePage[data-print-page]:not([data-first-tile]) > header > h1 { display: none; }
+.tilePage[data-print-page] > header > div { flex: 1; }
+
+.tilePage[data-print-page] > header > div > span:nth-child(2) {
+  display: inline;
+  font-size: var(--fs-2xs);
+}
+
+.tile {
+  position: relative;
+  width: 1027px;
+  height: 620px;
+  overflow: hidden;
+}
+
+.tile > .diagram { height: 620px; }
+
+.tile::before,
+.tile[data-vertical-seam]::after {
+  position: absolute;
+  z-index: 1;
+  content: "";
+  pointer-events: none;
+}
+
+.tile::before { inset-block: 0; }
+.tile[data-horizontal-seam="left"]::before { left: 0; border-left: var(--border-w) dashed var(--text); }
+.tile[data-horizontal-seam="right"]::before { right: 0; border-right: var(--border-w) dashed var(--text); }
+.tile[data-vertical-seam]::after { inset-inline: 0; }
+.tile[data-vertical-seam="top"]::after { top: 0; border-top: var(--border-w) dashed var(--text); }
+.tile[data-vertical-seam="bottom"]::after { bottom: 0; border-bottom: var(--border-w) dashed var(--text); }
+
+.tileInstruction {
+  position: absolute;
+  inset: auto var(--space-12) var(--space-12);
+  margin: 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--fs-2xs);
+}
+
+@media print {
+  .page[data-print-page],
+  .tilePage[data-print-page] {
+    position: relative;
+    padding-block: var(--space-8);
+  }
+
+  .tilePage[data-print-page] > header {
+    height: auto;
+    min-height: 32px;
+  }
+
+  .tilePage[data-print-page] > header > h1 { white-space: normal; }
+
+  .page .diagram,
+  .tile {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%) scale(0.875);
+    transform-origin: top center;
+  }
+
+  .tileInstruction {
+    inset-block-end: var(--space-8);
+  }
+}

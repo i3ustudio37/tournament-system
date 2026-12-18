@@ -1,0 +1,6 @@
+:global(body):has(.specimen) :global([data-organizer-workspace]) { display: block; }
+:global(body):has(.specimen) :global([data-organizer-notice]) { display: none; }
+
+.desktop { max-width: var(--container); margin-inline: auto; padding: var(--space-6); }
+.phone { padding-inline: var(--space-3); }
+.board { display: flex; min-height: 650px; }

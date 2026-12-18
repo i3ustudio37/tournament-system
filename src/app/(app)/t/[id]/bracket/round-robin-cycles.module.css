@@ -1,0 +1,45 @@
+.cycleGrid {
+  --cycle-scale: 1;
+  --cycle-line-height: calc(var(--space-6) * var(--cycle-scale));
+  --cycle-cell-height: max(
+    calc(var(--space-16) * var(--cycle-scale)),
+    calc(var(--cycle-line-height) * var(--cycle-count) + var(--space-4) * var(--cycle-scale))
+  );
+}
+
+.line {
+  display: block;
+  font-size: calc(var(--capsule-title-size) * var(--cycle-scale));
+  line-height: var(--cycle-line-height);
+  white-space: nowrap;
+}
+
+.line > b {
+  color: var(--text);
+  font-weight: var(--fw-extra);
+}
+
+.line > b[data-cycle-win] {
+  color: var(--green-600);
+}
+
+.line[data-cycle-live] {
+  color: var(--accent);
+}
+
+@media print {
+  .printMultiCycle {
+    /* The printed grid uses a 10px (7.5pt) score instead of the 15px screen score. */
+    --cycle-scale: calc(2 / 3);
+  }
+
+  .printMultiCycle tbody tr {
+    height: var(--cycle-cell-height);
+    break-inside: avoid;
+  }
+
+  .printMultiCycle thead {
+    display: table-header-group;
+  }
+
+}

@@ -1,0 +1,288 @@
+{
+  "description": "Shared cases for isValidTournamentUnits (src/lib/tournaments/units.ts) and private.tournament_units_valid_v1 (M4). {\"repeat\",\"times\"} expands to a repeated string, {\"fill\",\"count\"} to an array of copies.",
+  "cases": [
+    {
+      "label": "empty object (default)",
+      "units": {},
+      "valid": true
+    },
+    {
+      "label": "one host",
+      "units": {
+        "host": [
+          "雲森競技運動社"
+        ]
+      },
+      "valid": true
+    },
+    {
+      "label": "all five categories",
+      "units": {
+        "supervisor": [
+          "雲月運動推廣處"
+        ],
+        "host": [
+          "A 協會",
+          "B 協會"
+        ],
+        "executor": [
+          "C 委員會"
+        ],
+        "coHost": [
+          "D 市政府"
+        ],
+        "sponsor": [
+          "E 公司"
+        ]
+      },
+      "valid": true
+    },
+    {
+      "label": "ten units in one category",
+      "units": {
+        "sponsor": {
+          "fill": "贊助商",
+          "count": 10
+        }
+      },
+      "valid": true
+    },
+    {
+      "label": "duplicates are a TS concern, not invalid storage",
+      "units": {
+        "host": [
+          "A",
+          "A"
+        ]
+      },
+      "valid": true
+    },
+    {
+      "label": "max legal input: 5 x 10 x 100 four-byte characters",
+      "units": {
+        "supervisor": {
+          "fill": {
+            "repeat": "\uD840\uDC00",
+            "times": 100
+          },
+          "count": 10
+        },
+        "host": {
+          "fill": {
+            "repeat": "\uD840\uDC00",
+            "times": 100
+          },
+          "count": 10
+        },
+        "executor": {
+          "fill": {
+            "repeat": "\uD840\uDC00",
+            "times": 100
+          },
+          "count": 10
+        },
+        "coHost": {
+          "fill": {
+            "repeat": "\uD840\uDC00",
+            "times": 100
+          },
+          "count": 10
+        },
+        "sponsor": {
+          "fill": {
+            "repeat": "\uD840\uDC00",
+            "times": 100
+          },
+          "count": 10
+        }
+      },
+      "valid": true
+    },
+    {
+      "label": "JSON null",
+      "units": null,
+      "valid": false
+    },
+    {
+      "label": "array instead of object",
+      "units": [],
+      "valid": false
+    },
+    {
+      "label": "string instead of object",
+      "units": "host",
+      "valid": false
+    },
+    {
+      "label": "unknown key",
+      "units": {
+        "organizer": [
+          "A"
+        ]
+      },
+      "valid": false
+    },
+    {
+      "label": "key with wrong case",
+      "units": {
+        "Host": [
+          "A"
+        ]
+      },
+      "valid": false
+    },
+    {
+      "label": "category is a string, not an array",
+      "units": {
+        "host": "A"
+      },
+      "valid": false
+    },
+    {
+      "label": "category is an object",
+      "units": {
+        "host": {
+          "name": "A"
+        }
+      },
+      "valid": false
+    },
+    {
+      "label": "empty array",
+      "units": {
+        "host": []
+      },
+      "valid": false
+    },
+    {
+      "label": "eleven units",
+      "units": {
+        "sponsor": {
+          "fill": "贊助商",
+          "count": 11
+        }
+      },
+      "valid": false
+    },
+    {
+      "label": "number item",
+      "units": {
+        "host": [
+          1
+        ]
+      },
+      "valid": false
+    },
+    {
+      "label": "null item",
+      "units": {
+        "host": [
+          null
+        ]
+      },
+      "valid": false
+    },
+    {
+      "label": "nested array item",
+      "units": {
+        "host": [
+          [
+            "A"
+          ]
+        ]
+      },
+      "valid": false
+    },
+    {
+      "label": "empty string item",
+      "units": {
+        "host": [
+          ""
+        ]
+      },
+      "valid": false
+    },
+    {
+      "label": "leading space item",
+      "units": {
+        "host": [
+          " A"
+        ]
+      },
+      "valid": false
+    },
+    {
+      "label": "trailing U+3000 item",
+      "units": {
+        "host": [
+          "A\u3000"
+        ]
+      },
+      "valid": false
+    },
+    {
+      "label": "control character item",
+      "units": {
+        "host": [
+          "A\u0001B"
+        ]
+      },
+      "valid": false
+    },
+    {
+      "label": "bidi override item",
+      "units": {
+        "host": [
+          "A\u202EB"
+        ]
+      },
+      "valid": false
+    },
+    {
+      "label": "100 characters",
+      "units": {
+        "host": [
+          {
+            "repeat": "協",
+            "times": 100
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "label": "101 characters",
+      "units": {
+        "host": [
+          {
+            "repeat": "協",
+            "times": 101
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "label": "over 64 KiB",
+      "units": {
+        "host": [
+          {
+            "repeat": "x",
+            "times": 70000
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "label": "one bad category spoils the rest",
+      "units": {
+        "host": [
+          "A"
+        ],
+        "sponsor": []
+      },
+      "valid": false
+    }
+  ]
+}

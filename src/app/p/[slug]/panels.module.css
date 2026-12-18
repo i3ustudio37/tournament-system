@@ -1,0 +1,477 @@
+.panel {
+  display: grid;
+  gap: var(--space-8);
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.block,
+.stage,
+.standingsIntro,
+.standingsStage,
+.fixtureStack,
+.statusStack,
+.roundRobin,
+.tableGrid {
+  display: grid;
+  min-width: 0;
+}
+
+.block {
+  gap: var(--space-3);
+}
+
+.stage {
+  gap: var(--space-4);
+}
+
+.standingsIntro {
+  gap: var(--space-2);
+}
+
+.standingsStage {
+  gap: var(--space-5);
+}
+
+.meta {
+  color: var(--text-muted);
+  font: var(--fw-regular) var(--fs-sm) / var(--lh-normal) var(--font-sans);
+  overflow-wrap: anywhere;
+}
+
+.tieNotice { color: var(--text-muted); font: var(--fw-regular) var(--fs-2xs) / 1.3 var(--font-sans); overflow-wrap: anywhere; text-align: end; }
+.rankMark { color: var(--text-muted); font: var(--fw-regular) var(--fs-xs) / 1 var(--font-sans); white-space: nowrap; }
+
+.label,
+.divisionLabel {
+  color: var(--text-subtle);
+  font: var(--fw-bold) var(--fs-2xs) / 1 var(--font-mono);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.fixtureStack {
+  gap: var(--space-1);
+}
+
+.fixture {
+  font: var(--fw-semibold) var(--fs-sm) / var(--lh-snug) var(--font-sans);
+  overflow-wrap: anywhere;
+}
+
+.versus {
+  padding-inline: var(--space-2);
+  color: var(--text-subtle);
+  font: var(--fw-regular) var(--fs-xs) / 1 var(--font-mono);
+}
+
+.statusStack {
+  gap: var(--space-2);
+}
+
+.statusBadges,
+.stageHeader,
+.pathLegend,
+.champion {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.statusBadges {
+  gap: var(--space-2);
+}
+
+.waitingReason {
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+
+.time,
+.court {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.time {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+}
+
+.time[data-estimated='true'] {
+  color: var(--text-muted);
+}
+
+.court {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+}
+
+.wideContent {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pathLegend {
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-muted);
+  font: var(--fw-regular) var(--fs-sm) / var(--lh-normal) var(--font-sans);
+}
+
+.pathSwatch {
+  display: inline-block;
+  width: var(--space-6);
+  height: var(--border-w-thick);
+  flex: 0 0 auto;
+  border-radius: var(--radius-pill);
+  background: var(--text);
+}
+
+.champion {
+  align-items: center;
+  gap: var(--space-2);
+  font: var(--fw-semibold) var(--fs-md) / var(--lh-normal) var(--font-sans);
+  overflow-wrap: anywhere;
+}
+
+.roundRobin {
+  gap: var(--space-6);
+}
+
+.stageHeader {
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.stageTitle {
+  min-width: 0;
+  font: var(--text-h3);
+  overflow-wrap: anywhere;
+}
+
+.tableGrid {
+  gap: var(--space-8);
+}
+
+.tableGridMulti {
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, calc(var(--space-32) * 3.6)), 1fr)
+  );
+}
+
+@media (max-width: 40rem) {
+  .panel,
+  .block,
+  .stage,
+  .standingsStage,
+  .wideContent,
+  .tableGrid {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+/* Public projections retain the shared calculations and display components. */
+/* 賽程: the list of time slots, or from 64rem the 場地 × 時間 grid in its place. */
+.scheduleViews { display: grid; gap: var(--space-4); min-width: 0; }
+.scheduleGridView { display: none; min-width: 0; }
+.publicTimeline { display: grid; gap: var(--space-4); min-width: 0; }
+.timelineGroup { display: grid; gap: var(--space-2); min-width: 0; }
+.timelineHeading { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-2) var(--space-3); }
+.viewTitle { font: var(--text-h2); }
+/*
+ * The slot heading stays pinned while its matches scroll past. Nothing is fixed
+ * to the top of the board, so it pins to the viewport edge; its background is
+ * opaque so the rows pass underneath it.
+ */
+.slotHeading { position: sticky; top: 0; z-index: 2; display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--surface-2); color: var(--text); }
+[data-slot-state='done'] > .slotHeading { background: var(--surface-3); color: var(--text-muted); }
+[data-slot-state='current'] > .slotHeading { background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+.slotTime { font: var(--fw-bold) var(--fs-lg) / var(--lh-snug) var(--font-mono); font-variant-numeric: tabular-nums; }
+.slotCurrent { color: var(--accent-press); font: var(--fw-bold) var(--fs-2xs) / var(--lh-normal) var(--font-sans); overflow-wrap: anywhere; }
+.slotHeading small { color: var(--text-muted); font: var(--fw-regular) var(--fs-2xs) / var(--lh-normal) var(--font-sans); }
+/* Phones: one list per slot, two lines per match (CompactFixture). */
+.timelineMatches { display: grid; min-width: 0; margin: 0; padding: 0; list-style: none; border: var(--border-w) solid var(--border); border-radius: var(--radius-lg); background: var(--surface); overflow: hidden; }
+.timelineMatch { min-width: 0; background: var(--surface); }
+.timelineMatch + .timelineMatch { border-top: var(--border-w) solid var(--border); }
+.timelineCard { display: none; }
+.timelineTopline { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); min-width: 0; font: var(--text-label); }
+.timelineTopline > strong { min-width: 0; overflow-wrap: anywhere; }
+.timelineFixture { display: grid; gap: var(--space-1); min-width: 0; }
+.timelineTeam { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.timelineTeam > span { flex: 1; min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; font: var(--fw-medium) var(--fs-sm) / var(--lh-normal) var(--font-sans); }
+.timelineTeam > strong, .resultScore { flex: none; font: var(--fw-bold) var(--fs-xl) / var(--lh-snug) var(--font-display); font-variant-numeric: tabular-nums; }
+.timelineDetails { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-1) var(--space-3); font: var(--fw-regular) var(--fs-xs) / var(--lh-normal) var(--font-sans); color: var(--text-muted); }
+.timelineDetails > span { display: inline-flex; align-items: center; gap: var(--space-1); }
+.timelineNote { display: flex; align-items: baseline; gap: var(--space-1); min-width: 0; overflow-wrap: anywhere; color: var(--text-muted); font: var(--fw-regular) var(--fs-2xs) / var(--lh-normal) var(--font-sans); }
+.timelineNote svg { flex: none; }
+/* Positioned, so absolutely placed screen-reader text inside is clipped with the rest instead of widening the page. */
+.wideContent { position: relative; overflow-x: auto; overscroll-behavior-inline: contain; }
+.mobileBracket, .mobileCrossTable { display: none; }
+.mobileRound { display: grid; gap: var(--space-2); min-width: 0; }
+.bracketMatch { display: grid; min-width: 0; border: var(--border-w) solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+.bracketMeta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--surface-2); color: var(--text-muted); font: var(--fw-regular) var(--fs-2xs) / var(--lh-normal) var(--font-sans); overflow-wrap: anywhere; }
+.bracketSide { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-width: 0; padding: var(--space-2) var(--space-3); font-size: var(--fs-sm); }
+.bracketSide + .bracketSide { border-top: var(--border-w) solid var(--border); }
+.bracketSide span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.bracketSide strong { flex: none; font: var(--fw-bold) var(--fs-lg) / var(--lh-snug) var(--font-display); }
+.bracketLoser { color: var(--text-muted); }
+/* The winner is bold and marked ✓勝; the loser is grey, not struck through (#193). */
+.bracketWinner span { font-weight: var(--fw-bold); }
+.bracketWin { color: var(--success); font: var(--fw-bold) var(--fs-3xs) / 1 var(--font-sans); }
+.bracketEmpty { color: var(--text-subtle); }
+.crossTeam { min-width: 0; border: var(--border-w) solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+.crossTeam summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-width: 0; min-height: var(--tap-min); padding: var(--space-3); font-weight: var(--fw-semibold); cursor: pointer; list-style: none; }
+.crossTeam summary::-webkit-details-marker { display: none; }
+/* Follows the card's corners when the my-team rule fills the summary. */
+.crossTeam summary { border-radius: calc(var(--radius-md) - var(--border-w)); }
+.crossTeam[open] summary { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.crossTeam summary strong { flex: 1; min-width: 0; overflow-wrap: anywhere; font: var(--text-label); }
+.crossTeam summary > span { flex: none; display: inline-flex; align-items: center; gap: var(--space-1); color: var(--text-muted); font-size: var(--fs-2xs); font-weight: var(--fw-regular); }
+.crossTeam[open] summary svg { transform: rotate(180deg); }
+.crossTeam ul { margin: 0; padding: 0; list-style: none; }
+.crossTeam li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); padding: var(--space-2) var(--space-3); border-top: var(--border-w) solid var(--border); font-size: var(--fs-xs); }
+.crossTeam li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.crossTeam li > strong { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+.mobileStandings { display: none; min-width: 0; }
+.srOnly { position: absolute; width: var(--border-w); height: var(--border-w); padding: 0; margin: calc(-1 * var(--border-w)); overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.mobileStandingsHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-1) var(--space-3); margin: 0 0 var(--space-2); }
+.mobileStandings h4 { margin: 0; font: var(--text-h3); overflow-wrap: anywhere; }
+.mobileStandingsCard { min-width: 0; overflow-x: auto; border: var(--border-w) solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+.mobileStandingsCard table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: var(--fs-2xs); font-variant-numeric: tabular-nums; }
+.mobileStandingsCard th, .mobileStandingsCard td { padding: var(--space-2) var(--space-1); text-align: right; }
+.mobileStandingsCard th { color: var(--text-muted); font-weight: var(--fw-medium); }
+.mobileStandingsCard td { border-top: var(--border-w) solid var(--border); }
+.mobileStandingsCard th:first-child, .mobileStandingsCard td:first-child { width: var(--space-16); padding-left: var(--space-2); text-align: left; }
+.mobileStandingsCard th:nth-child(2), .mobileStandingsCard td:nth-child(2) { text-align: left; }
+.mobileStandingsCard th:nth-child(3), .mobileStandingsCard th:nth-child(4) { width: var(--space-6); }
+.mobileStandingsCard th:last-child, .mobileStandingsCard td:last-child { width: var(--space-12); padding-right: var(--space-2); }
+.mobileRank { font: var(--fw-bold) var(--fs-lg) / var(--lh-snug) var(--font-display); white-space: nowrap; }
+.mobileRank .rankMark { margin-inline-start: var(--space-1); }
+.standingDetails summary { display: flex; align-items: center; min-height: var(--tap-min); font-weight: var(--fw-semibold); cursor: pointer; flex-wrap: wrap; gap: var(--space-1); list-style: none; overflow-wrap: anywhere; }
+.standingDetails summary::-webkit-details-marker { display: none; }
+.standingName { min-width: 0; overflow-wrap: anywhere; }
+.adjustTag { flex-basis: 100%; color: var(--text-muted); font-size: var(--fs-3xs); font-weight: var(--fw-medium); line-height: var(--lh-normal); }
+.standingDetails > span { display: block; margin-top: var(--space-1); color: var(--text-muted); font-size: var(--fs-3xs); line-height: var(--lh-normal); overflow-wrap: anywhere; }
+.mobileFullTable { margin-top: var(--space-3); min-width: 0; }
+.mobileFullTable summary { display: flex; align-items: center; min-height: var(--tap-min); color: var(--text); font: var(--text-label); cursor: pointer; overflow-wrap: anywhere; }
+.mobileFullTable > section { overflow-x: auto; }
+/* 賽程圖 · round robin: 圖／表／列表, one shown at a time. */
+.rrViews { display: grid; gap: var(--space-3); min-width: 0; }
+.rrViews > [hidden], .rrSwitchWide { display: none; }
+.rrDiagramView, .rrTableView, .rrListView { min-width: 0; }
+.crossTeamList { display: grid; gap: var(--space-3); min-width: 0; }
+/* The phone 表: numbers across, team column pinned, the score alone in each cell. */
+.phoneCrossTable { display: none; min-width: 0; }
+.phoneCrossScroll { min-width: 0; overflow-x: auto; overscroll-behavior-inline: contain; border: var(--border-w) solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+.phoneCrossScroll table { width: 100%; min-width: calc(var(--space-24) + var(--team-count, 6) * var(--space-10)); table-layout: fixed; border-collapse: collapse; font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
+.phoneCrossScroll thead th { padding: var(--space-2) 0; background: var(--surface-2); color: var(--text-muted); font: var(--fw-semibold) var(--fs-2xs) / var(--lh-normal) var(--font-mono); }
+.phoneCrossScroll thead th:first-child { padding-left: var(--space-2); background: var(--surface-2); text-align: left; font-family: var(--font-sans); }
+.phoneCrossScroll th:first-child { position: sticky; left: 0; z-index: 1; background: inherit; }
+.phoneCrossScroll tbody tr { background: var(--surface); }
+.phoneCrossScroll tbody tr + tr { border-top: var(--border-w) solid var(--border); }
+.phoneCrossScroll thead th:first-child { width: var(--space-24); }
+.phoneCrossScroll tbody th { padding: var(--space-1) var(--space-2); text-align: left; font: var(--fw-semibold) var(--fs-2xs) / var(--lh-snug) var(--font-sans); }
+.phoneCrossTeam { display: flex; align-items: baseline; gap: var(--space-1); min-width: 0; }
+.phoneCrossNumber { flex: none; color: var(--text-muted); font-family: var(--font-mono); }
+.phoneCrossName { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; min-width: 0; overflow: hidden; overflow-wrap: anywhere; }
+.phoneCrossScroll td { height: var(--tap-min); padding: 0; text-align: center; }
+.phoneCrossSelf { background: var(--surface-3); }
+.phoneCrossCell { width: 100%; min-height: var(--tap-min); padding: 0; border: 0; background: transparent; color: var(--text); font: var(--fw-semibold) var(--fs-2xs) / 1 var(--font-mono); font-variant-numeric: tabular-nums; cursor: pointer; }
+/* Beats the page's `button[aria-label] { min-width }`, which would widen every column. */
+.phoneCrossScroll .phoneCrossCell.phoneCrossCell { min-width: 0; }
+.phoneCrossCell:focus-visible { outline: var(--border-w-thick) solid var(--focus-ring); outline-offset: calc(-1 * var(--border-w-thick)); }
+[data-outcome='win'] > .phoneCrossCell { font-weight: var(--fw-bold); }
+[data-outcome='loss'] > .phoneCrossCell, [data-status='sched'] > .phoneCrossCell, [data-status='nop'] > .phoneCrossCell { color: var(--text-muted); font-weight: var(--fw-regular); }
+[data-status='live'] > .phoneCrossCell { color: var(--accent-press); font-weight: var(--fw-bold); }
+/* The match details raised from a cell. */
+.matchSheet { display: grid; gap: var(--space-4); min-width: 0; }
+.matchSheetStatus { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.matchSheetScore { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--space-3); text-align: center; font: var(--fw-bold) var(--fs-md) / var(--lh-snug) var(--font-sans); overflow-wrap: anywhere; }
+.matchSheetScore > strong { font: var(--fw-bold) var(--fs-2xl) / 1 var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.matchSheetFacts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-2) var(--space-3); margin: 0; font-size: var(--fs-sm); }
+.matchSheetFacts dt { color: var(--text-muted); }
+.matchSheetFacts dd { margin: 0; overflow-wrap: anywhere; }
+/* 賽程圖 · single elimination on phones: one round per screen width. */
+.knockoutRounds { display: grid; gap: var(--space-3); min-width: 0; }
+.roundTabs { display: flex; gap: var(--space-2); min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.roundTab { flex: none; min-height: var(--tap-min); padding: 0 var(--space-4); border: var(--border-w) solid var(--border); border-radius: var(--radius-pill); background: transparent; color: var(--text); font: var(--fw-semibold) var(--fs-sm) / 1 var(--font-sans); cursor: pointer; }
+.roundTab[aria-selected='true'] { border-color: var(--text); background: var(--text); color: var(--surface); }
+.roundTab:focus-visible { outline: var(--border-w-thick) solid var(--focus-ring); outline-offset: var(--border-w-thick); }
+.roundTrack { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; align-items: start; min-width: 0; overflow-x: auto; overflow-y: hidden; transition: height var(--dur-base) var(--ease-out); overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.roundTrack::-webkit-scrollbar, .roundTabs::-webkit-scrollbar { display: none; }
+.roundPanel { display: grid; align-content: start; gap: var(--space-3); min-width: 0; padding-inline: var(--border-w); scroll-snap-align: start; scroll-snap-stop: always; }
+.roundSummary { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-1) var(--space-3); margin: 0; color: var(--text-muted); font-size: var(--fs-xs); }
+/* Tablets and up keep the existing match card. */
+@media (min-width: 40rem) {
+  .timelineMatches { grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--space-32) * 2.4)), 1fr)); gap: var(--space-3); border: 0; border-radius: 0; background: transparent; overflow: visible; }
+  .timelineMatch { display: grid; align-content: start; padding: var(--space-3) var(--space-4); border: var(--border-w) solid var(--border); border-radius: var(--radius-lg); }
+  .timelineMatch + .timelineMatch { border-top: var(--border-w) solid var(--border); }
+  .conditionalMatch { border-style: dashed; }
+  .timelineCompact { display: none; }
+  .timelineCard { display: grid; gap: var(--space-2); min-width: 0; }
+}
+/* Desktop: 列表／場地 × 時間. Below 64rem the switch is hidden and the list always shows. */
+@media (min-width: 64rem) {
+  .scheduleViews[data-layout='grid'] > .publicTimeline { display: none; }
+  .scheduleViews[data-layout='grid'] > .scheduleGridView { display: grid; gap: var(--space-3); }
+  /* 賽程圖 · round robin: the desktop switch, with 圖＋表, and the views it names. */
+  .rrViews.rrViews > .rrSwitch { display: none; }
+  .rrViews.rrViews > .rrSwitchWide { display: block; grid-column: 1 / -1; }
+  .rrViews.rrViews > .rrDiagramView, .rrViews.rrViews > .rrTableView, .rrViews.rrViews > .rrListView { display: none; }
+  .rrViews.rrViews[data-wide-view='pair'] > .rrDiagramView, .rrViews.rrViews[data-wide-view='pair'] > .rrTableView,
+  .rrViews.rrViews[data-wide-view='diagram'] > .rrDiagramView, .rrViews.rrViews[data-wide-view='table'] > .rrTableView,
+  .rrViews.rrViews[data-wide-view='list'] > .rrListView { display: block; }
+  .rrViews[data-wide-view='pair'] { grid-template-columns: minmax(0, calc(var(--space-32) * 3.2)) minmax(0, 1fr); align-items: start; gap: var(--space-3) var(--space-5); }
+  /* In its narrower column the diagram's team list goes under the drawing, as RRDiagram does below 60rem. */
+  .rrViews[data-wide-view='pair'] > .rrDiagramView figure { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 40rem) {
+  .panel { gap: var(--space-6); }
+  .desktopBracket, .desktopCrossTable, .desktopStandings { display: none; }
+  .mobileBracket, .mobileCrossTable { display: grid; gap: var(--space-3); min-width: 0; }
+  .phoneCrossTable { display: grid; gap: var(--space-2); }
+  .rrSwitch > [role='group'] { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .pathLegend { display: none; }
+  .mobileStandings { display: block; }
+}
+@media (prefers-reduced-motion: reduce) { .roundTrack { transition: none; } }
+@media print {
+  .desktopBracket, .desktopCrossTable, .desktopStandings { display: block; }
+  .mobileBracket, .mobileCrossTable, .mobileStandings { display: none; }
+  .wideContent { overflow: visible; }
+  /* Paper always gets the full cross table, whichever round-robin view is on screen. */
+  .rrViews > .rrTableView { display: block !important; }
+  .rrDiagramView, .rrListView, .phoneCrossTable { display: none !important; }
+  /* Paper always gets the slot list with the full cards, whichever view is on screen. */
+  .scheduleViews[data-layout='grid'] > .publicTimeline { display: grid !important; }
+  .slotHeading { position: static; }
+  .slotCurrent { display: none; }
+  .timelineMatches { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); border: 0; overflow: visible; }
+  .timelineMatch { break-inside: avoid; padding: var(--space-3) var(--space-4); border: var(--border-w) solid var(--border); border-radius: var(--radius-lg); }
+  .timelineCompact { display: none; }
+  .timelineCard { display: grid; gap: var(--space-2); }
+  .timelineTeam > span { display: block; overflow: visible; }
+}
+
+/* Viewer opt-in keeps organizer previews on their original viewport rules. */
+:global([data-viewer-content]) .timelineMatches { grid-template-columns: minmax(0, 1fr); }
+:global([data-viewer-content]) .scheduleViews[data-layout='grid'] > .publicTimeline { display: grid; }
+:global([data-viewer-content]) .scheduleViews[data-layout='grid'] > .scheduleGridView { display: none; }
+:global([data-viewer-content]) .timelineTeam > span { display: block; overflow: visible; }
+@container viewer (min-width: 700px) {
+  :global([data-viewer-content]) .timelineMatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :global([data-viewer-content]) .scheduleViews[data-layout='grid'] > .publicTimeline { display: none; }
+  :global([data-viewer-content]) .scheduleViews[data-layout='grid'] > .scheduleGridView { display: grid; }
+}
+@container viewer (min-width: 1000px) {
+  :global([data-viewer-content]) .timelineMatches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.viewerTree { overflow: auto; max-height: min(70dvh, 680px); overscroll-behavior-inline: contain; }
+.viewerTree:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
+:global([data-viewer-content]) .rrViews { grid-template-columns: minmax(0, 1fr); }
+:global([data-viewer-content]) .rrViews.rrViews > .rrSwitch { display: block; }
+:global([data-viewer-content]) .rrViews.rrViews > .rrSwitchWide { display: none; }
+:global([data-viewer-content]) .rrViews.rrViews > .rrDiagramView,
+:global([data-viewer-content]) .rrViews.rrViews > .rrTableView,
+:global([data-viewer-content]) .rrViews.rrViews > .rrListView { display: none; }
+:global([data-viewer-content]) .rrViews[data-view='diagram'] > .rrDiagramView,
+:global([data-viewer-content]) .rrViews[data-view='table'] > .rrTableView,
+:global([data-viewer-content]) .rrViews[data-view='list'] > .rrListView { display: block; }
+@container viewer (min-width: 1000px) {
+  :global([data-viewer-content]) .rrViews.rrViews > .rrSwitch { display: none; }
+  :global([data-viewer-content]) .rrViews.rrViews > .rrSwitchWide { display: block; }
+  :global([data-viewer-content]) .rrViews.rrViews > .rrDiagramView,
+  :global([data-viewer-content]) .rrViews.rrViews > .rrTableView,
+  :global([data-viewer-content]) .rrViews.rrViews > .rrListView { display: none; }
+  :global([data-viewer-content]) .rrViews[data-wide-view='pair'] > .rrDiagramView,
+  :global([data-viewer-content]) .rrViews[data-wide-view='pair'] > .rrTableView,
+  :global([data-viewer-content]) .rrViews[data-wide-view='diagram'] > .rrDiagramView,
+  :global([data-viewer-content]) .rrViews[data-wide-view='table'] > .rrTableView,
+  :global([data-viewer-content]) .rrViews[data-wide-view='list'] > .rrListView { display: block; }
+  :global([data-viewer-content]) .rrViews[data-wide-view='pair'] { grid-template-columns: minmax(0, 410px) minmax(0, 1fr); }
+}
+/* A full tree follows the viewport, independent of a narrow split content area. */
+@media (min-width: 640px) {
+  :global([data-viewer-content]) .desktopBracket, :global([data-viewer-content]) .desktopCrossTable { display: block; }
+  :global([data-viewer-content]) .mobileBracket, :global([data-viewer-content]) .mobileCrossTable { display: none; }
+}
+@media (max-width: 639px) {
+  :global([data-viewer-content]) .desktopBracket, :global([data-viewer-content]) .desktopCrossTable { display: none; }
+  :global([data-viewer-content]) .mobileBracket, :global([data-viewer-content]) .mobileCrossTable { display: grid; }
+}
+
+@media (min-width: 640px) {
+  :global([data-viewer-content]) .desktopStandings { display: block; }
+  :global([data-viewer-content]) .mobileStandings { display: none; }
+}
+@media (max-width: 639px) {
+  :global([data-viewer-content]) .desktopStandings { display: none; }
+  :global([data-viewer-content]) .mobileStandings { display: block; }
+}
+@media print {
+  .viewerTree { overflow: visible; max-height: none; }
+  :global([data-viewer-content]) .desktopBracket, :global([data-viewer-content]) .desktopCrossTable, :global([data-viewer-content]) .desktopStandings { display: block; }
+  :global([data-viewer-content]) .mobileBracket, :global([data-viewer-content]) .mobileCrossTable, :global([data-viewer-content]) .mobileStandings { display: none; }
+  :global([data-viewer-content]) .rrViews.rrViews > .rrTableView { display: block !important; }
+  :global([data-viewer-content]) .rrViews.rrViews > .rrDiagramView, :global([data-viewer-content]) .rrViews.rrViews > .rrListView { display: none !important; }
+  :global([data-viewer-content]) .scheduleViews[data-layout='grid'] > .publicTimeline { display: grid !important; }
+  :global([data-viewer-content]) .scheduleViews[data-layout='grid'] > .scheduleGridView { display: none; }
+}
+
+@media print {
+  :global([data-viewer-content]) .timelineMatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.phoneCrossTable td[data-outcome='draw'] { background: var(--n-300); color: var(--on-accent); }
+.timelineTeam strong[data-draw], .drawMark { background: var(--n-300); color: var(--on-accent); padding: 2px 4px; border-radius: 3px; }
+
+.rrCycleSwitch { display: flex; justify-content: flex-end; margin-bottom: var(--space-3); }
+.rrViews:not([data-view='diagram']) .rrCycleSwitch { display: none; }
+@media (min-width: 64rem) {
+  .rrViews .rrCycleSwitch { display: none; }
+  .rrViews:is([data-wide-view='diagram'], [data-wide-view='pair']) .rrCycleSwitch { display: flex; }
+}
+.phoneCrossScroll [data-cycle-table] {
+  --cycle-line-height: 18px;
+  --cycle-cell-height: max(48px, calc(var(--cycle-line-height) * var(--cycle-count) + 12px));
+}
+.phoneCrossScroll [data-cycle-table] tbody tr { height: var(--cycle-cell-height); }
+.phoneCrossScroll [data-cycle-table] td { height: auto; }
+.phoneCrossScroll [data-cycle-cell] > span,
+.rrCycleCellButton > span {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+}
+.phoneCrossScroll .rrCycleCellButton.rrCycleCellButton {
+  width: 100%;
+  min-width: 0;
+  min-height: calc(var(--cycle-cell-height) - var(--border-w));
+  color: var(--text);
+}
+.rrCycleDetails { --cycle-section-gap: var(--space-4); display: grid; gap: var(--cycle-section-gap); list-style: none; padding: 0; }
+.rrCycleDetails > li + li { position: relative; }
+.rrCycleDetails > li + li::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--cycle-section-gap) / -2);
+  border-top: 1px solid var(--border);
+}
+.rrCycleDetails h4 { margin: 0 0 var(--space-2); }
+:global([data-viewer-content]) .rrViews .rrCycleSwitch { display: none; }
+:global([data-viewer-content]) .rrViews[data-view='diagram'] .rrCycleSwitch { display: flex; }
+@container viewer (min-width: 1000px) {
+  :global([data-viewer-content]) .rrViews.rrViews .rrCycleSwitch { display: none; }
+  :global([data-viewer-content]) .rrViews.rrViews:is([data-wide-view='diagram'], [data-wide-view='pair']) .rrCycleSwitch { display: flex; }
+}

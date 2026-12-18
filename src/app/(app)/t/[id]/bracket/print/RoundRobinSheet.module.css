@@ -1,0 +1,74 @@
+.groups {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.group {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.heading h3 {
+  flex: none;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  color: var(--text);
+}
+
+.heading span {
+  text-align: end;
+}
+
+.table.table :is(td, th):not(:first-child) {
+  text-align: center;
+  padding-inline: 0;
+}
+
+.table.table thead th:not(:first-child) {
+  white-space: nowrap;
+}
+
+.team {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.table .compactTeam {
+  padding-inline: var(--space-1);
+  font-size: var(--fs-sm);
+}
+
+.compactTeam .team {
+  gap: var(--space-1);
+}
+
+.team b {
+  flex: 0 0 var(--space-4);
+}
+
+.team span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: var(--fw-regular);
+}
+
+.stat {
+  font-weight: var(--fw-bold);
+}
+
+.legend {
+  font-size: var(--fs-2xs);
+  color: var(--text-muted);
+}

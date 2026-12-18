@@ -1,0 +1,57 @@
+.groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-4);
+}
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-1);
+  border-bottom: var(--border-w) solid var(--text);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.heading h3 {
+  color: var(--text);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+}
+
+.diagram {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-block-start: var(--space-2);
+  margin-inline: auto;
+}
+
+.diagram line {
+  stroke: var(--brand-ink);
+  stroke-width: 1px;
+  stroke-dasharray: 5 4;
+  stroke-linecap: butt;
+}
+
+.diagram circle {
+  stroke: var(--text);
+  stroke-width: var(--border-w-thick);
+  fill: var(--n-0);
+}
+
+.diagram text {
+  fill: var(--text);
+  font-size: var(--fs-xs);
+}
+
+.number {
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.name {
+  font-weight: var(--fw-semibold);
+}

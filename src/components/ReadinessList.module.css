@@ -1,0 +1,115 @@
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: calc(var(--space-32) + var(--space-8)) minmax(0, 1fr);
+  gap: var(--space-5);
+  padding: var(--space-4);
+  border-top: var(--border-w) solid var(--border);
+}
+
+.item:first-child {
+  border-top: 0;
+}
+
+.item[data-tone='warn'] {
+  background: color-mix(in srgb, var(--warning) 9%, var(--surface));
+}
+
+.heading, .details, .copy {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.heading strong {
+  font: var(--text-label);
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-2) var(--space-4);
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font: var(--fw-regular) var(--fs-sm)/var(--lh-relaxed) var(--font-sans);
+}
+
+.copy strong {
+  font-weight: var(--fw-medium);
+}
+
+.copy small {
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap-min);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: var(--fw-medium) var(--fs-xs)/var(--lh-normal) var(--font-sans);
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+  cursor: pointer;
+}
+
+.link:disabled {
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.link:focus-visible {
+  outline: var(--border-w-thick) solid var(--focus-ring);
+  outline-offset: var(--space-1);
+}
+
+.compact .item {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.compact .heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.compact .detail {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 40rem) {
+
+  .item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .heading {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

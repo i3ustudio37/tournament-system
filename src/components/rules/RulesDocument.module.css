@@ -1,0 +1,85 @@
+/* Black and white on purpose: the sheet is posted, photocopied and sent to the association. */
+.document {
+  color: #000;
+  background: #fff;
+  font: 400 11pt/1.7 var(--font-sans);
+  max-width: 190mm;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 8mm;
+}
+
+.name {
+  margin: 0;
+  font-size: 20pt;
+  line-height: 1.4;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.kind {
+  margin: 1mm 0 0;
+  font-size: 16pt;
+  font-weight: 700;
+}
+
+.updated {
+  margin: 3mm 0 0;
+  font-size: 10pt;
+}
+
+.chapter {
+  margin-top: 6mm;
+}
+
+.appendix {
+  break-before: page;
+}
+
+.lead {
+  break-inside: avoid;
+}
+
+/* Awards: table and the per-division lines stay on one page (#93 W8). */
+.keep {
+  break-inside: avoid;
+}
+
+.title {
+  margin: 0;
+  font-size: 13pt;
+  font-weight: 700;
+  break-after: avoid;
+}
+
+.line {
+  margin: 1mm 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.body {
+  margin-top: 2mm;
+}
+
+.awardTable {
+  border-collapse: collapse;
+  margin: 2mm 0 0;
+  min-width: 60mm;
+  break-inside: avoid;
+}
+
+.awardTable th,
+.awardTable td {
+  border: 0.3mm solid #000;
+  padding: 0.8mm 3mm;
+  text-align: left;
+  font-weight: 400;
+}
+
+.awardTable th {
+  font-weight: 700;
+}

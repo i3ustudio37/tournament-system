@@ -1,0 +1,18 @@
+.root {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 28rem;
+  margin: var(--space-2) 0 0 calc(var(--space-8) + var(--space-2));
+}
+.row { display: flex; align-items: center; gap: var(--space-2); }
+.row > div { flex: 1; min-width: 0; }
+.note, .soft, .saved, .error {
+  margin: 0;
+  font: var(--fs-xs) / var(--lh-relaxed) var(--font-sans);
+  overflow-wrap: anywhere;
+}
+.note { color: var(--text-muted); }
+.soft { color: var(--warning); font-weight: var(--fw-medium); }
+.differs { margin-left: var(--space-1); color: var(--text); font-weight: var(--fw-medium); }
+.saved { color: var(--text-muted); }
+.error { color: var(--danger); font-weight: var(--fw-medium); }

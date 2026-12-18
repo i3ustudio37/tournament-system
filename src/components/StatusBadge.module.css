@@ -1,0 +1,12 @@
+.root {
+  display: inline-flex;
+  flex: none;
+  border-radius: var(--radius-pill);
+}
+
+.icon { width: var(--space-3); height: var(--space-3); }
+.live { animation: global(bocce-pulse) 2s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .live { animation: none; }
+}

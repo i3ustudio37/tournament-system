@@ -1,0 +1,43 @@
+// @vitest-environment jsdom
+import { act } from 'react';
+import { afterEach, expect, it, vi } from 'vitest';
+import { BracketMinimap } from './BracketMinimap';
+import { harness, q, all } from './test-utils';
+const h = harness();
+let scroller: HTMLDivElement;
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+afterEach(async () => { await h.cleanup(); scroller?.remove(); vi.useRealTimers(); });
+it('paints the viewport without redrawing boxes, fades after one second, and clamps a map tap', async () => {
+  vi.useFakeTimers();
+  vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => setTimeout(() => callback(0), 16));
+  vi.stubGlobal('cancelAnimationFrame', clearTimeout);
+  scroller = document.createElement('div'); document.body.append(scroller);
+  Object.defineProperties(scroller, { clientWidth: { value: 300 }, clientHeight: { value: 400 } });
+  const scrollTo = vi.fn(); scroller.scrollTo = scrollTo;
+  await h.mount(<BracketMinimap scroller={{ current: scroller }} width={450} height={600} wide={false} boxes={[{ x: 16, y: 30, width: 140, height: 72, followed: true }]} />);
+  const map = q('[data-bracket-minimap]')!;
+  const box = all('rect', map)[0];
+  expect(q('[data-minimap-viewport]', map)?.getAttribute('fill')).toBe('none');
+  expect(map).not.toBeNull(); expect(map.hasAttribute('data-visible')).toBe(false);
+  await act(async () => { scroller.scrollLeft = 100; scroller.scrollTop = 90; scroller.dispatchEvent(new Event('scroll')); vi.advanceTimersByTime(16); });
+  expect(map.hasAttribute('data-visible')).toBe(true);
+  expect(all('rect', map)[0]).toBe(box);
+  expect(q('g[style]', map)?.getAttribute('style')).toContain(`translate(${100}px, ${90}px)`);
+  expect(all('circle', map)).toHaveLength(1);
+  await act(async () => { vi.advanceTimersByTime(984); });
+  expect(map.hasAttribute('data-visible')).toBe(false);
+  vi.spyOn(map, 'getBoundingClientRect').mockReturnValue({ left: 0, top: 0, width: 90, height: 120 } as DOMRect);
+  await act(async () => map.dispatchEvent(new MouseEvent('click', { clientX: 90, clientY: 120, bubbles: true })));
+  expect(scrollTo).toHaveBeenCalledWith({ left: 150, top: 200, behavior: 'smooth' });
+  expect(scroller.hasAttribute('data-minimap-navigating')).toBe(true);
+});
+it('keeps its complete shell twelve points above the measured dock', async () => {
+  const dock = document.createElement('div'); dock.dataset.phoneDock = ''; document.body.append(dock);
+  vi.stubGlobal('innerHeight', 874);
+  vi.spyOn(dock, 'getBoundingClientRect').mockReturnValue({ top: 780 } as DOMRect);
+  scroller = document.createElement('div'); document.body.append(scroller);
+  Object.defineProperties(scroller, { clientWidth: { value: 300 }, clientHeight: { value: 400 } });
+  await h.mount(<BracketMinimap scroller={{ current: scroller }} width={450} height={600} wide={false} boxes={[]} />);
+  expect(parseFloat(q('[data-bracket-minimap]')!.style.bottom)).toBe(106);
+  dock.remove();
+});

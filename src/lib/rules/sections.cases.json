@@ -1,0 +1,2032 @@
+{
+  "description": "Shared cases for normalizeRulesDocument (src/lib/rules/model.ts) and private.rules_sections_valid_v1 (M8). 'sections' is the stored tournament_rules.sections jsonb. {\"repeat\",\"times\"} expands to a repeated string. Cases here must hold in both SQL and TS; TS-only leniencies (CRLF -> LF, filling missing built-ins) are tested in model.test.ts.",
+  "cases": [
+    {
+      "label": "empty document (default row)",
+      "sections": {
+        "version": 1,
+        "sections": []
+      },
+      "valid": true
+    },
+    {
+      "label": "one built-in chapter",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "purpose",
+            "hidden": false,
+            "body": "hi"
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "label": "built-in with custom title",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "purpose",
+            "hidden": false,
+            "title": "緣起",
+            "body": ""
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "label": "custom chapter",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "custom:7f3a9c21",
+            "hidden": false,
+            "title": "附件：同意書",
+            "body": "x"
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "label": "body with newline",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "purpose",
+            "hidden": false,
+            "body": "a\nb"
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "label": "hidden chapter",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "venue",
+            "hidden": true,
+            "body": ""
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "label": "all 14 built-ins",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "purpose",
+            "hidden": false,
+            "body": ""
+          },
+          {
+            "key": "organizers",
+            "hidden": false,
+            "body": ""
+          },
+          {
+            "key": "coHosts",
+            "hidden": false,
+            "body": ""
+          },
+          {
+            "key": "dates",
+            "hidden": false,
+            "body": ""
+          },
+          {
+            "key": "times",
+            "hidden": false,
+            "body": ""
+          },
+          {
+            "key": "venue",
+            "hidden": false,
+            "body": ""
+          },
+          {
+            "key": "eligibility",
+            "hidden": false,
+            "body": ""
+          },
+          {
+            "key": "registration",
+            "hidden": false,
+            "body": ""
+          },
+          {
+            "key": "competition",
+            "hidden": false,
+            "body": ""
+          },
+          {
+            "key": "regulations",
+            "hidden": false,
+            "body": ""
+          },
+          {
+            "key": "penalties",
+            "hidden": false,
+            "body": ""
+          },
+          {
+            "key": "appeals",
+            "hidden": false,
+            "body": ""
+          },
+          {
+            "key": "awards",
+            "hidden": false,
+            "body": ""
+          },
+          {
+            "key": "supplementary",
+            "hidden": false,
+            "body": ""
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "label": "30 sections",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "custom:00000000",
+            "hidden": false,
+            "title": "章 0",
+            "body": ""
+          },
+          {
+            "key": "custom:00000001",
+            "hidden": false,
+            "title": "章 1",
+            "body": ""
+          },
+          {
+            "key": "custom:00000002",
+            "hidden": false,
+            "title": "章 2",
+            "body": ""
+          },
+          {
+            "key": "custom:00000003",
+            "hidden": false,
+            "title": "章 3",
+            "body": ""
+          },
+          {
+            "key": "custom:00000004",
+            "hidden": false,
+            "title": "章 4",
+            "body": ""
+          },
+          {
+            "key": "custom:00000005",
+            "hidden": false,
+            "title": "章 5",
+            "body": ""
+          },
+          {
+            "key": "custom:00000006",
+            "hidden": false,
+            "title": "章 6",
+            "body": ""
+          },
+          {
+            "key": "custom:00000007",
+            "hidden": false,
+            "title": "章 7",
+            "body": ""
+          },
+          {
+            "key": "custom:00000008",
+            "hidden": false,
+            "title": "章 8",
+            "body": ""
+          },
+          {
+            "key": "custom:00000009",
+            "hidden": false,
+            "title": "章 9",
+            "body": ""
+          },
+          {
+            "key": "custom:0000000a",
+            "hidden": false,
+            "title": "章 10",
+            "body": ""
+          },
+          {
+            "key": "custom:0000000b",
+            "hidden": false,
+            "title": "章 11",
+            "body": ""
+          },
+          {
+            "key": "custom:0000000c",
+            "hidden": false,
+            "title": "章 12",
+            "body": ""
+          },
+          {
+            "key": "custom:0000000d",
+            "hidden": false,
+            "title": "章 13",
+            "body": ""
+          },
+          {
+            "key": "custom:0000000e",
+            "hidden": false,
+            "title": "章 14",
+            "body": ""
+          },
+          {
+            "key": "custom:0000000f",
+            "hidden": false,
+            "title": "章 15",
+            "body": ""
+          },
+          {
+            "key": "custom:00000010",
+            "hidden": false,
+            "title": "章 16",
+            "body": ""
+          },
+          {
+            "key": "custom:00000011",
+            "hidden": false,
+            "title": "章 17",
+            "body": ""
+          },
+          {
+            "key": "custom:00000012",
+            "hidden": false,
+            "title": "章 18",
+            "body": ""
+          },
+          {
+            "key": "custom:00000013",
+            "hidden": false,
+            "title": "章 19",
+            "body": ""
+          },
+          {
+            "key": "custom:00000014",
+            "hidden": false,
+            "title": "章 20",
+            "body": ""
+          },
+          {
+            "key": "custom:00000015",
+            "hidden": false,
+            "title": "章 21",
+            "body": ""
+          },
+          {
+            "key": "custom:00000016",
+            "hidden": false,
+            "title": "章 22",
+            "body": ""
+          },
+          {
+            "key": "custom:00000017",
+            "hidden": false,
+            "title": "章 23",
+            "body": ""
+          },
+          {
+            "key": "custom:00000018",
+            "hidden": false,
+            "title": "章 24",
+            "body": ""
+          },
+          {
+            "key": "custom:00000019",
+            "hidden": false,
+            "title": "章 25",
+            "body": ""
+          },
+          {
+            "key": "custom:0000001a",
+            "hidden": false,
+            "title": "章 26",
+            "body": ""
+          },
+          {
+            "key": "custom:0000001b",
+            "hidden": false,
+            "title": "章 27",
+            "body": ""
+          },
+          {
+            "key": "custom:0000001c",
+            "hidden": false,
+            "title": "章 28",
+            "body": ""
+          },
+          {
+            "key": "custom:0000001d",
+            "hidden": false,
+            "title": "章 29",
+            "body": ""
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "label": "body of 5000 characters",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "purpose",
+            "hidden": false,
+            "body": {
+              "repeat": "字",
+              "times": 5000
+            }
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "label": "title of 40 characters",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "purpose",
+            "hidden": false,
+            "title": {
+              "repeat": "標",
+              "times": 40
+            },
+            "body": ""
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "label": "31 sections",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "custom:00000000",
+            "hidden": false,
+            "title": "章 0",
+            "body": ""
+          },
+          {
+            "key": "custom:00000001",
+            "hidden": false,
+            "title": "章 1",
+            "body": ""
+          },
+          {
+            "key": "custom:00000002",
+            "hidden": false,
+            "title": "章 2",
+            "body": ""
+          },
+          {
+            "key": "custom:00000003",
+            "hidden": false,
+            "title": "章 3",
+            "body": ""
+          },
+          {
+            "key": "custom:00000004",
+            "hidden": false,
+            "title": "章 4",
+            "body": ""
+          },
+          {
+            "key": "custom:00000005",
+            "hidden": false,
+            "title": "章 5",
+            "body": ""
+          },
+          {
+            "key": "custom:00000006",
+            "hidden": false,
+            "title": "章 6",
+            "body": ""
+          },
+          {
+            "key": "custom:00000007",
+            "hidden": false,
+            "title": "章 7",
+            "body": ""
+          },
+          {
+            "key": "custom:00000008",
+            "hidden": false,
+            "title": "章 8",
+            "body": ""
+          },
+          {
+            "key": "custom:00000009",
+            "hidden": false,
+            "title": "章 9",
+            "body": ""
+          },
+          {
+            "key": "custom:0000000a",
+            "hidden": false,
+            "title": "章 10",
+            "body": ""
+          },
+          {
+            "key": "custom:0000000b",
+            "hidden": false,
+            "title": "章 11",
+            "body": ""
+          },
+          {
+            "key": "custom:0000000c",
+            "hidden": false,
+            "title": "章 12",
+            "body": ""
+          },
+          {
+            "key": "custom:0000000d",
+            "hidden": false,
+            "title": "章 13",
+            "body": ""
+          },
+          {
+            "key": "custom:0000000e",
+            "hidden": false,
+            "title": "章 14",
+            "body": ""
+          },
+          {
+            "key": "custom:0000000f",
+            "hidden": false,
+            "title": "章 15",
+            "body": ""
+          },
+          {
+            "key": "custom:00000010",
+            "hidden": false,
+            "title": "章 16",
+            "body": ""
+          },
+          {
+            "key": "custom:00000011",
+            "hidden": false,
+            "title": "章 17",
+            "body": ""
+          },
+          {
+            "key": "custom:00000012",
+            "hidden": false,
+            "title": "章 18",
+            "body": ""
+          },
+          {
+            "key": "custom:00000013",
+            "hidden": false,
+            "title": "章 19",
+            "body": ""
+          },
+          {
+            "key": "custom:00000014",
+            "hidden": false,
+            "title": "章 20",
+            "body": ""
+          },
+          {
+            "key": "custom:00000015",
+            "hidden": false,
+            "title": "章 21",
+            "body": ""
+          },
+          {
+            "key": "custom:00000016",
+            "hidden": false,
+            "title": "章 22",
+            "body": ""
+          },
+          {
+            "key": "custom:00000017",
+            "hidden": false,
+            "title": "章 23",
+            "body": ""
+          },
+          {
+            "key": "custom:00000018",
+            "hidden": false,
+            "title": "章 24",
+            "body": ""
+          },
+          {
+            "key": "custom:00000019",
+            "hidden": false,
+            "title": "章 25",
+            "body": ""
+          },
+          {
+            "key": "custom:0000001a",
+            "hidden": false,
+            "title": "章 26",
+            "body": ""
+          },
+          {
+            "key": "custom:0000001b",
+            "hidden": false,
+            "title": "章 27",
+            "body": ""
+          },
+          {
+            "key": "custom:0000001c",
+            "hidden": false,
+            "title": "章 28",
+            "body": ""
+          },
+          {
+            "key": "custom:0000001d",
+            "hidden": false,
+            "title": "章 29",
+            "body": ""
+          },
+          {
+            "key": "custom:0000001e",
+            "hidden": false,
+            "title": "章 30",
+            "body": ""
+          }
+        ]
+      },
+      "valid": false,
+      "reason": "too many sections"
+    },
+    {
+      "label": "duplicate key",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "purpose",
+            "hidden": false,
+            "body": ""
+          },
+          {
+            "key": "purpose",
+            "hidden": false,
+            "body": ""
+          }
+        ]
+      },
+      "valid": false,
+      "reason": "duplicate key"
+    },
+    {
+      "label": "unknown built-in key",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "rules",
+            "hidden": false,
+            "body": ""
+          }
+        ]
+      },
+      "valid": false,
+      "reason": "unknown key"
+    },
+    {
+      "label": "custom key uppercase hex",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "custom:7F3A9C21",
+            "hidden": false,
+            "title": "a",
+            "body": ""
+          }
+        ]
+      },
+      "valid": false,
+      "reason": "custom key format"
+    },
+    {
+      "label": "custom key too short",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "custom:7f3a9c2",
+            "hidden": false,
+            "title": "a",
+            "body": ""
+          }
+        ]
+      },
+      "valid": false,
+      "reason": "custom key format"
+    },
+    {
+      "label": "custom key non-hex",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "custom:7f3a9c2g",
+            "hidden": false,
+            "title": "a",
+            "body": ""
+          }
+        ]
+      },
+      "valid": false,
+      "reason": "custom key format"
+    },
+    {
+      "label": "custom chapter without title",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "custom:7f3a9c21",
+            "hidden": false,
+            "body": ""
+          }
+        ]
+      },
+      "valid": false,
+      "reason": "custom title required"
+    },
+    {
+      "label": "title of 41 characters",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "purpose",
+            "hidden": false,
+            "title": {
+              "repeat": "標",
+              "times": 41
+            },
+            "body": ""
+          }
+        ]
+      },
+      "valid": false,
+      "reason": "title too long"
+    },
+    {
+      "label": "empty title",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "purpose",
+            "hidden": false,
+            "title": "",
+            "body": ""
+          }
+        ]
+      },
+      "valid": false,
+      "reason": "title empty"
+    },
+    {
+      "label": "title with leading space",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "purpose",
+            "hidden": false,
+            "title": " 目的",
+            "body": ""
+          }
+        ]
+      },
+      "valid": false,
+      "reason": "title whitespace"
+    },
+    {
+      "label": "title with bidi override",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "purpose",
+            "hidden": false,
+            "title": "a\u202eb",
+            "body": ""
+          }
+        ]
+      },
+      "valid": false,
+      "reason": "title bidi"
+    },
+    {
+      "label": "hidden as string",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "purpose",
+            "hidden": "false",
+            "body": ""
+          }
+        ]
+      },
+      "valid": false,
+      "reason": "hidden not boolean"
+    },
+    {
+      "label": "hidden missing",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "purpose",
+            "body": ""
+          }
+        ]
+      },
+      "valid": false,
+      "reason": "hidden required"
+    },
+    {
+      "label": "hidden null",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "purpose",
+            "hidden": null,
+            "body": ""
+          }
+        ]
+      },
+      "valid": false,
+      "reason": "hidden not boolean"
+    },
+    {
+      "label": "extra section property",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "purpose",
+            "hidden": false,
+            "body": "",
+            "extra": 1
+          }
+        ]
+      },
+      "valid": false,
+      "reason": "extra property"
+    },
+    {
+      "label": "extra top-level property",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "purpose",
+            "hidden": false,
+            "body": ""
+          }
+        ],
+        "extra": 1
+      },
+      "valid": false,
+      "reason": "extra property"
+    },
+    {
+      "label": "version 2",
+      "sections": {
+        "version": 2,
+        "sections": []
+      },
+      "valid": false,
+      "reason": "version"
+    },
+    {
+      "label": "version missing",
+      "sections": {
+        "sections": []
+      },
+      "valid": false,
+      "reason": "version"
+    },
+    {
+      "label": "sections not an array",
+      "sections": {
+        "version": 1,
+        "sections": {}
+      },
+      "valid": false,
+      "reason": "sections type"
+    },
+    {
+      "label": "body of 5001 characters",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "purpose",
+            "hidden": false,
+            "body": {
+              "repeat": "字",
+              "times": 5001
+            }
+          }
+        ]
+      },
+      "valid": false,
+      "reason": "body too long"
+    },
+    {
+      "label": "body with BEL",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "purpose",
+            "hidden": false,
+            "body": "a\u0007b"
+          }
+        ]
+      },
+      "valid": false,
+      "reason": "control character"
+    },
+    {
+      "label": "body with tab",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "purpose",
+            "hidden": false,
+            "body": "a\tb"
+          }
+        ]
+      },
+      "valid": false,
+      "reason": "control character"
+    },
+    {
+      "label": "body with bidi override",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "purpose",
+            "hidden": false,
+            "body": "a\u202eb"
+          }
+        ]
+      },
+      "valid": false,
+      "reason": "bidi"
+    },
+    {
+      "label": "body missing",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "purpose",
+            "hidden": false
+          }
+        ]
+      },
+      "valid": false,
+      "reason": "body required"
+    },
+    {
+      "label": "body not a string",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "purpose",
+            "hidden": false,
+            "body": 5
+          }
+        ]
+      },
+      "valid": false,
+      "reason": "body type"
+    },
+    {
+      "label": "total over 256 KiB",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "custom:00000000",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 4000
+            }
+          },
+          {
+            "key": "custom:00000001",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 4000
+            }
+          },
+          {
+            "key": "custom:00000002",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 4000
+            }
+          },
+          {
+            "key": "custom:00000003",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 4000
+            }
+          },
+          {
+            "key": "custom:00000004",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 4000
+            }
+          },
+          {
+            "key": "custom:00000005",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 4000
+            }
+          },
+          {
+            "key": "custom:00000006",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 4000
+            }
+          },
+          {
+            "key": "custom:00000007",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 4000
+            }
+          },
+          {
+            "key": "custom:00000008",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 4000
+            }
+          },
+          {
+            "key": "custom:00000009",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 4000
+            }
+          },
+          {
+            "key": "custom:0000000a",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 4000
+            }
+          },
+          {
+            "key": "custom:0000000b",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 4000
+            }
+          },
+          {
+            "key": "custom:0000000c",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 4000
+            }
+          },
+          {
+            "key": "custom:0000000d",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 4000
+            }
+          },
+          {
+            "key": "custom:0000000e",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 4000
+            }
+          },
+          {
+            "key": "custom:0000000f",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 4000
+            }
+          },
+          {
+            "key": "custom:00000010",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 4000
+            }
+          },
+          {
+            "key": "custom:00000011",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 4000
+            }
+          },
+          {
+            "key": "custom:00000012",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 4000
+            }
+          },
+          {
+            "key": "custom:00000013",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 4000
+            }
+          },
+          {
+            "key": "custom:00000014",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 4000
+            }
+          },
+          {
+            "key": "custom:00000015",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 4000
+            }
+          },
+          {
+            "key": "custom:00000016",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 4000
+            }
+          },
+          {
+            "key": "custom:00000017",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 4000
+            }
+          },
+          {
+            "key": "custom:00000018",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 4000
+            }
+          },
+          {
+            "key": "custom:00000019",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 4000
+            }
+          },
+          {
+            "key": "custom:0000001a",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 4000
+            }
+          },
+          {
+            "key": "custom:0000001b",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 4000
+            }
+          },
+          {
+            "key": "custom:0000001c",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 4000
+            }
+          },
+          {
+            "key": "custom:0000001d",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 4000
+            }
+          }
+        ]
+      },
+      "valid": false,
+      "reason": "total size"
+    },
+    {
+      "label": "total just under 256 KiB",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "custom:00000000",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 2800
+            }
+          },
+          {
+            "key": "custom:00000001",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 2800
+            }
+          },
+          {
+            "key": "custom:00000002",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 2800
+            }
+          },
+          {
+            "key": "custom:00000003",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 2800
+            }
+          },
+          {
+            "key": "custom:00000004",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 2800
+            }
+          },
+          {
+            "key": "custom:00000005",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 2800
+            }
+          },
+          {
+            "key": "custom:00000006",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 2800
+            }
+          },
+          {
+            "key": "custom:00000007",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 2800
+            }
+          },
+          {
+            "key": "custom:00000008",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 2800
+            }
+          },
+          {
+            "key": "custom:00000009",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 2800
+            }
+          },
+          {
+            "key": "custom:0000000a",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 2800
+            }
+          },
+          {
+            "key": "custom:0000000b",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 2800
+            }
+          },
+          {
+            "key": "custom:0000000c",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 2800
+            }
+          },
+          {
+            "key": "custom:0000000d",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 2800
+            }
+          },
+          {
+            "key": "custom:0000000e",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 2800
+            }
+          },
+          {
+            "key": "custom:0000000f",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 2800
+            }
+          },
+          {
+            "key": "custom:00000010",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 2800
+            }
+          },
+          {
+            "key": "custom:00000011",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 2800
+            }
+          },
+          {
+            "key": "custom:00000012",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 2800
+            }
+          },
+          {
+            "key": "custom:00000013",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 2800
+            }
+          },
+          {
+            "key": "custom:00000014",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 2800
+            }
+          },
+          {
+            "key": "custom:00000015",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 2800
+            }
+          },
+          {
+            "key": "custom:00000016",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 2800
+            }
+          },
+          {
+            "key": "custom:00000017",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 2800
+            }
+          },
+          {
+            "key": "custom:00000018",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 2800
+            }
+          },
+          {
+            "key": "custom:00000019",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 2800
+            }
+          },
+          {
+            "key": "custom:0000001a",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 2800
+            }
+          },
+          {
+            "key": "custom:0000001b",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 2800
+            }
+          },
+          {
+            "key": "custom:0000001c",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 2800
+            }
+          },
+          {
+            "key": "custom:0000001d",
+            "hidden": false,
+            "title": "章",
+            "body": {
+              "repeat": "字",
+              "times": 2800
+            }
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "label": "jsonb text exactly 256 KiB (all 14 built-ins, nothing to fill)",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "purpose",
+            "hidden": false,
+            "body": {
+              "repeat": "a",
+              "times": 4983
+            }
+          },
+          {
+            "key": "organizers",
+            "hidden": false,
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "coHosts",
+            "hidden": false,
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "dates",
+            "hidden": false,
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "times",
+            "hidden": false,
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "venue",
+            "hidden": false,
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "eligibility",
+            "hidden": false,
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "registration",
+            "hidden": false,
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "competition",
+            "hidden": false,
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "regulations",
+            "hidden": false,
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "penalties",
+            "hidden": false,
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "appeals",
+            "hidden": false,
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "awards",
+            "hidden": false,
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "supplementary",
+            "hidden": false,
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "custom:00000000",
+            "hidden": false,
+            "title": "\u7ae0",
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "custom:00000001",
+            "hidden": false,
+            "title": "\u7ae0",
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "custom:00000002",
+            "hidden": false,
+            "title": "\u7ae0",
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "custom:00000003",
+            "hidden": false,
+            "title": "\u7ae0",
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "custom:00000004",
+            "hidden": false,
+            "title": "\u7ae0",
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "custom:00000005",
+            "hidden": false,
+            "title": "\u7ae0",
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "custom:00000006",
+            "hidden": false,
+            "title": "\u7ae0",
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "custom:00000007",
+            "hidden": false,
+            "title": "\u7ae0",
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "custom:00000008",
+            "hidden": false,
+            "title": "\u7ae0",
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "custom:00000009",
+            "hidden": false,
+            "title": "\u7ae0",
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "custom:0000000a",
+            "hidden": false,
+            "title": "\u7ae0",
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "custom:0000000b",
+            "hidden": false,
+            "title": "\u7ae0",
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "custom:0000000c",
+            "hidden": false,
+            "title": "\u7ae0",
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "custom:0000000d",
+            "hidden": false,
+            "title": "\u7ae0",
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "custom:0000000e",
+            "hidden": false,
+            "title": "\u7ae0",
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "custom:0000000f",
+            "hidden": false,
+            "title": "\u7ae0",
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "label": "jsonb text 1 byte over 256 KiB although compact JSON is under",
+      "sections": {
+        "version": 1,
+        "sections": [
+          {
+            "key": "purpose",
+            "hidden": false,
+            "body": {
+              "repeat": "a",
+              "times": 4984
+            }
+          },
+          {
+            "key": "organizers",
+            "hidden": false,
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "coHosts",
+            "hidden": false,
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "dates",
+            "hidden": false,
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "times",
+            "hidden": false,
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "venue",
+            "hidden": false,
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "eligibility",
+            "hidden": false,
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "registration",
+            "hidden": false,
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "competition",
+            "hidden": false,
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "regulations",
+            "hidden": false,
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "penalties",
+            "hidden": false,
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "appeals",
+            "hidden": false,
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "awards",
+            "hidden": false,
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "supplementary",
+            "hidden": false,
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "custom:00000000",
+            "hidden": false,
+            "title": "\u7ae0",
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "custom:00000001",
+            "hidden": false,
+            "title": "\u7ae0",
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "custom:00000002",
+            "hidden": false,
+            "title": "\u7ae0",
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "custom:00000003",
+            "hidden": false,
+            "title": "\u7ae0",
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "custom:00000004",
+            "hidden": false,
+            "title": "\u7ae0",
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "custom:00000005",
+            "hidden": false,
+            "title": "\u7ae0",
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "custom:00000006",
+            "hidden": false,
+            "title": "\u7ae0",
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "custom:00000007",
+            "hidden": false,
+            "title": "\u7ae0",
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "custom:00000008",
+            "hidden": false,
+            "title": "\u7ae0",
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "custom:00000009",
+            "hidden": false,
+            "title": "\u7ae0",
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "custom:0000000a",
+            "hidden": false,
+            "title": "\u7ae0",
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "custom:0000000b",
+            "hidden": false,
+            "title": "\u7ae0",
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "custom:0000000c",
+            "hidden": false,
+            "title": "\u7ae0",
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "custom:0000000d",
+            "hidden": false,
+            "title": "\u7ae0",
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "custom:0000000e",
+            "hidden": false,
+            "title": "\u7ae0",
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          },
+          {
+            "key": "custom:0000000f",
+            "hidden": false,
+            "title": "\u7ae0",
+            "body": {
+              "repeat": "\u5b57",
+              "times": 2934
+            }
+          }
+        ]
+      },
+      "valid": false
+    }
+  ]
+}

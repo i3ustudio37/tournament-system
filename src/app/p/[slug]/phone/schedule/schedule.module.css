@@ -1,0 +1,151 @@
+/*
+ * 手機寬「賽程」分頁，尺寸與顏色對照 App 的 ScheduleTab／StageFlow／Chip
+ * （space 4/8/12/16、radius 14、字級 14/15/18）。所有螢幕寬度共用手機版面；列印維持舊版面，所以整塊預設隱藏。
+ * 篩選面板本身（底部面板）的樣式在 phone.module.css。
+ */
+.body { display: none; }
+
+@property --division-selection {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@media (pointer: coarse) {
+  :global(html):has(.timeIndex) { scrollbar-width: none; }
+}
+
+@media screen {
+  .body { display: block; min-width: 0; }
+
+  /* 類別寫兩次：蓋過全站 `.page button { min-height: var(--control-lg) }`，高度才會跟 App 一樣（44／36）。 */
+  .filterBar.filterBar { display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: var(--tap-min); padding: 0 var(--space-4); border: var(--border-w) solid var(--border); border-radius: var(--radius-lg); background: var(--surface); color: var(--text); font: inherit; text-align: start; cursor: pointer; }
+  .filterBar:focus-visible { outline: var(--border-w-thick) solid var(--accent); outline-offset: calc(-1 * var(--border-w-thick)); }
+  .summary { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--fw-semibold) 0.9375rem / 1.3 var(--font-sans); }
+  .caret { color: var(--text-muted); }
+
+  .empty { margin-top: var(--space-3); }
+  .search { display: flex; align-items: center; min-height: 44px; padding-inline: var(--space-3); border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); font: var(--fw-regular) var(--fs-md) / 1 var(--font-sans); }
+  .searchInput.searchInput { flex: 1; min-width: 0; min-height: 44px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--text); font: var(--fw-regular) var(--fs-md) / 1.3 var(--font-sans); box-shadow: none; outline-offset: 0; }
+  .searchInput::placeholder { color: var(--text-subtle); }
+  .clear.clear { flex: none; min-width: var(--tap-min); min-height: var(--tap-min); margin-inline-end: calc(-1 * var(--space-3)); }
+  .clear:focus-visible, .searchInput:focus-visible { outline: var(--border-w-thick) solid var(--accent); outline-offset: calc(-1 * var(--border-w-thick)); }
+  .mobileControlSlot + .mobileSections > .search { margin-top: var(--space-4); }
+  .sectionHeader { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-2); margin: var(--space-4) 0 var(--space-2); }
+  .sectionTitle { margin: 0; color: var(--text); font: var(--fw-bold) var(--fs-lg) / 1.3 var(--font-sans); }
+  .sectionNote { color: var(--text-muted); font-size: var(--fs-sm); font-weight: var(--fw-regular); }
+  .group { overflow: hidden; border: var(--border-w) solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+
+  .body:has(> [role='group']) { --phone-filter-h: calc(36px + var(--space-2) * 2 + var(--border-w)); }
+
+  /* 組別 chip 列：標題展開時貼在其下方，收合時留在安全區頂端；chip 維持 36 高。 */
+  .divisionChips { flex-shrink: 0; position: sticky; top: var(--phone-header-offset); z-index: 20; transition: top 200ms ease; display: flex; gap: var(--space-2); margin-inline: calc(-1 * var(--space-4)); padding: var(--space-2) var(--space-4); border-bottom: var(--border-w) solid var(--phone-filter-border); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; background: var(--bg); }
+  .divisionChips::-webkit-scrollbar { display: none; }
+  .divisionChip { position: relative; flex: none; display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--space-3); border: var(--border-w) solid var(--border-strong); border-radius: var(--radius-pill); background: transparent; color: var(--text); font: var(--fw-semibold) var(--fs-sm) / 1.3 var(--font-sans); text-decoration: none; white-space: nowrap; }
+  .divisionChip::after { content: ''; position: absolute; inset: calc(-1 * var(--space-1)) 0; }
+  .divisionChip[aria-current='true'], .divisionChip[aria-checked='true'] { border-color: var(--text); background: var(--text); color: var(--surface); --division-selection: 1; }
+  .divisionChip:focus-visible { outline: var(--border-w-thick) solid var(--accent); outline-offset: 2px; }
+
+  .rows { display: grid; gap: var(--space-3); }
+  .filterRow { display: grid; gap: 2px; min-width: 0; }
+  .filterLabel { color: var(--text-muted); font: var(--fw-regular) 0.9375rem / 1.3 var(--font-sans); }
+  .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); padding-block: var(--space-1); }
+  .flow { display: flex; align-items: center; gap: var(--space-2); padding-block: var(--space-1); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .flow::-webkit-scrollbar { display: none; }
+  .arrow { flex: none; color: var(--text-subtle); }
+
+  .chip.chip { flex: none; display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--space-3); border: var(--border-w) solid var(--border-strong); border-radius: var(--radius-pill); background: transparent; color: var(--text); font: var(--fw-semibold) var(--fs-sm) / 1.3 var(--font-sans); white-space: nowrap; cursor: pointer; }
+  .chip[aria-pressed='true'] { border-color: var(--text); background: var(--text); color: var(--surface); }
+  .chip:focus-visible { outline: var(--border-w-thick) solid var(--accent); outline-offset: 2px; }
+}
+
+@supports (opacity: round(down, 1, 1)) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    /* 填色只改透明度。字色在對比度平衡點立即切換，避免漸變途中與底色相同。 */
+    .divisionChip[data-division-selection] {
+      --division-fill: calc(var(--division-selection) * 100%);
+      --division-label-fill: calc(round(down, 1 + var(--division-selection) - var(--division-threshold), 1) * 100%);
+      --division-chip-background: color-mix(in srgb, var(--text) var(--division-fill), var(--division-chip-underlay, transparent));
+      background: var(--division-chip-background);
+      border-color: color-mix(in srgb, var(--text) var(--division-fill), var(--border-strong));
+      color: color-mix(in srgb, var(--surface) var(--division-label-fill), var(--text));
+      transition: --division-selection 180ms cubic-bezier(.333333, 1, .666667, 1);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .divisionChips { transition: none; }
+  .divisionChip[data-division-selection] { transition: none; }
+}
+
+/* SSR includes both row layouts; CSS selects one before hydration measures width. */
+@media screen {
+  .compactRows { display: contents; }
+  .wideRows { display: none; }
+}
+@media screen and (min-width: 40rem) {
+  .compactRows { display: none; }
+  .wideRows { display: contents; }
+}
+
+@media screen {
+  .wideRow { display: grid; grid-template-columns: 4.5rem 4rem minmax(4rem, 1fr) minmax(0, 1fr) 4rem minmax(0, 1fr) auto; align-items: center; gap: var(--space-2); min-height: calc(var(--tap-min) + var(--border-w)); padding: var(--space-2) var(--space-3); border-top: var(--border-w) solid var(--border); color: var(--text-muted); font: var(--fw-regular) .9375rem / 1.33 var(--font-sans); }
+  .wideRow[data-first] { border-top-width: 0; }
+  .wideRow[data-followed] { background: var(--my-team-bg); }
+  .wideRow > * { min-width: 0; }
+  .wideRow > span:nth-child(3) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .wideTeam.wideTeam { display: block; width: 100%; min-height: 0; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--text); font: inherit; font-weight: var(--fw-semibold); text-align: start; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  button.wideTeam { cursor: pointer; }
+  .wideTeam:nth-child(4) { text-align: end; }
+  .wideTeam[data-state='winner'] { color: var(--success); font-weight: var(--fw-extra); }
+  .wideTeam[data-state='loser'] { color: var(--text-subtle); }
+  .wideScore { text-align: center; color: var(--text); font-variant-numeric: tabular-nums; }
+  .wideStatus { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-1); }
+}
+
+/* S3c：手機控制與時間刻度；寬版在下方另加分支。 */
+@media screen {
+  .mobileSchedule { position: relative; margin-top: var(--space-2); }
+  .mobileControlSlot { min-height: var(--tap-min); }
+  .mobileControlPosition[data-floating] { position: fixed; inset: calc(env(safe-area-inset-top, 0px) + var(--phone-filter-h, 0px)) 0 auto; height: calc(var(--tap-min) + var(--space-2) * 2); z-index: 10; pointer-events: none; }
+  .mobileControlPosition[data-floating] > div { pointer-events: auto; }
+  .mobileOverlay { position: absolute; inset: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) 0; z-index: 30; }
+  .mobileOverlay[data-floating] { position: fixed; inset: calc(env(safe-area-inset-top, 0px) + var(--phone-filter-h, 0px)) 0 0; }
+  .mobileSchedule[data-index-eligible] .mobileSections { padding-right: calc(var(--tap-min) - var(--space-4)); }
+  .timeIndex { position: fixed; top: calc(var(--phone-header-offset, 0px) + var(--phone-filter-h, 0px) + var(--tap-min) + var(--space-4)); bottom: calc(var(--tab-bar-space, 0px) + var(--space-6)); right: 0; width: var(--tap-min); z-index: 4; pointer-events: none; }
+  .timeIndexTouch { position: absolute; left: 0; right: 0; pointer-events: auto; touch-action: none; user-select: none; cursor: ns-resize; }
+  .timeIndexTouch:focus-visible { outline: var(--border-w-thick) solid var(--accent); outline-offset: calc(-1 * var(--border-w-thick)); }
+  .timeTicks { position: absolute; inset: 0 var(--space-3) 0 auto; width: var(--space-5); display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; pointer-events: none; }
+  .timeTicks > span { flex: none; width: calc(var(--space-2) + var(--border-w-thick)); height: var(--border-w-thick); border-radius: var(--radius-pill); background: var(--text-subtle); }
+  .timeTicks > [data-current] { width: var(--space-4); height: calc(var(--border-w-thick) + var(--border-w)); background: var(--text); }
+  .timeTicks > [data-playing] { background: var(--accent); }
+  .timeBubble { position: absolute; right: calc(var(--space-3) + var(--space-10)); transform: translateY(-50%); padding: calc(var(--space-3) / 2) var(--space-3); border-radius: var(--radius-pill); box-shadow: var(--shadow-capsule-floating); background: var(--text); color: var(--surface); font: var(--fw-bold) var(--capsule-title-size) / var(--lh-normal) var(--font-sans); white-space: nowrap; pointer-events: none; }
+}
+
+/* S4b：CSS 也決定 SSR 的寬版列幾何；手機控制與列表不變。 */
+@media screen and (min-width: 40rem) {
+  .body .group { border-width: var(--capsule-hairline); }
+  .body .wideRow { grid-template-columns: calc(var(--space-16) + var(--space-2)) var(--space-16) calc(var(--space-20) + var(--space-12) + var(--space-3)) minmax(0, 1fr) var(--space-16) minmax(0, 1fr) calc(var(--space-20) + var(--space-10)); gap: var(--space-3); padding: var(--space-2) var(--space-4); }
+  .body .wideScore { font-weight: var(--fw-regular); }
+  .body .wideScore[data-done] { font-weight: var(--fw-bold); }
+}
+@media screen {
+  .mobileSchedule[data-wide] .mobileControlPosition[data-floating] { top: var(--schedule-wide-top); max-width: var(--container); margin-inline: auto; }
+  .mobileSchedule[data-wide] .mobileControlPosition[data-floating] > div { right: max(var(--space-4), var(--viewer-gutter, var(--space-4))); }
+  .mobileSchedule[data-wide] .mobileOverlay[data-floating] { inset: var(--schedule-wide-top) 0 0; max-width: var(--container); margin-inline: auto; }
+  .mobileSchedule[data-wide] .mobileOverlay[data-floating] [role='dialog'] { right: max(var(--space-4), var(--viewer-gutter, var(--space-4))) !important; top: var(--space-2); }
+  .mobileSchedule[data-wide][data-index-eligible] .mobileSections { padding-right: calc(var(--tap-min) - var(--space-4)); }
+  .mobileSchedule[data-wide] .timeIndex { top: calc(var(--schedule-wide-top) + var(--space-4)); right: max(0px, calc((100vw - var(--container)) / 2)); }
+  .mobileSchedule[data-wide][data-has-filters] .timeIndex { top: calc(var(--schedule-wide-top) + var(--space-12) + var(--space-2)); }
+}
+
+@media screen {
+  .mobileSchedule:not([data-wide]) .mobileControlPosition { position: fixed; top: calc(var(--phone-header-h) + var(--phone-filter-h)); left: 0; right: 0; z-index: 21; transform: translateY(calc(-1 * var(--chrome-offset, 0px))); pointer-events: none; }
+  .mobileSchedule:not([data-wide]) .mobileControlPosition > div { position: static; padding: var(--space-2) var(--space-4); pointer-events: auto; }
+  .timeTicks { display: block; }
+  .timeTicks > span { position: absolute; top: 0; right: 0; }
+  .timeTicks > [data-playing] { background: var(--text-subtle); }
+  .timeTicks > [data-current] { background: var(--text); }
+  .timeTicks > [data-playing]::after { content: ''; position: absolute; top: -1px; right: 0; width: var(--space-1); height: var(--space-1); border-radius: var(--radius-pill); background: var(--accent); }
+}

@@ -1,0 +1,60 @@
+.card { background: var(--surface); }
+.cardContent { display: grid; gap: var(--space-3); }
+.cardContent h2 { margin: 0; font: var(--text-h3); }
+
+.dialogTitle { display: grid; gap: var(--space-1); }
+.dialogTitle small { color: var(--text-muted); font: var(--fw-regular) var(--fs-xs) / var(--lh-normal) var(--font-sans); }
+.dialogRegion { display: grid; gap: var(--space-3); min-width: 0; }
+.instructions { margin: 0; color: var(--text-muted); font: var(--fw-regular) var(--fs-sm) / var(--lh-normal) var(--font-sans); }
+.textLabel { color: var(--text-muted); font: var(--fw-semibold) var(--fs-sm) / var(--lh-normal) var(--font-sans); }
+
+.dialogRegion textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(var(--space-12) * 3);
+  padding: var(--space-3);
+  resize: vertical;
+  color: var(--text);
+  background: var(--surface-inset);
+  border: var(--border-w) solid var(--border-strong);
+  border-radius: var(--radius-md);
+  font: var(--fw-regular) var(--fs-sm) / var(--lh-normal) var(--font-mono);
+}
+
+.dialogRegion textarea:focus-visible { outline: var(--border-w-thick) solid var(--focus-ring); outline-offset: var(--space-1); }
+.dialogRegion textarea:disabled { opacity: .65; }
+.hint { margin: 0; color: var(--text-subtle); font: var(--fw-regular) var(--fs-xs) / var(--lh-normal) var(--font-sans); }
+.checkRow { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.checkedAt { color: var(--text-muted); font: var(--fw-regular) var(--fs-xs) / var(--lh-normal) var(--font-sans); }
+.errorMessage, .successMessage { margin: 0; font: var(--fw-medium) var(--fs-sm) / var(--lh-normal) var(--font-sans); }
+.errorMessage { color: var(--danger); }
+.successMessage { color: var(--success); }
+.preview { display: grid; gap: var(--space-3); min-width: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.chip { padding: var(--space-1) var(--space-3); border-radius: var(--radius-md); background: var(--surface-2); color: var(--text-muted); font: var(--fw-medium) var(--fs-xs) / var(--lh-normal) var(--font-sans); }
+.chipSuccess { color: var(--success); background: color-mix(in srgb, var(--success) 14%, transparent); }
+.chipDanger { color: var(--danger); background: color-mix(in srgb, var(--danger) 14%, transparent); }
+.note { margin: 0; color: var(--text-muted); font: var(--fw-regular) var(--fs-sm) / var(--lh-normal) var(--font-sans); }
+.order { margin: 0; color: var(--text-muted); font: var(--fw-regular) var(--fs-xs) / var(--lh-normal) var(--font-mono); }
+.tableScroll { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; border: var(--border-w) solid var(--border); border-radius: var(--radius-md); }
+.previewTable { width: 100%; min-width: calc(var(--space-32) * 6); border-collapse: collapse; font: var(--fw-regular) var(--fs-sm) / var(--lh-normal) var(--font-sans); }
+.previewTable caption { padding: var(--space-3) var(--space-4); color: var(--text-muted); text-align: left; }
+.previewTable th, .previewTable td { padding: var(--space-3) var(--space-2); border-top: var(--border-w) solid var(--border); text-align: left; vertical-align: top; }
+.previewTable th { color: var(--text-muted); font: var(--fw-semibold) var(--fs-xs) / var(--lh-normal) var(--font-sans); white-space: nowrap; }
+.lineNumber { color: var(--text-subtle); font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.teamName { font-weight: var(--fw-semibold); overflow-wrap: anywhere; }
+.rawLine { font-family: var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.issueList { display: grid; gap: var(--space-2); margin: 0; padding-left: var(--space-5); }
+.issueError { color: var(--danger); }
+.issueWarning { color: var(--warning); }
+.previewTable td.issueCell { padding-top: 0; border-top: 0; }
+
+@media (max-width: 40rem) {
+  .cardContent { align-items: stretch; }
+  .cardContent button { width: 100%; }
+}
+
+.dialogTitle, .dialogRegion { overflow-wrap: anywhere; }
+.previewTable { table-layout: fixed; }
+.previewTable td { overflow-wrap: anywhere; }
+.previewTable th:first-child, .previewTable td.lineNumber { width: var(--space-12); }

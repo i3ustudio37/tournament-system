@@ -1,0 +1,20 @@
+.box {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border: var(--print-border-w-strong) solid var(--text);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font: var(--fs-md)/var(--lh-normal) var(--font-sans);
+}
+
+.label {
+  font-weight: var(--fw-bold);
+}
+
+.team {
+  min-height: calc(var(--fs-md) * var(--lh-normal));
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

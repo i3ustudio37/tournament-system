@@ -1,0 +1,55 @@
+/* ============================================================
+   5071 — SPACING, RADIUS, SIZING
+   4px base grid.
+   ============================================================ */
+
+:root {
+  --space-0:  0;
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* Radii — athletic UI: mostly small/medium, with a full pill.
+     Never overly round; keep an engineered edge. */
+  --radius-xs:   4px;
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   14px;
+  --radius-xl:   20px;
+  --radius-2xl:  28px;
+  --radius-pill: 999px;
+  --radius-card: var(--radius-lg);
+
+  /* Control heights */
+  --control-sm: 32px;
+  --control-md: 40px;
+  --control-lg: 48px;
+  --tap-min:    44px; /* min touch target */
+
+  /* Layout */
+  --container:      1200px;
+  --container-wide: 1440px;
+  --gutter:         var(--space-6);
+  --border-w:       1px; /* @kind spacing */
+  --border-w-thick: 2px; /* @kind spacing */
+  --print-border-w-strong: 4px;
+}
+
+:root {
+  --radius-capsule: 22px;
+  --capsule-height: 36px;
+  --capsule-hairline: .5px;
+  --capsule-title-size: .9375rem;
+  --capsule-dot-size: 10px;
+  --capsule-dot-offset: -3px;
+}

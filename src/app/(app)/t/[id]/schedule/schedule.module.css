@@ -1,0 +1,70 @@
+.page { max-width: var(--container-wide); min-width: 0; padding: var(--space-6); gap: var(--space-4); }
+.views { display: grid; gap: var(--space-4); min-width: 0; }
+.notices { display: grid; gap: var(--space-3); }
+.toolbar { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); }
+.title { color: var(--text); font: var(--fw-bold) var(--fs-3xl)/var(--lh-tight) var(--font-display); letter-spacing: var(--ls-tight); }
+.toolbarControls { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); min-width: 0; }
+.dayFilters, .viewOptions { display: inline-flex; flex-wrap: wrap; gap: var(--space-1); padding: var(--space-1); border: var(--border-w) solid var(--border); border-radius: var(--radius-md); background: var(--surface-inset); }
+.filter, .viewOptions button { display: inline-flex; align-items: center; justify-content: center; min-height: var(--control-sm); padding-inline: var(--space-3); border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-muted); font: var(--fw-semibold) var(--fs-xs)/var(--lh-tight) var(--font-sans); text-decoration: none; cursor: pointer; }
+.filter[aria-current='page'], .viewOptions button[aria-pressed='true'] { color: var(--text); background: var(--surface); box-shadow: var(--shadow-sm); }
+.filter:hover, .viewOptions button:hover { color: var(--text); }
+.filter:focus-visible, .viewOptions button:focus-visible { outline: var(--border-w-thick) solid var(--focus-ring); outline-offset: var(--border-w-thick); }
+.page .toolbarControls button, .page .matchControls > button { min-height: var(--control-sm); min-width: var(--control-sm); }
+.divisionFilter { width: calc(var(--space-32) * 2); max-width: 100%; }
+.estimateNote { color: var(--text-muted); font-size: var(--fs-xs); }
+.conflictBanner { min-width: 0; }
+.conflictList { display: grid; gap: var(--space-1); padding-left: var(--space-5); margin-bottom: var(--space-2); }
+.emptyState { padding: var(--space-10); border: var(--border-w) dashed var(--border-strong); border-radius: var(--radius-lg); background: var(--surface); }
+.textLink { color: var(--text); font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
+.tableRegion { min-width: 0; }
+.matchControls, .cardActions { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-1); }
+.byeList { display: grid; gap: var(--space-3); padding: 0; list-style: none; }
+.byeItem { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-3); font-size: var(--fs-sm); }
+.byeItem[data-dimmed='true'], .cardSlot[data-dimmed='true'] { opacity: 0.5; }
+.byeLabel { color: var(--text-muted); font: var(--fw-medium) var(--fs-xs)/var(--lh-normal) var(--font-mono); }
+.byeTeam { font-weight: var(--fw-semibold); }
+.listGroups { display: grid; gap: var(--space-5); }
+.timeGroup { display: grid; gap: var(--space-3); min-width: 0; }
+.timeHeading { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); margin: 0; padding-block: var(--space-2); background: var(--bg); }
+.timeLabel { color: var(--text); font: var(--fw-bold) var(--fs-lg)/var(--lh-tight) var(--font-display); font-variant-numeric: tabular-nums; }
+.timeSummary { color: var(--text-muted); font-size: var(--fs-xs); }
+.currentPeriod { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-2); border: var(--border-w) solid var(--accent); border-radius: var(--radius-pill); color: var(--text); font: var(--fw-semibold) var(--fs-2xs)/var(--lh-normal) var(--font-mono); }
+.matchCards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--space-32) * 2.2)), 1fr)); gap: var(--space-3); }
+.cardSlot { min-width: 0; }
+.unnumberedCard { display: grid; gap: var(--space-3); height: 100%; padding: var(--space-4); border: var(--border-w) solid var(--border-strong); border-radius: var(--radius-lg); background: var(--surface); }
+.timeTable { min-width: 0; border: var(--border-w) solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+.timeTable thead { background: var(--surface-2); }
+.matchNumber { white-space: nowrap; font: var(--fw-bold) var(--fs-md)/var(--lh-tight) var(--font-display); font-variant-numeric: tabular-nums; }
+.dateTime, .matchLabel { display: grid; gap: var(--space-1); color: var(--text-muted); font-size: var(--fs-xs); }
+.dateTime { font-family: var(--font-mono); white-space: nowrap; }
+.matchLabel { min-width: 0; }
+.matchLabel > span:first-child { max-width: calc(var(--space-32) * 1.4); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font-size: var(--fs-sm); }
+.statusStack { display: grid; gap: var(--space-1); }
+.statusBadges { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.fixture { display: grid; gap: var(--space-1); min-width: 0; font: var(--fw-regular) var(--fs-sm)/var(--lh-normal) var(--font-sans); }
+.team { display: flex; gap: var(--space-1); align-items: baseline; min-width: 0; }
+.team > span:first-child { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.team[data-pending='true'] { font-style: italic; color: var(--text-muted); }
+.team[data-winner='true'] { font-weight: var(--fw-bold); }
+.winner { display: inline-flex; flex: none; gap: var(--border-w-thick); align-items: center; font-size: var(--fs-3xs); }
+.listScore { display: grid; gap: var(--space-1); color: var(--text); font: var(--fw-bold) var(--fs-sm)/var(--lh-normal) var(--font-mono); font-variant-numeric: tabular-nums; }
+.courtNumber { font-size: var(--fs-xs); white-space: nowrap; color: var(--text-muted); }
+.waitingReason { color: var(--text-muted); font-size: var(--fs-xs); overflow-wrap: anywhere; }
+.adjustBody { display: grid; gap: var(--space-4); text-align: left; }
+.adjustLabel { padding: var(--space-3); background: var(--surface-2); border: var(--border-w) solid var(--border); border-radius: var(--radius-md); color: var(--text-muted); font-size: var(--fs-sm); }
+.adjustFields { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--space-32) * 1.1)), 1fr)); }
+@media (max-width: 390px) {
+  .page { width: 100%; min-width: 0; padding-inline: var(--space-4); }
+  .tableRegion { width: 100%; min-width: 0; }
+}
+@media print {
+  .matchCards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cardSlot { break-inside: avoid; }
+  .cardSlot [title], .team > span:first-child { display: block; overflow: visible; white-space: normal; overflow-wrap: anywhere; -webkit-line-clamp: unset; }
+  .timeHeading { position: static; break-after: avoid; }
+  .cardSlot[data-dimmed='true'], .byeItem[data-dimmed='true'] { display: none; }
+  .views[data-view='grid'] > :global(.schedule-supplement) { display: none; }
+  /* Same reason as the print timeline: block flow so the bye list follows the table. */
+  .views { display: block; }
+  .views > :global(.schedule-supplement) { margin-top: 6mm; break-inside: avoid; }
+}

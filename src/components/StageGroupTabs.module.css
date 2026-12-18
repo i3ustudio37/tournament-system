@@ -1,0 +1,89 @@
+.root {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tabScroller {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+}
+
+.panels {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tabs {
+  flex-wrap: wrap;
+  gap: calc(var(--space-1) + var(--border-w-thick)) !important;
+  padding: var(--border-w-thick);
+  border-bottom: none !important;
+}
+
+.tabs [role='tab'] {
+  flex: none;
+  min-width: calc(var(--space-12) + var(--space-2));
+  height: var(--control-md);
+  padding: 0 var(--space-3) !important;
+  border: var(--border-w) solid var(--border) !important;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted) !important;
+  font-weight: var(--fw-regular) !important;
+}
+
+.tabs [role='tab'][aria-selected='true'] {
+  background: var(--surface-3) !important;
+  border-color: var(--border-strong) !important;
+  color: var(--text) !important;
+  font-weight: var(--fw-bold) !important;
+}
+
+.tabs [role='tab']:hover { border-color: var(--border-strong) !important; }
+.tabs [role='tab']:focus-visible { outline: var(--border-w-thick) solid var(--accent); outline-offset: var(--border-w-thick); }
+.tabs [role='tab'] > span {
+  left: var(--space-2) !important;
+  right: var(--space-2) !important;
+  bottom: var(--space-1) !important;
+  height: var(--border-w-thick) !important;
+  border-radius: var(--radius-xs) !important;
+}
+
+@media (max-width: 40rem) {
+  .tabs [role='tab'] { min-height: var(--tap-min); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabs [role='tab'] { transition: color var(--dur-fade-fast) var(--ease-standard) !important; }
+  .tabs [role='tab'] > span { transition: none !important; }
+}
+
+.panel {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+@media print {
+  .tabScroller {
+    display: none !important;
+  }
+
+  .panels {
+    display: contents;
+  }
+
+  .panel[hidden] {
+    display: block !important;
+  }
+}

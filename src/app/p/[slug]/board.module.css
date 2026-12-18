@@ -1,0 +1,421 @@
+.board {
+  /* Room for the bottom tab bar on phones; 0 once the bar moves to the top. */
+  --tab-bar-space: calc(var(--space-12) + var(--space-2) + env(safe-area-inset-bottom, 0px));
+  --board-gutter: var(--space-4);
+  /* Read by the rule MyTeamHighlight adds for the visitor's team: steel blue,
+     stronger on the dark surface than on the light one. */
+  --my-team-bg: color-mix(in srgb, var(--steel-500) 26%, var(--surface));
+  width: 100%;
+  min-width: 0;
+  max-width: var(--container);
+}
+:global([data-theme="light"]) .board { --my-team-bg: color-mix(in srgb, var(--steel-500) 16%, var(--surface)); }
+/*
+ * Give the board's gap and padding higher specificity than the shared Page
+ * defaults so they apply regardless of the stylesheet order in each build.
+ */
+.board.board {
+  gap: var(--space-5);
+  padding:
+    var(--space-4)
+    max(var(--board-gutter), env(safe-area-inset-right, 0px))
+    calc(var(--space-8) + var(--tab-bar-space))
+    max(var(--board-gutter), env(safe-area-inset-left, 0px));
+}
+.board > * { min-width: 0; max-width: 100%; }
+.header { display: grid; gap: var(--space-4); min-width: 0; }
+.brand { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-width: 0; }
+.headerActions { display: flex; align-items: center; gap: var(--space-1); flex: none; }
+.headerActions button, .finderLink { min-height: var(--tap-min); min-width: var(--tap-min); }
+.finderLink { display: inline-flex; align-items: center; justify-content: center; color: var(--text-muted); border-radius: var(--radius-sm); }
+.finderLink:hover { color: var(--text); background: var(--surface-2); }
+.eventHeader, .eventCopy { display: grid; min-width: 0; gap: var(--space-3); }
+.header h1 { font: var(--fw-bold) var(--fs-xl) / var(--lh-snug) var(--font-display); letter-spacing: var(--ls-tight); overflow-wrap: anywhere; text-wrap: pretty; }
+.meta { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); color: var(--text-muted); font: var(--fw-regular) var(--fs-xs) / var(--lh-normal) var(--font-sans); }
+.meta > span { display: flex; align-items: baseline; gap: var(--space-1); min-width: 0; overflow-wrap: anywhere; }
+.meta svg { flex: none; align-self: center; }
+.progress { display: grid; align-content: start; gap: var(--space-2); min-width: 0; }
+.progressLabel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); font: var(--fw-regular) var(--fs-xs) / var(--lh-normal) var(--font-sans); }
+.progressLabel strong { font-family: var(--font-mono); }
+.progressBar { appearance: none; width: 100%; height: var(--space-1); border: 0; border-radius: var(--radius-pill); background: var(--surface-3); overflow: hidden; }
+.progressBar::-webkit-progress-bar { background: var(--surface-3); border-radius: var(--radius-pill); }
+.progressBar::-webkit-progress-value { background: var(--text); border-radius: var(--radius-pill); }
+.progressBar::-moz-progress-bar { background: var(--text); border-radius: var(--radius-pill); }
+.previewStatus { color: var(--text-muted); font-size: var(--fs-xs); }
+.liveStatus { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); color: var(--text-muted); font: var(--fw-regular) var(--fs-3xs) / var(--lh-normal) var(--font-sans); overflow-wrap: anywhere; }
+.liveItem { display: inline-flex; align-items: center; gap: var(--space-1); min-width: 0; }
+.liveDot { flex: none; width: var(--space-2); height: var(--space-2); border-radius: var(--radius-pill); }
+.liveDotConnecting { background: var(--text-subtle); }
+.liveDotLive { background: var(--accent); }
+.liveDotOffline { background: var(--warning); }
+.liveDotFinished { background: var(--text-subtle); }
+.liveLabel { min-width: 0; }
+.liveTime { display: inline-flex; align-items: center; gap: var(--space-1); min-width: 0; }
+.liveNote { flex-basis: 100%; }
+.progressBadge { display: inline-flex; }
+.tabsLayout { display: grid; min-width: 0; gap: var(--space-4); }
+/* Phones: fixed to the bottom of the screen, above the home indicator. */
+.tabBar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 30;
+  padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  border-top: var(--border-w) solid var(--border);
+  background: var(--surface);
+}
+.tabList { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.tab { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1); min-width: 0; min-height: calc(var(--space-12) + var(--space-2)); padding: var(--space-1); color: var(--text-muted); font: var(--fw-medium) var(--fs-2xs) / var(--lh-tight) var(--font-sans); text-decoration: none; }
+.tab[aria-selected='true'] { color: var(--accent); font-weight: var(--fw-bold); }
+.tabLabel { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.viewPanel { display: grid; gap: var(--space-4); min-width: 0; max-width: 100%; }
+.viewPanel[hidden] { display: none; }
+.printSelection { display: none; }
+.filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: var(--space-3); min-width: 0; }
+.filterGroup { display: grid; min-width: 0; gap: var(--space-2); }
+.eyebrow, .filterLabel { color: var(--text-muted); font: var(--fw-bold) var(--fs-2xs) / var(--lh-normal) var(--font-mono); letter-spacing: var(--ls-wide); overflow-wrap: anywhere; }
+.filterSelect { width: 100%; min-width: 0; max-width: 100%; min-height: var(--tap-min); padding: var(--space-2); border: var(--border-w) solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); color: var(--text); font: var(--text-label); text-overflow: ellipsis; }
+.filterNote { grid-column: 1 / -1; }
+/* 賽程: day, division, 只看我的隊伍 as pills on one row; 列表／場地 × 時間 at the end from 64rem. */
+.scheduleFilters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-width: 0; }
+.filterCompact { display: inline-flex; min-width: 0; max-width: 100%; }
+.filterPill { display: inline-flex; align-items: center; gap: var(--space-1); min-width: 0; max-width: 100%; min-height: var(--tap-min); padding: 0 var(--space-2); border: var(--border-w) solid var(--border-strong); border-radius: var(--radius-pill); background: var(--surface); color: var(--text); font: var(--fw-semibold) var(--fs-xs) / 1 var(--font-sans); text-overflow: ellipsis; cursor: pointer; }
+.filterPill[aria-pressed='true'] { border-color: var(--text); background: var(--text); color: var(--surface); }
+button.filterPill:disabled { border-style: dashed; color: var(--text-subtle); cursor: not-allowed; }
+.layoutSwitch { display: none; margin-inline-start: auto; }
+.filterHint { flex-basis: 100%; margin: 0; color: var(--text-muted); font: var(--fw-regular) var(--fs-xs) / var(--lh-normal) var(--font-sans); overflow-wrap: anywhere; }
+.filterHintLink { color: var(--text); text-decoration: underline; text-underline-offset: var(--border-w-thick); }
+.visuallyHidden { position: absolute; width: var(--border-w); height: var(--border-w); padding: 0; margin: calc(-1 * var(--border-w)); overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.filterNote, .muted { color: var(--text-muted); font: var(--fw-regular) var(--fs-sm) / var(--lh-relaxed) var(--font-sans); overflow-wrap: anywhere; }
+.resultLink { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); width: fit-content; max-width: 100%; color: var(--text); font: var(--fw-semibold) var(--fs-sm) / var(--lh-normal) var(--font-sans); text-decoration: underline; text-underline-offset: var(--border-w-thick); }
+.resultLink svg { flex: none; }
+.nowLayout, .nowMine { display: grid; gap: var(--space-4); min-width: 0; }
+/* 現在: the follow prompt comes after 進行中 and 下一輪 (#198); once a team is followed, its card leads again. */
+.nowLayout > .nowSections { order: 1; }
+.nowLayout > .nowMine { order: 2; }
+.nowLayout:has(.myTeamItem) > .nowMine { order: 0; }
+.nowSections { display: grid; gap: var(--space-5); min-width: 0; }
+.nowSection { display: grid; gap: var(--space-3); min-width: 0; }
+.nowHeading { font: var(--fw-bold) var(--fs-md) / var(--lh-snug) var(--font-display); overflow-wrap: anywhere; }
+.nowCount { color: var(--text-muted); font: var(--fw-bold) var(--fs-sm) / 1 var(--font-mono); }
+.nowList { display: grid; min-width: 0; margin: 0; padding: 0; list-style: none; border: var(--border-w) solid var(--border); border-radius: var(--radius-lg); background: var(--surface); overflow: hidden; }
+.nowItem { min-width: 0; background: var(--surface); }
+.nowItem + .nowItem { border-top: var(--border-w) solid var(--border); }
+.nowItem > .matchCard { display: none; }
+/* Phones: two lines per match — court, division, number, status; then the teams around the score. */
+.compactFixture { display: grid; gap: var(--space-1); min-width: 0; padding: var(--space-3) var(--space-4); }
+.compactMeta { display: flex; align-items: center; gap: var(--space-2); min-width: 0; color: var(--text-muted); font: var(--fw-regular) var(--fs-2xs) / var(--lh-normal) var(--font-sans); }
+.compactCourt { flex: none; color: var(--text); font: var(--fw-bold) var(--fs-2xs) / var(--lh-normal) var(--font-mono); }
+.compactInfo { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.compactBadges { flex: none; display: inline-flex; align-items: center; gap: var(--space-1); }
+.compactTeams { display: grid; grid-template-columns: minmax(0, 1fr) var(--space-16) minmax(0, 1fr); align-items: center; gap: var(--space-2); min-width: 0; font: var(--fw-medium) var(--fs-sm) / var(--lh-normal) var(--font-sans); }
+.compactTeamA, .compactTeamB { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.compactTeamA { text-align: right; }
+.compactTeamB { text-align: left; }
+.compactScore { display: grid; grid-template-columns: minmax(0, 1fr) var(--space-3) minmax(0, 1fr); align-items: center; font: var(--fw-bold) var(--fs-md) / 1 var(--font-mono); font-variant-numeric: tabular-nums; }
+.compactScore > :first-child { text-align: right; }
+.compactScore > :nth-child(2) { text-align: center; color: var(--text-subtle); }
+.compactScore > :last-child { text-align: left; }
+.compactVersus { text-align: center; color: var(--text-subtle); font: var(--fw-medium) var(--fs-2xs) / 1 var(--font-mono); }
+.compactTeamA[data-winner], .compactTeamB[data-winner] { font-weight: var(--fw-bold); }
+.compactTeamA[data-loser], .compactTeamB[data-loser] { color: var(--text-muted); }
+.compactWin { color: var(--success); font: var(--fw-bold) var(--fs-3xs) / 1 var(--font-sans); }
+.compactReserved { grid-column: 1 / -1; text-align: center; color: var(--text-muted); font: var(--fw-regular) var(--fs-xs) / var(--lh-normal) var(--font-sans); }
+.matchCard { display: grid; gap: var(--space-2); min-width: 0; }
+.matchTopline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); min-width: 0; }
+.matchMeta { min-width: 0; flex: 1; color: var(--text-muted); font: var(--fw-regular) var(--fs-2xs) / var(--lh-normal) var(--font-sans); overflow-wrap: anywhere; }
+.fixture, .scoreLine { display: grid; gap: var(--space-2); min-width: 0; }
+.teamScoreRow { display: flex; align-items: center; gap: var(--space-3); min-width: 0; font: var(--fw-medium) var(--fs-sm) / var(--lh-normal) var(--font-sans); }
+.teamScoreRow > span { flex: 1; min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.score { flex: none; min-width: var(--space-8); text-align: right; font: var(--fw-bold) var(--fs-2xl) / var(--lh-tight) var(--font-display); font-variant-numeric: tabular-nums; }
+.matchDetails { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
+.matchCourt, .matchTime { color: var(--text-muted); font: var(--fw-regular) var(--fs-xs) / var(--lh-normal) var(--font-sans); }
+.matchTime { display: inline-flex; align-items: center; gap: var(--space-1); font-variant-numeric: tabular-nums; }
+.matchTimeEstimated { color: var(--text-muted); }
+.estimateLabel { font-size: var(--fs-3xs); }
+.myTeam { display: grid; gap: var(--space-3); min-width: 0; }
+.myTeamItem { display: grid; gap: var(--space-2); min-width: 0; }
+/* The my-team card stays dark in both themes, like the scoreboard it sits on. */
+.myTeamCard { display: grid; gap: var(--space-2); min-width: 0; padding: var(--space-4); border: var(--border-w) solid var(--border-strong); border-radius: var(--radius-lg); background: var(--n-900); color: var(--n-0); }
+.myTeamTopline { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-width: 0; }
+.myTeamEyebrow { display: inline-flex; align-items: center; gap: var(--space-1); min-width: 0; color: color-mix(in srgb, var(--n-0) 78%, transparent); font: var(--fw-medium) var(--fs-xs) / var(--lh-normal) var(--font-sans); overflow-wrap: anywhere; }
+.myTeam .myTeamChange { flex: none; min-height: var(--tap-min); padding: 0 var(--space-4); border: var(--border-w) solid color-mix(in srgb, var(--n-0) 40%, transparent); border-radius: var(--radius-pill); background: transparent; color: var(--n-0); font: var(--fw-semibold) var(--fs-xs) / 1 var(--font-sans); cursor: pointer; }
+.myTeam .myTeamChange:hover { background: color-mix(in srgb, var(--n-0) 12%, transparent); }
+.myTeamName { font: var(--fw-bold) var(--fs-xl) / var(--lh-snug) var(--font-display); overflow-wrap: anywhere; }
+.myTeamNext { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-1) var(--space-3); min-width: 0; font: var(--fw-regular) var(--fs-sm) / var(--lh-normal) var(--font-sans); overflow-wrap: anywhere; }
+.myTeamOpponent { font-weight: var(--fw-semibold); }
+.myTeamFixtures { display: grid; gap: var(--space-2); min-width: 0; }
+.myTeamFixtures > summary { display: flex; align-items: center; min-height: var(--tap-min); color: var(--text-muted); font: var(--text-label); cursor: pointer; }
+.finderHint { color: var(--text-muted); font: var(--fw-regular) var(--fs-xs) / var(--lh-normal) var(--font-sans); }
+.teamFinderIdle { gap: var(--space-2); padding: var(--space-3); }
+.teamFinderIdle .finderLabel { font: var(--fw-semibold) var(--fs-md) / var(--lh-normal) var(--font-sans); }
+.teamFinder { display: grid; gap: var(--space-3); min-width: 0; padding: var(--space-4); border: var(--border-w) solid var(--border-strong); border-radius: var(--radius-lg); background: var(--surface); }
+.finderLabel { display: flex; align-items: center; gap: var(--space-2); font: var(--fw-semibold) var(--fs-lg) / var(--lh-normal) var(--font-sans); }
+.finderInput { width: 100%; min-width: 0; min-height: var(--control-lg); padding: var(--space-3); border: var(--border-w) solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface-inset); color: var(--text); font: var(--text-body); scroll-margin-top: var(--space-4); }
+.finderCandidates { display: grid; min-width: 0; border: var(--border-w) solid var(--border); border-radius: var(--radius-md); }
+.finderCandidate { display: grid; gap: var(--space-1); width: 100%; min-width: 0; min-height: var(--tap-min); padding: var(--space-3); border: 0; background: var(--surface); color: var(--text); text-align: left; font: var(--text-label); cursor: pointer; }
+.finderCandidate + .finderCandidate { border-top: var(--border-w) solid var(--border); }
+.finderCandidate:hover { background: var(--surface-2); }
+.finderCandidate span { color: var(--text-muted); font: var(--fw-regular) var(--fs-2xs) / var(--lh-normal) var(--font-sans); }
+.finderCandidate strong, .finderCandidate span { min-width: 0; overflow-wrap: anywhere; }
+.finderCandidate strong { display: inline-flex; align-items: center; gap: var(--space-1); }
+.teamFixtures { display: grid; gap: var(--space-2); min-width: 0; list-style: none; margin: 0; padding: 0; }
+.teamFixture { display: grid; gap: var(--space-1); min-width: 0; padding: var(--space-3); border: var(--border-w) solid var(--border); border-radius: var(--radius-md); background: var(--bg-elevated); font-size: var(--fs-sm); overflow-wrap: anywhere; }
+.teamFixture > strong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.fixtureDay { color: var(--text-muted); font: var(--fw-regular) var(--fs-2xs) / var(--lh-normal) var(--font-sans); }
+.fixtureLabel { font: var(--text-label); }
+.fixtureScore { font: var(--fw-bold) var(--fs-lg) / var(--lh-normal) var(--font-mono); }
+.championGrid { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--space-32) * 2)), 1fr)); }
+.championCard { display: flex; align-items: center; gap: var(--space-3); min-width: 0; padding: var(--space-4); border: var(--border-w) solid var(--border-strong); border-radius: var(--radius-lg); background: var(--surface); }
+.championIcon { flex: none; color: var(--champion-gold); }
+.championCopy { display: grid; min-width: 0; gap: var(--space-1); }
+.championName { font: var(--text-h3); overflow-wrap: anywhere; }
+.championMeta { color: var(--text-muted); font: var(--fw-regular) var(--fs-xs) / var(--lh-normal) var(--font-sans); overflow-wrap: anywhere; }
+.infoPanel { display: grid; gap: var(--space-6); min-width: 0; }
+.infoCard { display: grid; gap: var(--space-3); min-width: 0; padding: var(--space-4); border: var(--border-w) solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+.infoTitle { font: var(--text-h3); }
+.infoList { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-2) var(--space-4); margin: 0; font-size: var(--fs-sm); }
+.infoList dt { color: var(--text-muted); }
+.infoList dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.infoSwitch { display: flex; min-width: 0; }
+.infoSection { display: grid; gap: var(--space-6); min-width: 0; }
+.infoSection[hidden] { display: none; }
+.roster { display: grid; gap: var(--space-3); min-width: 0; }
+.rosterSearch { display: flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); padding: 0 var(--space-3); border: var(--border-w) solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); color: var(--text-muted); }
+.rosterSearch:focus-within { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.rosterSearch input:focus-visible { outline: none; }
+.rosterSearch input { flex: 1; min-width: 0; min-height: var(--tap-min); border: 0; outline: none; background: transparent; color: var(--text); font: inherit; font-size: var(--fs-sm); }
+.rosterDivisions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.rosterDivision { display: inline-flex; align-items: center; min-height: var(--space-8); padding: 0 var(--space-3); border: var(--border-w) solid var(--border); border-radius: var(--radius-pill); background: var(--surface); color: var(--text); font: var(--text-label); text-decoration: none; }
+.rosterDivision[aria-current='page'] { border-color: var(--text); background: var(--text); color: var(--surface); }
+.rosterDivision:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.rosterCount { margin: 0; color: var(--text-muted); font-size: var(--fs-2xs); }
+.rosterEmpty { margin: 0; color: var(--text-muted); font-size: var(--fs-sm); overflow-wrap: anywhere; }
+.rosterList { display: grid; gap: var(--space-2); min-width: 0; }
+.rosterGroupItem { display: grid; gap: var(--space-2); min-width: 0; }
+.rosterDivisionTitle { margin: var(--space-2) 0 0; font: var(--text-h3); overflow-wrap: anywhere; }
+.rosterCard { min-width: 0; overflow: hidden; border: var(--border-w) solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+.rosterToggle { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: var(--tap-min); padding: var(--space-3) var(--space-4); border: 0; background: transparent; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.rosterToggle:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
+.rosterTitle { display: grid; flex: 1; gap: var(--space-1); min-width: 0; }
+.rosterName { font-size: var(--fs-md); font-weight: var(--fw-bold); overflow-wrap: anywhere; }
+.rosterOrg { color: var(--text-muted); font-size: var(--fs-2xs); overflow-wrap: anywhere; }
+.rosterDetail { padding: 0 var(--space-4) var(--space-4); }
+.rosterStaff { display: grid; gap: var(--space-2); margin: 0; font-size: var(--fs-sm); }
+.rosterStaff > div { display: grid; grid-template-columns: var(--space-12) minmax(0, 1fr); gap: var(--space-3); }
+.rosterStaff dt { color: var(--text-muted); }
+.rosterStaff dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+/* From 64rem the roster is one table with every column; below it, the cards. */
+.rosterTableWrap { display: none; min-width: 0; overflow-x: auto; border: var(--border-w) solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+.rosterTable { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: var(--fs-sm); }
+.rosterTable th, .rosterTable td { padding: var(--space-3); text-align: left; vertical-align: top; overflow-wrap: break-word; }
+.rosterTable thead th { background: var(--surface-2); color: var(--text-muted); font: var(--fw-semibold) var(--fs-2xs) / var(--lh-normal) var(--font-sans); }
+.rosterTable thead th:nth-child(1) { width: 20%; }
+.rosterTable thead th:nth-child(2) { width: 16%; }
+.rosterTable thead th:nth-child(3), .rosterTable thead th:nth-child(4), .rosterTable thead th:nth-child(5) { width: 11%; }
+.rosterTable tbody tr { border-top: var(--border-w) solid var(--border); }
+.rosterTable tbody th { font-weight: var(--fw-bold); }
+.rosterTableGroup th { background: var(--surface-2); font: var(--text-label); }
+.summary, .summaryDivision { display: grid; min-width: 0; gap: var(--space-3); }
+.summaryDivisionTitle { font: var(--text-h3); overflow-wrap: anywhere; }
+.footer { padding-top: var(--space-4); border-top: var(--border-w) solid var(--border); color: var(--text-muted); font-size: var(--fs-xs); }
+.previewPage { display: grid; gap: var(--space-4); min-width: 0; padding-bottom: var(--space-8); }
+.previewIntro { gap: var(--space-4); padding-bottom: 0; }
+.previewNotice { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4); border: var(--border-w) dashed var(--border-strong); border-radius: var(--radius-lg); background: var(--surface); font-size: var(--fs-sm); }
+.previewNotice span { color: var(--text-muted); }
+.previewFrame, .previewStale { width: calc(100% - var(--space-12)); max-width: var(--container); min-width: 0; margin-inline: auto; }
+.previewFrame { padding: var(--space-4); border: var(--border-w) solid var(--border); border-radius: var(--radius-lg); background: var(--surface-inset); }
+.previewFrame > .board { border: var(--border-w) solid var(--border-strong); border-radius: var(--radius-xl); background: var(--bg); }
+.board :focus-visible { outline: var(--border-w-thick) solid var(--accent); outline-offset: var(--border-w-thick); }
+@media (min-width: 40rem) {
+  .board { --board-gutter: var(--space-6); }
+  .board.board { gap: var(--space-6); padding-top: var(--space-6); padding-bottom: calc(var(--space-10) + var(--tab-bar-space)); }
+  .header h1 { font-size: var(--fs-3xl); }
+  /* Tablets and up keep the existing match card. */
+  .nowList { gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--space-32) * 2.4)), 1fr)); border: 0; background: transparent; overflow: visible; }
+  .nowItem { padding: var(--space-3) var(--space-4); border: var(--border-w) solid var(--border); border-radius: var(--radius-lg); }
+  .nowItem + .nowItem { border-top: var(--border-w) solid var(--border); }
+  .nowItem > .compactFixture { display: none; }
+  .nowItem > .matchCard { display: grid; }
+  .teamFixtures { grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--space-32) * 2.4)), 1fr)); }
+  .filterPill { padding: 0 var(--space-3); }
+}
+/* 48rem and up: the tab bar sits above the panel. */
+@media (min-width: 48rem) {
+  .board { --tab-bar-space: 0px; }
+  .tabBar { position: static; z-index: auto; padding: 0; border-top: 0; border-block: var(--border-w) solid var(--border); background: transparent; }
+  .tabList { display: flex; gap: var(--space-1); }
+  .tab { flex-direction: row; gap: var(--space-2); min-height: var(--control-lg); padding: var(--space-2) var(--space-4); font: var(--fw-regular) var(--fs-sm) / var(--lh-normal) var(--font-sans); }
+  .tab[aria-selected='true'] { color: var(--text); }
+  .tab[aria-selected='true']::after { content: ''; position: absolute; bottom: 0; left: var(--space-3); right: var(--space-3); height: var(--border-w-thick); background: var(--accent); }
+}
+@media (min-width: 64rem) {
+  .eventHeader { grid-template-columns: minmax(0, 1fr) minmax(0, calc(var(--space-32) * 2.5)); gap: var(--space-8); align-items: end; }
+  .layoutSwitch { display: block; }
+  /* 現在 in two columns  進行中 on the left; 下一輪, then the follow prompt, on the right (the order on phones). */
+  .nowLayout { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: 'live next' 'live mine'; align-items: start; gap: var(--space-5) var(--space-6); }
+  .nowLayout:has(.myTeamItem) { grid-template-areas: 'live mine' 'live next'; }
+  .nowMine { grid-area: mine; }
+  .nowLayout > .nowSections { display: contents; }
+  .nowLayout > .nowEmpty { display: grid; grid-area: live; }
+  .nowLive { grid-area: live; }
+  .nowNext { grid-area: next; }
+  /* Both columns list their matches in one bordered list again, not as cards. */
+  .nowLive .nowList, .nowNext .nowList { grid-template-columns: minmax(0, 1fr); gap: 0; border: var(--border-w) solid var(--border); background: var(--surface); overflow: hidden; }
+  .nowLive .nowItem, .nowNext .nowItem { padding: 0; border: 0; border-radius: 0; }
+  .nowLive .nowItem + .nowItem, .nowNext .nowItem + .nowItem { border-top: var(--border-w) solid var(--border); }
+  .nowLive .nowItem > .matchCard, .nowNext .nowItem > .matchCard { display: none; }
+  .nowLive .nowItem > .compactFixture, .nowNext .nowItem > .compactFixture { display: grid; }
+  /* 進行中, one row per match: court, division and number, team, score, team, status. */
+  .nowLive .compactFixture { grid-template-columns: var(--space-16) minmax(0, 0.8fr) minmax(0, 1.2fr) var(--space-16) minmax(0, 1.2fr) auto; align-items: center; column-gap: var(--space-3); }
+  .nowLive .compactMeta, .nowLive .compactTeams { display: contents; }
+  .nowLive .compactCourt { grid-row: 1; grid-column: 1; font-size: var(--fs-xs); }
+  .nowLive .compactInfo { grid-row: 1; grid-column: 2; color: var(--text-muted); font: var(--fw-regular) var(--fs-2xs) / var(--lh-normal) var(--font-sans); }
+  .nowLive .compactInfo, .nowLive .compactTeamA, .nowLive .compactTeamB { white-space: normal; overflow-wrap: anywhere; }
+  .nowLive .compactTeamA { grid-row: 1; grid-column: 3; }
+  .nowLive .compactScore, .nowLive .compactVersus { grid-row: 1; grid-column: 4; }
+  .nowLive .compactScore { font-size: var(--fs-lg); }
+  .nowLive .compactTeamB { grid-row: 1; grid-column: 5; }
+  .nowLive .compactBadges { grid-row: 1; grid-column: 6; justify-self: end; }
+  /* 資訊: its sections listed down the left, the open one beside them. */
+  .infoPanel { grid-template-columns: calc(var(--space-32) * 1.6) minmax(0, 1fr); align-items: start; }
+  .infoSwitch [role='group'] { flex-direction: column; width: 100%; }
+  .infoSwitch [role='group'] > button { min-height: var(--tap-min); text-align: left; }
+  .infoSection { grid-column: 2; grid-row: 1; }
+  /* 隊職員名單: search and division pills on one row, then the table. */
+  .roster { grid-template-columns: minmax(calc(var(--space-32) * 2.4), 1fr) minmax(0, max-content); align-items: center; }
+  .roster > * { grid-column: 1 / -1; }
+  .roster > .rosterSearch { grid-column: 1; }
+  .roster > .rosterDivisions { grid-column: 2; justify-content: flex-end; }
+  .rosterList { display: none; }
+  .rosterTableWrap { display: block; }
+}
+@media print {
+  .board { max-width: none; }
+  .board.board { gap: var(--space-4); padding: 0; }
+  .header h1 { font-size: var(--fs-2xl); }
+  .eventHeader { grid-template-columns: minmax(0, 1fr); }
+  .tabsLayout, .viewPanel { display: block; }
+  .viewPanel[hidden] { display: none !important; }
+  .printSelection { display: block; margin-bottom: var(--space-3); font: var(--text-label); }
+  .tabBar { display: none !important; }
+  .nowItem, .championCard { break-inside: avoid; }
+  /* Paper gets the roster table, which needs nothing opened. */
+  .rosterList { display: none; }
+  .rosterTableWrap { display: block; overflow: visible; }
+  .teamScoreRow > span { display: block; overflow: visible; }
+  .previewPage { display: block; padding: 0; }
+  .previewFrame { width: 100%; max-width: none; border: 0; margin: 0; padding: 0; background: var(--surface); }
+  .previewFrame > .board { border: 0; border-radius: 0; }
+}
+/* 加入我的賽況（#123） */
+.joinFollow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); min-width: 0; }
+.joinFollowAdd, .joinFollowRemove { display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--tap-min); padding: 0 var(--space-4); border: var(--border-w) solid var(--border-strong); border-radius: var(--radius-pill); background: var(--surface); color: var(--text); font: var(--fw-semibold) var(--fs-xs) / 1 var(--font-sans); cursor: pointer; }
+.joinFollowAdd:hover, .joinFollowRemove:hover { background: var(--surface-2); }
+.joinFollowRemove { border-color: transparent; background: transparent; color: var(--text-muted); font-weight: var(--fw-medium); }
+.joinFollowState { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--text); font: var(--fw-semibold) var(--fs-xs) / var(--lh-normal) var(--font-sans); }
+.joinFollowNotice { color: var(--text-muted); font: var(--fw-regular) var(--fs-xs) / var(--lh-normal) var(--font-sans); }
+
+/* Published viewer only: Page must not subtract the frame's gutters twice. */
+.viewerBoard.viewerBoard { max-width: none; padding-inline: 0; }
+
+/* S3: a sidebar never creates a second, narrower split inside 現在. */
+.viewerBoard .eventHeader, .viewerBoard .nowLayout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: none; }
+.viewerBoard .nowLayout > .nowSections { display: grid; }
+.viewerBoard .nowMine, .viewerBoard .nowLive, .viewerBoard .nowNext, .viewerBoard .nowLayout > .nowEmpty { grid-area: auto; }
+.viewerBoard .nowList, .viewerBoard .teamFixtures { grid-template-columns: minmax(0, 1fr); }
+.viewerBoard .compactInfo, .viewerBoard .compactTeamA, .viewerBoard .compactTeamB { white-space: normal; overflow-wrap: anywhere; overflow: visible; }
+.viewerBoard .teamFixture > strong { display: block; overflow: visible; }
+.viewerBoard .layoutSwitch { display: none; }
+@media (min-width: 640px) {
+  .viewerBoard .nowLive .nowList, .viewerBoard .nowNext .nowList { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); border: 0; background: transparent; overflow: visible; }
+  .viewerBoard .nowLive .nowItem, .viewerBoard .nowNext .nowItem { padding: var(--space-3) var(--space-4); border: var(--border-w) solid var(--border); border-radius: var(--radius-lg); }
+  .viewerBoard .nowLive .nowItem > .compactFixture, .viewerBoard .nowNext .nowItem > .compactFixture { display: none; }
+  .viewerBoard .nowLive .nowItem > .matchCard, .viewerBoard .nowNext .nowItem > .matchCard { display: grid; }
+}
+@container viewer (min-width: 700px) {
+  .viewerBoard .nowLive .nowList, .viewerBoard .nowNext .nowList, .viewerBoard .teamFixtures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .viewerBoard .layoutSwitch { display: block; }
+}
+@container viewer (min-width: 1000px) {
+  .viewerBoard .nowLive .nowList, .viewerBoard .nowNext .nowList, .viewerBoard .teamFixtures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* S5: information has one top content switch, separate from the main five tabs. */
+.viewerBoard .infoPanel { grid-template-columns: minmax(0, 1fr); }
+.viewerBoard .infoSwitch [role='group'] { flex-direction: row; flex-wrap: wrap; width: auto; }
+.viewerBoard .infoSwitch [role='group'] > button { text-align: center; }
+.viewerBoard .infoSection { grid-column: auto; grid-row: auto; }
+.viewerBoard .infoCard { width: 100%; max-width: 800px; }
+.viewerBoard .roster { grid-template-columns: minmax(0, 1fr); }
+.viewerBoard .roster > .rosterSearch, .viewerBoard .roster > .rosterDivisions { grid-column: 1; }
+.viewerBoard .roster > .rosterDivisions { justify-content: flex-start; }
+.viewerBoard .rosterList { display: grid; }
+.viewerBoard .rosterTableWrap { display: none; }
+.viewerBoard .rosterTable { min-width: 700px; }
+.viewerBoard .rosterDivision { min-height: 44px; }
+.viewerBoard :global(.data-table) { min-width: 0; position: relative; }
+@container viewer (min-width: 700px) {
+  .viewerBoard .rosterList { display: none; }
+  .viewerBoard .rosterTableWrap { display: block; }
+}
+@media print {
+  .viewerBoard .rosterList { display: none; }
+  .viewerBoard .rosterTableWrap { display: block; overflow: visible; }
+  .viewerBoard .rosterTable { min-width: 0; }
+}
+
+/* S6: one measured height for the fixed tab bar and its content clearance. */
+.viewerBoard.viewerBoard { --viewer-tab-min-height: 60px; --tab-bar-space: var(--viewer-tab-height, calc(var(--viewer-tab-min-height) + var(--space-1) + var(--border-w) + env(safe-area-inset-bottom, 0px))); padding-bottom: calc(var(--tab-bar-space) + var(--space-4)); }
+.viewerBoard[data-viewer-keyboard='open'] { --tab-bar-space: 0px; }
+.viewerBoard .tabBar {
+  position: fixed; bottom: 0; inset-inline: 0; z-index: 20;
+  padding: var(--space-1) max(var(--space-2), env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(var(--space-2), env(safe-area-inset-left, 0px));
+  border: 0; border-top: var(--border-w) solid var(--border); background: var(--surface);
+}
+.viewerBoard .tabBar[hidden] { display: none; }
+.viewerBoard .tabList { display: grid; gap: 0; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.viewerBoard .tab { flex-direction: column; min-height: var(--viewer-tab-min-height); gap: var(--space-1); padding: var(--space-1); font-size: var(--fs-xs); }
+.viewerBoard .tabLabel { white-space: normal; overflow: visible; overflow-wrap: anywhere; text-align: center; }
+.viewerBoard .tab[aria-selected='true'] { font-weight: var(--fw-bold); color: var(--accent); }
+.viewerBoard .tab[aria-selected='true']::after { content: ''; position: absolute; bottom: 0; inset-inline: 25%; height: var(--border-w-thick); background: var(--accent); }
+.viewerBoard :is([id], :focus-visible, [data-region-scroll]) { scroll-margin-block: var(--space-4) calc(var(--tab-bar-space) + var(--space-4)); }
+@media (min-width: 768px) {
+  .viewerBoard .tabBar {
+    inset-inline-start: var(--viewer-nav-left, max(var(--viewer-edge), env(safe-area-inset-left, 0px)));
+    inset-inline-end: var(--viewer-nav-right, max(var(--viewer-edge), env(safe-area-inset-right, 0px)));
+  }
+}
+@media print {
+  .viewerBoard.viewerBoard { --tab-bar-space: 0px; padding: 0; }
+  .viewerBoard .tabBar { display: none !important; }
+}
+
+.viewerBoard .teamScoreRow > span { display: block; overflow: visible; }
+
+.announcements {
+  grid-column: 1 / -1;
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.announcements article + article { margin-top: var(--space-5); }
+.announcements time, .announcementAttribution { color: var(--text-muted); font-size: var(--fs-sm); }
+.announcementBody { white-space: pre-line; overflow-wrap: anywhere; }
+
+/* #191  only 現在 keeps the full event header; the other tabs fold it into one line: name, 完成 X／Y, status dot. */
+.header[data-view]:not([data-view='now']) { gap: var(--space-2); }
+.header[data-view]:not([data-view='now']) .eventHeader { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-3); }
+.header[data-view]:not([data-view='now']) .eventCopy { display: block; flex: 1 1 auto; min-width: 0; }
+.header[data-view]:not([data-view='now']) .eventCopy h1 { font-size: var(--fs-md); line-height: var(--lh-tight); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.header[data-view]:not([data-view='now']) .meta,
+.header[data-view]:not([data-view='now']) .joinFollow,
+.header[data-view]:not([data-view='now']) .progressBar,
+.header[data-view]:not([data-view='now']) .progressBadge,
+.header[data-view]:not([data-view='now']) .liveTime,
+.header[data-view]:not([data-view='now']) .liveNote { display: none; }
+.header[data-view]:not([data-view='now']) .progress { display: flex; flex: none; align-items: center; gap: var(--space-3); }
+.header[data-view]:not([data-view='now']) .progressLabel { display: block; white-space: nowrap; }
+.header[data-view]:not([data-view='now']) .liveStatus { flex-wrap: nowrap; }
+.header[data-view]:not([data-view='now']) .liveLabel { position: absolute; width: var(--border-w); height: var(--border-w); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -1,0 +1,167 @@
+.menuAnchor { position: relative; }
+.bulkMenu { position: absolute; z-index: 5; top: 100%; inset-inline-end: 0; }
+.bulkMenu [role='menuitem'] > span:first-child > svg { flex: none; }
+.bulkMenu [role='menuitem'] > span:last-child:not(:first-child) {
+  font: 500 12px/1.2 var(--font-sans) !important;
+  color: var(--text-muted) !important;
+  margin-inline-start: auto;
+  white-space: nowrap;
+}
+.bulkLabel { display: block; white-space: normal; overflow-wrap: anywhere; }
+.cardMenu { position: fixed; z-index: 6; }
+.counts, .rowControls, .cellControls { display: inline-flex; align-items: center; gap: 8px; }
+.counts { flex-wrap: wrap; gap: 14px; margin-inline-end: auto; }
+[data-fullscreen] > .counts { margin-inline-end: 0; }
+.counts > span { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-muted); }
+.counts small { font: 400 13px/1.6 var(--font-sans); }
+.cardBadges { position: absolute; inset-inline-end: 3px; bottom: 3px; display: flex; gap: 3px; flex-wrap: wrap; pointer-events: none; }
+.grip { position: absolute; inset-inline-start: 0; top: 9px; color: var(--text-muted); }
+.rowGrip { display: grid; place-items: center; color: var(--text-muted); }
+.cellControls {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 0;
+  gap: 2px;
+  opacity: 0;
+  background: var(--surface);
+  border-radius: 6px;
+}
+article:hover > .cellControls, article:focus-within > .cellControls { opacity: 1; }
+.matchMenuButton:hover, .matchMenuButton:focus-visible { background: var(--surface-3) !important; }
+.rowControls { gap: 4px; }
+.rowControls > * { opacity: 0; }
+[data-editing]:is(:hover, :focus-within) > span > .rowControls > *,
+[data-locked] > span > .rowControls > .rowLock { opacity: 1; }
+@media (hover: none) {
+  .rowControls > *, .cellControls { opacity: 1; }
+}
+.rowControls > .rowLock:disabled { filter: opacity(.45); }
+.emptySlot, .emptyRow {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--border-strong);
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.emptySlot { min-height: var(--schedule-slot-height, 88px); padding: 8px; text-align: center; }
+.emptyListSlot {
+  display: grid;
+  grid-template-columns: 18px 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 4px 14px;
+  color: var(--text-muted);
+}
+.emptyCourt {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+}
+.emptyRow {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-md);
+  font: 500 14px/1 var(--font-sans);
+}
+.emptySlot[data-drop-target], .emptyRow[data-drop-target], .dropDay[data-drop-target], .dropDay[data-day-switch] {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.emptyRow[data-drop-target] {
+  outline: none;
+  border: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  color: var(--text);
+}
+.dropDay { position: relative; }
+.dropLabel, .dateHint {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + 5px);
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.dropLabel { top: -8px; }
+.ghost {
+  position: absolute;
+  z-index: 2;
+  inset: 10px 0 auto 12px;
+  border: 1px solid var(--text);
+  border-radius: 6px;
+  box-shadow: var(--shadow-lg);
+  transform: rotate(-2deg);
+  pointer-events: none;
+  color: var(--text);
+  text-align: start;
+}
+.scrollEdge {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  pointer-events: none;
+  background: linear-gradient(var(--scroll-edge-gradient), color-mix(in srgb, var(--accent) 14%, transparent), transparent);
+}
+.scrollEdge[data-edge='top'], .scrollEdge[data-edge='bottom'] { inset-inline: 1px; height: 48px; }
+.scrollEdge[data-edge='left'], .scrollEdge[data-edge='right'] { inset-block: 1px; width: 48px; }
+.scrollEdge[data-edge='top'] { top: 1px; --scroll-edge-gradient: to bottom; border-radius: 13px 13px 0 0; align-items: flex-start; padding-top: 6px; }
+.scrollEdge[data-edge='bottom'] { bottom: 1px; --scroll-edge-gradient: to top; border-radius: 0 0 13px 13px; align-items: flex-end; padding-bottom: 6px; }
+.scrollEdge[data-edge='left'] { left: 1px; --scroll-edge-gradient: to right; border-radius: 13px 0 0 13px; justify-content: flex-start; padding-left: 6px; }
+.scrollEdge[data-edge='right'] { right: 1px; --scroll-edge-gradient: to left; border-radius: 0 13px 13px 0; justify-content: flex-end; padding-right: 6px; }
+.destination label { display: grid; gap: 4px; font-size: 13px; font-weight: 700; }
+.destination select, .destination input {
+  min-width: 0;
+  width: 100%;
+  min-height: 38px;
+  padding-inline: 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  background: var(--surface-inset);
+  font: inherit;
+}
+.destination { display: grid; gap: 12px; }
+.swap { display: grid; gap: 8px; }
+.swapMatch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  color: var(--text);
+  font: 500 13px/1.4 var(--font-sans);
+}
+.swapMatch b, .swapMatch strong { display: block; color: var(--text); }
+.swapMatch span, .swapMatch svg { color: var(--text-muted); }
+.swapMatch b { font-size: 14px; line-height: 1.3; }
+.swapMatch strong { font-weight: 600; }
+.toast { position: fixed; bottom: 86px; left: 50%; z-index: 8; transform: translateX(-50%); max-width: 94vw; }
+.blockingText { margin: 0; }
+.impacts { margin: 4px 0 0; padding-inline-start: 20px; }
+
+@media (max-width: 1120px) {
+  [data-editing]:not([data-fullscreen]) > .counts { display: none; }
+}
+
+.matchMenuButton { flex: none; padding: 0; }

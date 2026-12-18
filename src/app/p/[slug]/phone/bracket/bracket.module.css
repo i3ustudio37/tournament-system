@@ -1,0 +1,387 @@
+/*
+ * 手機寬「賽程圖」分頁，尺寸與顏色對照 App 的 BracketTab／RoundRobinChart／RoundRobinDiagram／EliminationBracket
+ * （space 4/8/12/16、radius 10/14、字級 11/12/14/16/18）。顏色用全站 token：勝方綠 --success、進行中紅 --accent、
+ * 藍 --info 只給追蹤的隊（v72）。所有螢幕寬度共用手機版面；列印維持舊版面，所以整塊預設隱藏。
+ * 按鈕的類別寫兩次（有 aria-label 的寫三次）：蓋過全站 `.page button { min-height }` 與 `.page button[aria-label] { min-width }`。
+ */
+.body, .full { display: none; }
+
+@media screen {
+  .body { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+  /* 循環賽圖與淘汰賽樹撐滿可視高度：扣掉固定標題列、分頁列（含浮動鈴鐺）與頁面上下內距，整頁不捲動。 */
+  .body[data-fill] { height: max(320px, calc(100dvh - var(--phone-header-h) - var(--space-3) - var(--tab-bar-space))); }
+
+  .body:has(> [role='group']) { --phone-filter-h: calc(36px + var(--space-2) * 2 + var(--border-w)); }
+
+  /* 階段選擇：多個階段是橫向 chip 列、之間「›」；只有一個是純標題（15/600）。 */
+  .stages { position: relative; flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: var(--space-2); min-height: 40px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .stages::-webkit-scrollbar { display: none; }
+  .stageTitle { margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font: var(--fw-semibold) 0.9375rem / 1.3 var(--font-sans); }
+  .stageArrow { flex: none; color: var(--text-muted); font: var(--fw-regular) var(--fs-sm) / 1 var(--font-sans); }
+  .controlRow { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-width: 0; }
+
+  /* 細框膠囊（App `Action`）：選中＝底色 text、字色 surface。 */
+  .action.action { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 0 10px; border: var(--border-w) solid var(--border-strong); border-radius: var(--radius-pill); background: var(--surface); color: var(--text); font: var(--fw-semibold) var(--fs-sm) / 1 var(--font-sans); white-space: nowrap; cursor: pointer; }
+  .action[aria-pressed='true'] { background: var(--text); color: var(--surface); }
+  .action:focus-visible, .nameButton:focus-visible, .cellButton:focus-visible, .small:focus-visible, .segment:focus-visible, .fade:focus-visible, .fullClose:focus-visible, .panelButton:focus-visible, .hit:focus-visible { outline: var(--border-w-thick) solid var(--accent); outline-offset: 2px; }
+  .hit[data-edge]:focus-visible { outline: none; }
+  .edgeFocus { display: none; }
+  .hit[data-edge]:focus-visible .edgeFocus { display: inline; }
+
+  /* 循環賽：整張圖由外層給高度。 */
+  .chart { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+  .controls { flex: none; display: grid; gap: var(--space-2); }
+  .modes { flex: none; display: flex; gap: 2px; }
+  .groupChips { display: flex; flex-wrap: wrap; gap: 6px; width: min(100%, 224px); }
+  .groupChip { position: relative; width: 40px; }
+  .groupChip .action { width: 100%; }
+  .groupDot { position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; border-radius: 50%; background: var(--info); pointer-events: none; }
+
+  /* 橫向分頁：scroll-snap，卡片之間 12，靜止時卡片和上方控制列左右切齊。 */
+  .pages { flex: 1; min-height: 0; display: flex; gap: 12px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .pages::-webkit-scrollbar { display: none; }
+  .page { flex: 0 0 100%; min-width: 0; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+  .card { box-sizing: border-box; height: 100%; display: flex; flex-direction: column; padding: 12px; border: var(--border-w) solid var(--border); border-radius: var(--radius-lg); background: var(--surface); overflow: hidden; }
+  .cardHead { flex: none; display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-2); }
+  .compactDiagramHead { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-2); }
+  .compactDiagramHead > button { grid-row: 1; }
+  .compactDiagramHead > button:last-child { grid-column: 3; }
+  .compactLegendSlot { grid-area: 1 / 2; justify-self: center; }
+  .compactDiagramHead[data-legend-below] .compactLegendSlot { grid-area: 2 / 1 / 3 / -1; }
+  .compactLegendFallback { display: flex; justify-content: center; margin-bottom: var(--space-2); }
+  .cardBody { position: relative; flex: 1; min-height: 0; overflow: hidden; container-type: inline-size; }
+  .hint { position: absolute; inset: 0; display: grid; place-items: center; color: var(--text-muted); font: var(--fw-regular) var(--fs-md) / 1.4 var(--font-sans); text-align: center; }
+  .hint p { margin: 0; }
+  .fade.fade.fade { position: absolute; inset: auto 0 0 0; width: 100%; height: 32px; min-width: 0; min-height: 0; padding: 0; border: 0; background: linear-gradient(to bottom, color-mix(in srgb, var(--surface) 0%, transparent), var(--surface)); cursor: pointer; }
+  .dots { flex: none; height: 10px; display: flex; justify-content: center; align-items: center; gap: 6px; }
+  .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--border); }
+  .dot[data-active] { background: var(--text-muted); }
+
+  /* 圖（SVG）：固定座標系，等比縮放。 */
+  .diagram { position: absolute; inset: 0; }
+  .diagramSvg { display: block; width: 100%; height: 100%; }
+  .diagram[data-rr-content] { display: flex; flex-direction: column; gap: var(--space-3); }
+  .diagram[data-rr-content] .diagramSvg { flex: 1; min-height: 0; }
+  .diagram .legend { flex: none; margin-inline: auto; }
+  .legend { display: flex; flex-wrap: nowrap; align-items: center; column-gap: var(--space-3); width: max-content; color: var(--text-muted); font: var(--fw-regular) var(--fs-2xs) / 1.2 var(--font-sans); }
+  .legend > span { display: flex; flex-direction: column; align-items: center; gap: 2px; white-space: nowrap; }
+  .hit { cursor: pointer; }
+
+  /* 表：名字欄寬 max(64, 容器 28%)、格寬平均，隊名依欄寬單行省略。全螢幕版名字欄 clamp(140, 40%, 220)、格寬 64，表頭與名字欄 sticky。 */
+  .table { width: 100%; --rr-success-soft: color-mix(in srgb, var(--success) 10%, transparent); }
+  .tableHead, .tableRow { display: flex; }
+  .corner, .nameCell { flex: 0 0 max(64px, 28cqw); min-width: 0; box-sizing: border-box; }
+  .headCell { flex: 1 1 0; min-width: 0; height: 32px; display: flex; align-items: center; justify-content: center; }
+  .nameCell { height: 44px; display: flex; align-items: center; padding-inline: 4px; border-top: var(--border-w) solid var(--border); background: var(--surface); }
+  .nameCell[data-followed] { background: var(--my-team-bg); }
+  .nameButton.nameButton.nameButton { display: flex; align-items: center; gap: 4px; width: 100%; min-width: 0; min-height: 44px; height: 44px; padding: 0; border: 0; border-radius: 0; background: transparent; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+  .teamName { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font: var(--fw-semibold) var(--fs-sm) / 1.3 var(--font-sans); }
+  .teamName[data-followed] { color: var(--info); }
+  .seed { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border: var(--border-w) solid var(--border-strong); border-radius: 50%; background: var(--surface); color: var(--text); font: var(--fw-bold) 0.6875rem / 1 var(--font-sans); }
+  .seed[data-marked] { border-color: var(--info); background: var(--info); color: var(--on-accent); }
+  .cell { flex: 1 1 0; min-width: 0; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-top: var(--border-w) solid var(--border); border-left: var(--border-w) solid var(--border); background: var(--surface); }
+  .cell[data-state='self'] { background: var(--surface-2); }
+  .cell[data-state='win'] { background: var(--rr-success-soft); }
+  .cell[data-state='playing'] { background: var(--accent-soft); }
+  .cellButton.cellButton.cellButton { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+  .cellEmpty { color: var(--text-subtle); }
+  .scoreText { color: var(--text-subtle); font: var(--fw-regular) var(--fs-2xs) / 1.2 var(--font-sans); white-space: nowrap; }
+  .scoreText[data-state='muted'] { color: var(--text-muted); }
+  .scoreText[data-state='playing'] { color: var(--accent); }
+  .scoreText [data-result='win'] { color: var(--success); font-weight: var(--fw-extra); }
+  .scoreText [data-result='loss'] { color: var(--text); font-weight: var(--fw-extra); }
+
+  /* 手機卡片：隊名固定，編號表頭和比分使用同一個水平捲動區。 */
+  .compactTable { display: flex; min-width: 0; }
+  .compactNames { flex: 0 0 max(72px, calc(100% - 44px * var(--rr-columns))); min-width: 0; }
+  .compactNames .corner, .compactNames .nameCell { flex-basis: 100%; }
+  .compactNames .tableHead { height: 32px; }
+  .compactScores { flex: 1; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; }
+  .compactGrid { width: calc(44px * var(--rr-columns)); }
+  .compactTable .headCell, .compactTable .cell { flex: 0 0 44px; }
+  .compactTable [data-draw-score] { font-size: 10px; gap: 1px; }
+  .compactTable [data-draw-score] > span { padding-inline: 1px; }
+
+  .table[data-full] { width: max-content; min-width: 100%; }
+  .table[data-full] .corner, .table[data-full] .nameCell { flex-basis: clamp(140px, 40cqw, 220px); position: sticky; left: 0; z-index: 1; }
+  .table[data-full] .tableHead { position: sticky; top: 0; z-index: 3; background: var(--surface); }
+  .table[data-full] .corner { z-index: 4; background: var(--surface); }
+  .table[data-full] .headCell, .table[data-full] .cell { flex: 0 0 64px; }
+  .table[data-full] .teamName { white-space: normal; overflow: visible; }
+
+  /* 全螢幕（App pageSheet）：把手寬 36、高 5，置中標題 17/700、右側「關閉」。 */
+  .full { display: flex; position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--surface); color: var(--text); animation: bracket-full-in 250ms ease-out; }
+  .full:not([open]) { display: none; }
+  .fullPanel { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: env(safe-area-inset-top, 0px) max(var(--space-4), env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(var(--space-4), env(safe-area-inset-left, 0px)); }
+  .fullPanel:focus { outline: none; }
+  .grabber { flex: none; display: flex; justify-content: center; padding: var(--space-2) 0 var(--space-1); }
+  .grabber span { width: 36px; height: 5px; border-radius: 3px; background: var(--border); }
+  .fullHeader { position: relative; flex: none; min-height: var(--tap-min); margin: 0 calc(-1 * var(--space-4)) var(--space-2); display: flex; align-items: center; justify-content: center; border-bottom: var(--border-w) solid var(--border); }
+  .fullTitle { margin: 0; color: var(--text); font: var(--fw-bold) 1.0625rem / 1.3 var(--font-sans); }
+  .fullClose.fullClose { position: absolute; inset-inline-end: var(--space-4); top: 0; bottom: 0; min-height: 0; padding: 0; border: 0; background: transparent; color: var(--text); font: var(--fw-regular) var(--fs-md) / 1 var(--font-sans); cursor: pointer; }
+  .fullScroll { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; container-type: inline-size; }
+  .fullDiagramScroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .fullDiagram { position: relative; width: 100%; height: 100%; }
+  .fullDiagram .diagram { justify-content: center; }
+  .fullDiagram .diagram[data-rr-content] .diagramSvg { flex: 0 1 auto; height: auto; }
+  .fullArea { position: relative; display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; }
+  .full[data-full-table] .fullPanel { padding-inline: max(var(--space-2), env(safe-area-inset-left, 0px)) max(var(--space-2), env(safe-area-inset-right, 0px)); }
+  .full[data-full-table] .fullHeader { margin-inline: calc(-1 * var(--space-2)); }
+  .fullTableFrame { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+  .fullTableViewport { width: 100%; height: 100%; overflow: hidden; }
+  .fullTableViewport[data-full-scroll] { overflow: auto; overscroll-behavior: contain; }
+  .table[data-fit] { min-width: 0; flex: none; }
+  .table[data-fit] .corner, .table[data-fit] .nameCell { position: relative; flex: 0 0 var(--rr-name-width); z-index: auto; }
+  .table[data-fit] .tableHead { position: static; height: var(--rr-header-height); }
+  .table[data-fit] .headCell, .table[data-fit] .cell { position: relative; box-sizing: border-box; flex: 0 0 var(--rr-cell-width); border-left: 0; }
+  .table[data-fit] .headCell { height: var(--rr-header-height); }
+  .table[data-fit] .nameCell, .table[data-fit] .cell { height: var(--rr-row-height); border-top: 0; }
+  /* Chromium 將半像素 border 取整；實際 0.5px 的偽元素不改變格子尺寸。 */
+  .table[data-fit] .nameCell::before, .table[data-fit] .cell::before { content: ''; position: absolute; inset: 0 0 auto; height: var(--capsule-hairline); background: var(--border); pointer-events: none; }
+  .table[data-fit] .headCell::after, .table[data-fit] .cell::after { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--capsule-hairline); background: var(--border); pointer-events: none; }
+  .table[data-fit] .nameButton.nameButton.nameButton { min-height: 0; height: 100%; }
+  .table[data-fit] .teamName { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .table[data-fit] .cell[data-state='playing'] { background: var(--surface); }
+  .table[data-fit] .tableRow[data-followed] .cell:not([data-state='win']) { background: var(--my-team-bg); }
+  .table[data-fit][data-narrow] .scoreText[data-state='playing'] { font-size: calc(var(--fs-2xs) - var(--border-w-thick)); }
+
+  /* 比賽、排名面板的內容（面板本身是共用的 BottomSheet）。 */
+  .panelStack { display: flex; flex-direction: column; gap: var(--space-3); }
+  .panelMeta { margin: 0; color: var(--text-muted); font: var(--fw-regular) var(--fs-2xs) / 1.4 var(--font-sans); }
+  .detailCard { overflow: hidden; border-radius: var(--radius-md); background: var(--surface-2); }
+  .detailTeam { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-4); }
+  .detailTeam + .detailTeam { border-top: var(--border-w) solid var(--border); }
+  .detailTeam[data-followed] { background: var(--my-team-bg); }
+  .detailName { min-width: 0; overflow-wrap: anywhere; color: var(--text); font-weight: var(--fw-bold); }
+  .detailScore { margin-inline-start: auto; color: var(--text); font: var(--fw-extra) var(--fs-md) / 1 var(--font-sans); }
+  .detailTeam[data-loser] .detailName, .detailTeam[data-loser] .detailScore { color: var(--text-muted); font-weight: var(--fw-medium); }
+
+  .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .panelButton { display: flex; align-items: center; justify-content: center; min-height: var(--tap-min); padding-inline: var(--space-4); border: var(--border-w) solid var(--border-strong); border-radius: var(--radius-md); color: var(--text); font: var(--fw-bold) var(--fs-md) / 1 var(--font-sans); text-decoration: none; }
+
+  /* 淘汰賽：組字母 chip、勝／敗部分段，然後一棵樹（直向可捲、橫向依輪次 snap）。 */
+  .elimination { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+  .elimControls { flex: none; display: flex; align-items: center; gap: var(--space-2); }
+  .groupRow { flex: 1; display: flex; flex-wrap: wrap; gap: 6px; }
+  .segments { margin-inline-start: auto; display: flex; padding: 2px; border: var(--border-w) solid var(--border); border-radius: var(--radius-pill); background: var(--surface); }
+  .segment.segment { min-height: 32px; padding: 0 var(--space-3); border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--text-muted); font: var(--fw-semibold) var(--fs-sm) / 1 var(--font-sans); cursor: pointer; }
+  .segment[data-visual-selected='true'] { color: var(--surface); }
+  .tree { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+  /* 左右滑交給瀏覽器原生捲動：GPU 執行緒處理、自動鎖定方向；JS 接手會在中低階 Android 掉格。 */
+  .treeScroll { position: relative; flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  .treeScroll::-webkit-scrollbar { display: none; }
+  .treeScroll[data-snap] { scroll-snap-type: x mandatory; }
+  .treeCanvas { position: relative; min-height: 100%; }
+  .treeLines { position: absolute; inset: 0 auto auto 0; pointer-events: none; }
+  .roundHead { position: absolute; top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font: var(--fw-regular) var(--fs-2xs) / 1.3 var(--font-sans); }
+  .snapPoint { position: absolute; top: 0; width: 1px; height: 1px; scroll-snap-align: start; scroll-snap-stop: always; pointer-events: none; }
+  .small.small.small { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; min-height: 0; padding: var(--space-1) var(--space-2); overflow: hidden; border: var(--border-w) solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text); font: inherit; text-align: start; cursor: pointer; }
+  .small.small[data-followed] { background: var(--my-team-bg); }
+  .small[data-playing] { border-color: var(--accent); }
+  /* 時間整段放不下時掉到裁切區外；場次與場地獨立維持單行。 */
+  .smallMeta { display: flex; flex-wrap: wrap; align-content: start; height: 1.3em; overflow: hidden; color: var(--text-muted); font: var(--fw-regular) 0.6875rem / 1.3 var(--font-sans); }
+  .smallMeta > span:first-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .smallTime { flex: none; white-space: pre; }
+  .teamLine { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+  .lineName { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font: var(--fw-medium) var(--fs-sm) / 1.3 var(--font-sans); }
+  .lineScore { color: var(--text); font: var(--fw-medium) var(--fs-sm) / 1.3 var(--font-sans); }
+  .lineName[data-state='tbd'] { color: var(--text-muted); }
+  .lineName[data-state='loser'], .lineScore[data-state='loser'] { color: var(--text-subtle); }
+  .lineName[data-state='winner'], .lineScore[data-state='winner'] { font-weight: var(--fw-extra); }
+  .small [data-state='winner'] { color: var(--success); }
+  .teamLine[data-detail] { padding: var(--space-3) var(--space-4); background: var(--bg); }
+  .teamLine[data-detail][data-followed] { background: var(--my-team-bg); }
+  .teamLine[data-detail] .lineName { overflow: visible; white-space: normal; overflow-wrap: anywhere; font-size: var(--fs-md); }
+  .teamLine[data-detail] .lineScore { font-size: var(--fs-lg); }
+  .detailGroup { display: grid; gap: 1px; overflow: hidden; border-radius: var(--radius-lg); }
+  .advance { margin: 0; color: var(--text-muted); font: var(--fw-regular) var(--fs-sm) / 1.4 var(--font-sans); }
+
+  /* 瑞士制：輪次 chip ＋ 該輪的比賽卡片。 */
+  .rounds { display: grid; gap: var(--space-3); min-width: 0; }
+  .roundChips { display: flex; gap: var(--space-2); padding-block: var(--space-1); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .roundChips::-webkit-scrollbar { display: none; }
+  .roundTitle { margin: 0; color: var(--text); font: var(--fw-bold) var(--fs-sm) / 1.3 var(--font-sans); }
+  .cards { display: grid; gap: var(--space-3); min-width: 0; }
+  .matchCard { display: grid; gap: var(--space-2); min-width: 0; padding: var(--space-4); border: var(--border-w) solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+  .matchCard[data-followed] { background: var(--my-team-bg); }
+  .topline { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); }
+  .time { color: var(--text); font: var(--fw-bold) var(--fs-lg) / 1.3 var(--font-sans); }
+  .court { min-width: 0; color: var(--text-muted); font: var(--fw-regular) var(--fs-sm) / 1.3 var(--font-sans); text-align: end; }
+  .cardMeta { margin: 0; color: var(--text-muted); font: var(--fw-regular) var(--fs-2xs) / 1.4 var(--font-sans); }
+  .fixture { display: flex; align-items: center; gap: var(--space-2); }
+  .side { flex: 1; min-width: 0; display: grid; gap: 2px; }
+  .side[data-align='end'] { text-align: end; }
+  .sideName { overflow-wrap: anywhere; color: var(--text); font: var(--fw-semibold) var(--fs-md) / 1.4 var(--font-sans); }
+  .sideName[data-winner] { font-weight: var(--fw-extra); }
+  .sideHint { color: var(--text-muted); font: var(--fw-regular) var(--fs-2xs) / 1.3 var(--font-sans); }
+  .fixtureScore { flex: none; min-width: 56px; color: var(--text); font: var(--fw-bold) var(--fs-lg) / 1.3 var(--font-sans); text-align: center; }
+  .badges { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+}
+
+@keyframes bracket-full-in { from { transform: translateY(100%); } to { transform: none; } }
+
+/* W3：這些元素只由 useBracketWide 在 ≥ 40rem 掛載。直橫與桌面共用全寬卡片、等寬圖表。 */
+@media screen {
+  .wideGroups { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; overscroll-behavior-y: contain; }
+  .wideCard { flex: none; height: auto; }
+  .wideCard .cardHead { align-items: center; }
+  .groupTitle { margin: 0; min-width: 0; overflow-wrap: anywhere; color: var(--text); font: var(--fw-bold) 0.9375rem / 1.3 var(--font-sans); }
+  .wideContent { display: flex; align-items: flex-start; gap: 12px; }
+  .wideDiagram, .wideTable { flex: 1 1 0; min-width: 0; }
+  .wideDiagram { position: relative; aspect-ratio: 420 / 370; }
+  .wideTable { container-type: inline-size; }
+  .swissTree { overflow-x: auto; min-width: 0; padding-bottom: var(--space-2); }
+  .swissMatch { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: var(--space-1) var(--space-2); border: var(--border-w) solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+  .swissMatch[data-followed] { background: var(--my-team-bg); }
+  .swissMatch[data-playing] { border-color: var(--accent); }
+  .swissName { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font: var(--fw-medium) var(--fs-sm) / 1.3 var(--font-sans); }
+  .swissName[data-tbd] { color: var(--text-muted); }
+  .swissScore { color: var(--text); font: var(--fw-medium) var(--fs-sm) / 1.3 var(--font-sans); font-variant-numeric: tabular-nums; }
+  .swissName[data-emphasis], .swissScore[data-emphasis] { font-weight: var(--fw-extra); }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* 點組 chip 時卡片平順捲過去；使用者自己滑動不受影響。 */
+  .pages { scroll-behavior: smooth; }
+}
+@media screen and (prefers-reduced-motion: reduce) {
+  .full { animation-duration: 1ms; }
+}
+@media print {
+  .body, .full { display: none !important; }
+}
+
+/* S3b：只套用手機路徑；寬版控制與高度沿用 W3。 */
+@media screen {
+  .body[data-mobile], .body[data-mobile] .elimination, .body[data-mobile] .chart { position: relative; }
+  /* 額外捲動空間不擠壓或拉長圖卡；標題收起後才把釋出的高度交給內容，總捲動長度維持一致。 */
+  .mobileControls { flex: none; min-height: var(--tap-min); }
+  .mobileControls[data-floating][data-reserve='false'] { min-height: 0; margin-bottom: calc(-1 * var(--space-2)); }
+  .mobileControlPosition[data-floating] { position: fixed; inset: calc(env(safe-area-inset-top, 0px) + var(--phone-filter-h, 0px)) 0 auto; height: calc(var(--tap-min) + var(--space-2) * 2); z-index: 10; pointer-events: none; }
+  .mobileControlPosition[data-floating] > div { pointer-events: auto; }
+  .mobileOverlay { position: absolute; inset: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) 0; z-index: 30; }
+  .mobileOverlay[data-floating] { position: fixed; inset: calc(env(safe-area-inset-top, 0px) + var(--phone-filter-h, 0px)) 0 0; }
+  .treeScroll[data-controls-floating] { padding-top: calc(var(--tap-min) + var(--space-2)); }
+  .eliminationGroupTitle { display: grid; place-items: center; min-height: 32px; margin: 0; text-align: center; }
+  .eliminationGroupTitle[data-controls-floating] { margin-top: calc(var(--tap-min) + var(--space-2)); }
+  .treeHeadingRow { position: sticky; top: 0; height: calc(var(--space-6) + var(--border-w-thick)); z-index: 2; background: var(--bg); }
+  .bronzeTitle { position: absolute; color: var(--text-muted); font: var(--fw-regular) var(--fs-2xs) / var(--lh-normal) var(--font-sans); }
+  .treePodium { position: absolute; }
+  .championCard { position: relative; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: var(--space-1); height: calc(var(--space-16) + var(--space-2)); margin-bottom: var(--space-2); padding: var(--space-2); border: var(--border-w) solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+  .championCard > svg { position: absolute; bottom: calc(100% + var(--border-w) + var(--space-1)); left: 50%; transform: translateX(-50%); }
+  .championCard > span { color: var(--text-muted); font-size: var(--fs-xs); }
+  .championCard > strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--text); font: var(--fw-extra) var(--fs-md) / var(--lh-normal) var(--font-sans); }
+  .championCard[data-followed] { background: var(--my-team-bg); }
+  .podiumText { display: flex; align-items: center; gap: var(--space-2); min-height: var(--control-sm); color: var(--text-muted); font: var(--fw-medium) var(--fs-sm) / var(--lh-normal) var(--font-sans); }
+  .podiumText > span { flex: none; }
+  .podiumText > strong { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: inherit; }
+  .podiumText[data-followed] > strong { color: var(--info); }
+  .treeDotButton.treeDotButton.treeDotButton { position: relative; display: inline-flex; justify-content: center; align-items: center; width: calc(var(--space-1) + var(--border-w)); height: calc(var(--space-2) + var(--border-w-thick)); min-width: 0; min-height: 0; padding: 0; border: 0; background: transparent; cursor: pointer; }
+  .treeDotButton::after { content: ''; position: absolute; inset-inline: calc(-1 * var(--space-1)); height: var(--tap-min); }
+  .treeDotButton:focus-visible { outline: var(--border-w-thick) solid var(--accent); outline-offset: var(--space-1); }
+}
+
+/* S4a：寬版沿用已驗收手機控制的幾何；App 寬版不浮動。 */
+@media screen {
+  .body[data-wide], .body[data-wide] .chart, .body[data-wide] .elimination { position: relative; }
+  .wideSwissControls { position: relative; }
+  .wideActions { flex: none; display: flex; align-items: center; gap: var(--space-2); }
+  .body[data-wide] .wideTable .corner, .body[data-wide] .wideTable .nameCell { flex-basis: calc(var(--space-20) + var(--space-4)); }
+}
+
+/* 寬版循環賽自然卡高與24間距；data-wide只在寬版掛載。 */
+@media screen {
+  .body[data-wide] { gap: var(--space-3); }
+  .body[data-wide]:has([data-rr-chart]) { height: auto; }
+  .body[data-wide] .wideGroups { flex: none; overflow: visible; }
+  .body[data-wide] .wideCard { padding: var(--space-4); gap: var(--space-3); }
+  .body[data-wide] .wideCard .cardHead { align-items: flex-start; gap: var(--space-3); margin-bottom: 0; }
+  .wideHeadDiagram { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); min-width: 0; min-height: 32px; width: var(--rr-diagram-span, auto); }
+  .wideHeadDiagram .legend { margin-inline-start: auto; }
+  .wideHeadDiagram:not([data-stacked]) .legend { margin-inline: auto; }
+  .body[data-wide] .wideContent { gap: var(--space-6); }
+  .body[data-wide] .wideDiagram { flex: none; aspect-ratio: 1; }
+  .body[data-wide] .wideTable { flex: 1; }
+}
+
+/* S4a修正2：量測表格所需寬度後，圖取剩餘寬高；小於360改上下。 */
+@media screen {
+  .body[data-wide] .wideCard[data-wide-adaptive] .wideDiagram { flex: none; width: var(--rr-diagram-size, calc(var(--space-20) * 4 - var(--space-5))); height: var(--rr-diagram-size, calc(var(--space-20) * 4 - var(--space-5))); aspect-ratio: 1; }
+  .body[data-wide] .wideCard[data-wide-adaptive] .wideTable { flex: none; width: var(--rr-table-width, 100%); }
+  .body[data-wide] [data-rr-adaptive-content][data-stacked] { flex-direction: column; align-items: center; }
+  .body[data-wide] .wideCard[data-wide-adaptive] .table[data-fit] .corner, .body[data-wide] .wideCard[data-wide-adaptive] .table[data-fit] .nameCell { flex-basis: var(--rr-name-width); }
+  :global(.public-board.public-board):has(.body[data-wide] .wideCard[data-wide-adaptive]) { padding-bottom: var(--tab-bar-space); }
+  .wideMeasure { position: fixed; left: 0; top: 0; visibility: hidden; pointer-events: none; width: max-content; }
+  .wideMeasure > span { display: block; width: max-content; overflow: visible; white-space: nowrap; }
+  .wideMeasure [data-measure-score] { font-weight: var(--fw-extra); }
+}
+
+@media screen {
+  .pageSlot { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+  .mobileControlPosition:has(:global([data-pull-indicator])) .pageSlot { opacity: 0; }
+  .mobileControlPosition { position: relative; }
+  .mobileControls:not([data-wide]) :global([data-phone-control-row]) { justify-content: space-between; }
+  .mobileControls:not([data-wide]) :global([data-phone-control-row]) > button:last-child { margin-left: auto; max-width: calc(50% - var(--space-8)); overflow: hidden; }
+  .elimination { min-height: 0; }
+  .tree { position: relative; gap: 0; }
+  .treeScroll { margin-inline: calc(-1 * var(--space-4)); }
+  .minimap { position: fixed; right: var(--space-3); bottom: calc(var(--phone-bar-h) + var(--space-3)); z-index: 24; box-sizing: content-box; border: var(--border-w) solid var(--border-strong); border-radius: var(--radius-md); padding: var(--space-1); background: color-mix(in srgb, var(--surface) 90%, transparent); box-shadow: var(--shadow-md); opacity: 0; pointer-events: none; transition: opacity 300ms ease; overflow: hidden; }
+  .minimap[data-visible] { opacity: 1; pointer-events: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .minimap { transition: none; } }
+
+@media screen {
+  .minimap { --minimap-card: rgba(26,26,25,.16); --minimap-line: rgba(26,26,25,.28); --minimap-viewport: #1A1A19; --minimap-follow: #2F6293; border: .5px solid rgba(26,26,25,.12); border-radius: 10px; padding: 6px; background: rgba(255,255,255,.9); box-shadow: 0 4px 12px rgba(0,0,0,.14); }
+  :global([data-theme='dark']) .minimap { --minimap-card: rgba(255,255,255,.22); --minimap-line: rgba(255,255,255,.28); --minimap-viewport: #F2F2F0; --minimap-follow: #6FA3D6; background: rgba(38,38,36,.9); }
+}
+
+@media screen {
+  .fullPanel { background: var(--surface); transform: translateY(var(--sheet-drag, 0px)); transition: transform 220ms cubic-bezier(.32,.72,0,1); }
+  .full:has([data-dragging]), .full[data-leaving] { background: transparent; }
+  .fullPanel[data-dragging] { transition: none; }
+  .full[data-leaving] .fullPanel { animation: full-panel-out 220ms ease-in forwards; }
+}
+@keyframes full-panel-out { to { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .fullPanel { transition: none; } .full[data-leaving] .fullPanel { animation: none; opacity: 0; } }
+.detailCard[data-draw] { position: relative; }
+.detailScore[data-draw], .drawMark { background: var(--n-300); color: var(--on-accent); padding: 2px 4px; border-radius: 3px; }
+.drawMark { position: absolute; right: var(--space-4); top: 50%; transform: translateY(-50%); font-size: var(--fs-xs); font-weight: 700; }
+
+.groupWatermark {
+  fill: var(--text);
+  fill-opacity: 0.12;
+}
+
+.segments { position: relative; overflow: hidden; isolation: isolate; }
+.segment.segment { position: relative; background: transparent; }
+.indicator { background: var(--text); border-radius: var(--radius-pill); }
+
+.segments:not([data-indicator-ready]) .segment[aria-pressed='true'] { background: var(--text); }
+
+@media screen {
+  .cycleSwitch { align-self: flex-end; display: flex; justify-content: flex-end; }
+  .table[data-cycle-table] { --cycle-line-height: 18px; }
+  .table[data-cycle-table] .nameCell,
+  .table[data-cycle-table] .cell { height: var(--rr-row-height); }
+  .table[data-cycle-table][data-full] .corner,
+  .table[data-cycle-table][data-full] .nameCell { flex-basis: var(--rr-name-width); }
+  .table[data-cycle-table][data-full] .headCell,
+  .table[data-cycle-table][data-full] .cell { flex-basis: var(--rr-cell-width); }
+  .table[data-cycle-table] .cell[data-cycle-cell] { flex-direction: column; }
+  .table[data-cycle-table] .cell[data-cycle-cell] > span,
+  .cycleCellButton > span { font-size: var(--fs-2xs); }
+  .table .cycleCellButton.cycleCellButton {
+    color: var(--text);
+    min-width: 0;
+    width: 100%;
+  }
+  .cycleMatches { list-style: none; padding: 0; margin: 0; }
+  .cycleMatchHeading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+  .cycleMatchHeading h3 { margin: 0; font: var(--text-label); }
+}

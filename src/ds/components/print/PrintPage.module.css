@@ -1,0 +1,57 @@
+.page {
+  width: var(--print-canvas-width, 794px);
+  height: var(--print-canvas-height, 1058px);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--space-6);
+  padding: var(--space-12);
+  background: var(--n-0);
+  color: var(--text);
+  font: var(--fs-md)/var(--lh-normal) var(--font-sans);
+}
+
+.header {
+  display: grid;
+  gap: var(--space-1);
+  padding-bottom: var(--space-2);
+  border-bottom: var(--print-border-w-strong) solid var(--text);
+}
+
+.eventName {
+  font: var(--fw-bold) var(--fs-2xl)/var(--lh-snug) var(--font-sans);
+  overflow-wrap: anywhere;
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.documentName {
+  font: var(--fw-semibold) var(--fs-lg)/var(--lh-normal) var(--font-sans);
+}
+
+.heading {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.page[data-print-continuation]:not([data-print-repeat-event]) .eventName,
+.page[data-print-continuation] .detail:not(:has([data-print-range]:not([hidden]))) {
+  display: none;
+}
+
+.content {
+  min-width: 0;
+}
+
+@media print {
+  .page {
+    width: var(--print-paper-width, 210mm);
+    height: var(--print-paper-height, 280mm);
+    break-inside: avoid;
+  }
+}

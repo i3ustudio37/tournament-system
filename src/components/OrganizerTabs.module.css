@@ -1,0 +1,104 @@
+/* #6 主辦端三層分頁：組別底線分頁 → 階段分段按鈕 → 小組（包在選中的階段裡）。 */
+
+/* 第 1 層：組別 */
+.divisionTabs {
+  display: flex;
+  gap: var(--space-1);
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  border-bottom: var(--border-w) solid var(--border);
+}
+.divisionTab {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-lg);
+  margin-bottom: calc(var(--border-w) * -1);
+  padding: 0 var(--space-4);
+  border-bottom: var(--border-w-thick) solid transparent;
+  color: var(--text-muted);
+  font: var(--fw-medium) var(--fs-sm) / 1 var(--font-sans);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.divisionTab:hover { color: var(--text); }
+.divisionTab[aria-current='page'] { border-bottom-color: var(--accent); color: var(--text); font-weight: var(--fw-bold); }
+.divisionTab:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
+.count { font: var(--fw-medium) var(--fs-2xs) / 1 var(--font-mono); color: var(--text-muted); }
+
+/* 第 2、3 層：階段（灰色軌道），選中的階段展開成白底並包住小組 */
+.nav { display: grid; gap: var(--space-4); min-width: 0; }
+.stageTrack {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  align-self: flex-start;
+  justify-self: start;
+  gap: var(--space-1);
+  max-width: 100%;
+  padding: var(--space-1);
+  border-radius: var(--radius-lg);
+  background: var(--surface-3);
+}
+.groupRow { min-width: 0; }
+.stageButton {
+  min-height: var(--control-md);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font: var(--fw-medium) var(--fs-sm) / 1 var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.stageButton:hover { color: var(--text); }
+.stageButton[aria-selected='true'] { color: var(--text); font-weight: var(--fw-bold); }
+
+.groups { display: flex; align-items: flex-start; gap: var(--space-1); min-width: 0; }
+.groupGrid { display: grid; grid-template-columns: repeat(8, minmax(var(--space-10), auto)); gap: var(--space-1); }
+.group {
+  min-width: var(--space-10);
+  min-height: var(--control-md);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text);
+  font: var(--fw-semibold) var(--fs-sm) / 1 var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.group:hover { background: var(--surface-2); }
+.group[aria-selected='true'] { background: var(--text); color: var(--surface); }
+.stageButton:focus-visible, .group:focus-visible, .segment:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+
+.panel { min-width: 0; }
+.panel[hidden] { display: none; }
+
+/* 中性分段按鈕（連線圖／交叉表），不與主要按鈕搶色 */
+.segmented { display: inline-flex; gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-md); background: var(--surface-3); }
+.segment {
+  min-height: var(--control-sm);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font: var(--fw-semibold) var(--fs-xs) / 1 var(--font-sans);
+  cursor: pointer;
+}
+.segment[aria-pressed='true'] { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
+
+@media (max-width: 40rem) {
+  .groupGrid { grid-template-columns: repeat(4, minmax(var(--space-10), auto)); }
+  .groups { flex-wrap: wrap; }
+}
+
+@media print {
+  .divisionTabs, .stageTrack, .segmented { display: none !important; }
+  .panel[hidden] { display: block !important; }
+}

@@ -1,0 +1,61 @@
+[
+  {
+    "id": "K1",
+    "allowDraws": false,
+    "scoresByPair": { "AB": [[13, 5], [10, 13]], "AC": [[13, 0], [13, 0]], "BC": [[13, 0], [13, 0]] },
+    "expected": {
+      "legacy": [["A"], ["B"], ["C"]],
+      "diff-v1": [["A"], ["B"], ["C"]],
+      "ratio-v1": [["A"], ["B"], ["C"]],
+      "h2h-ratio-v1": [["A"], ["B"], ["C"]],
+      "h2h-diff-v1": [["A"], ["B"], ["C"]]
+    }
+  },
+  {
+    "id": "K2",
+    "allowDraws": false,
+    "scoresByPair": { "AB": [[13, 5], [10, 13]], "AC": [[13, 10], [13, 11]], "BC": [[13, 0], [13, 0]] },
+    "expected": {
+      "legacy": [["B"], ["A"], ["C"]],
+      "diff-v1": [["B"], ["A"], ["C"]],
+      "ratio-v1": [["B"], ["A"], ["C"]],
+      "h2h-ratio-v1": [["A"], ["B"], ["C"]],
+      "h2h-diff-v1": [["A"], ["B"], ["C"]]
+    }
+  },
+  {
+    "id": "K3",
+    "allowDraws": false,
+    "scoresByPair": { "AB": [[13, 8], [8, 13]], "AC": [[13, 5], [13, 5]], "BC": [[13, 5], [13, 5]] },
+    "expected": {
+      "legacy": [["A", "B"], ["C"]],
+      "diff-v1": [["A", "B"], ["C"]],
+      "ratio-v1": [["A", "B"], ["C"]],
+      "h2h-ratio-v1": [["A", "B"], ["C"]],
+      "h2h-diff-v1": [["A", "B"], ["C"]]
+    }
+  },
+  {
+    "id": "K4",
+    "allowDraws": false,
+    "scoresByPair": { "AB": [[13, 5], [13, 5]], "AC": [[10, 13], [10, 13]], "BC": [[13, 8], [13, 8]] },
+    "expected": {
+      "legacy": [["A"], ["C"], ["B"]],
+      "diff-v1": [["A"], ["C"], ["B"]],
+      "ratio-v1": [["A"], ["C"], ["B"]],
+      "h2h-ratio-v1": [["A"], ["C"], ["B"]],
+      "h2h-diff-v1": [["A"], ["C"], ["B"]]
+    }
+  },
+  {
+    "id": "K5",
+    "allowDraws": true,
+    "scoresByPair": { "AB": [[13, 5], [10, 10]], "AC": [[13, 0], [12, 13]], "BC": [[13, 0], [13, 0]] },
+    "expected": {
+      "diff-v1": [["A"], ["B"], ["C"]],
+      "ratio-v1": [["B"], ["A"], ["C"]],
+      "h2h-ratio-v1": [["A"], ["B"], ["C"]],
+      "h2h-diff-v1": [["A"], ["B"], ["C"]]
+    }
+  }
+]

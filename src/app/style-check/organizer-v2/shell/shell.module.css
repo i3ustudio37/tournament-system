@@ -1,0 +1,244 @@
+.page {
+  min-height: 100vh;
+  padding: 24px;
+  background: var(--n-200);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.intro {
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.intro h1 {
+  margin: 0;
+  font: 700 28px/1.2 var(--font-display);
+}
+
+.intro p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.navPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.navPill {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font: 600 13px/1 var(--font-sans);
+  text-decoration: none;
+}
+
+.navPillActive {
+  background: var(--n-900);
+  border-color: var(--n-900);
+  color: var(--on-accent);
+}
+
+.boardSection {
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.boardHeading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.boardHeading h2 {
+  margin: 0;
+  font: 700 16px/1.3 var(--font-sans);
+}
+
+.frame {
+  width: 100%;
+  max-width: 1440px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.frameNarrow {
+  max-width: 1024px;
+}
+
+.frameNarrow nav[aria-label='組別']:not([data-collapsed='true']) {
+  width: 248px;
+}
+
+.frameNarrow nav[aria-label='組別']:not([data-collapsed='true']) a {
+  padding: 12px 12px;
+}
+
+.frameCompactHeader .compactHide {
+  display: none;
+}
+
+.stepperGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 20px 24px;
+}
+
+.stepperTile {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.stepperTileCap {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.stepperRows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 24px 20px;
+}
+
+.stepperRowBox {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.stepperRowCap {
+  padding: 10px 16px 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.rightPlaceholder {
+  flex: 1;
+  min-width: 0;
+  padding: 24px 32px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rightHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.rightHeader h3 {
+  margin: 0;
+  font: 700 32px/1.15 var(--font-display);
+}
+
+.rightHeaderCount {
+  font: 600 16px/1 var(--font-sans);
+  color: var(--text-muted);
+}
+
+.greyBox {
+  flex: 1;
+  min-height: 240px;
+  border-radius: 14px;
+  background: var(--surface-3);
+  border: 1px dashed var(--border-strong);
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+  font: 600 14px/1.5 var(--font-sans);
+  padding: 24px;
+  text-align: center;
+}
+
+.drawerStage {
+  position: relative;
+  min-height: 540px;
+}
+
+.drawerScrim {
+  position: absolute;
+  inset: 0;
+  background: var(--overlay);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.drawerPanel {
+  width: 900px;
+  max-width: 100%;
+  height: 100%;
+  background: var(--bg-elevated);
+  border-left: 1px solid var(--border);
+  box-shadow: var(--shadow-light-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+.drawerHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.drawerHead h3 {
+  margin: 0;
+  font: 600 18px/1.2 var(--font-sans);
+}
+
+.drawerClose {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  color: var(--text-subtle);
+}
+
+.drawerBody {
+  padding: 24px 28px;
+  overflow: auto;
+}
+
+.tooltipPreviewWrap {
+  position: relative;
+}

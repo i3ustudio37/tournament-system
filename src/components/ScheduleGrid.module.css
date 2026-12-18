@@ -1,0 +1,135 @@
+.grid table {
+  table-layout: fixed;
+}
+
+.cell {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+}
+
+.fixtureScore {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.fixture,
+.score {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  column-gap: var(--space-1);
+  align-items: baseline;
+  min-width: 0;
+  text-align: center;
+}
+
+.team {
+  font: var(--fw-semibold) var(--fs-sm) / var(--lh-snug) var(--font-sans);
+}
+
+.versus {
+  color: var(--text-subtle);
+  font: var(--fw-regular) var(--fs-sm) / 1 var(--font-mono);
+}
+
+.score {
+  color: var(--text);
+  font: var(--fw-bold) var(--fs-lg) / var(--lh-tight) var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.scoreSeparator {
+  color: var(--text-muted);
+}
+
+.matchMeta {
+  display: inline;
+  color: var(--text-subtle);
+  font: var(--fw-medium) var(--fs-2xs) / 1 var(--font-mono);
+  letter-spacing: var(--ls-wide);
+}
+
+.divisionMeta {
+  color: var(--text-subtle);
+  font: var(--fw-medium) var(--fs-2xs) / 1 var(--font-mono);
+  letter-spacing: var(--ls-wide);
+}
+
+.divisionMeta[data-dimmed='true'] {
+  color: var(--text-muted);
+}
+
+.time {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+  color: var(--text);
+  font: var(--fw-bold) var(--fs-xl) / 1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.time[data-estimated='true'] {
+  color: var(--text-muted);
+}
+
+.currentLabel {
+  color: var(--accent);
+  font: var(--fw-bold) var(--fs-2xs) / 1 var(--font-sans);
+}
+
+.estimateLabel {
+  color: var(--text-muted);
+  font: var(--fw-medium) var(--fs-2xs) / 1 var(--font-mono);
+  letter-spacing: var(--ls-wide);
+}
+
+@media screen {
+  .cell {
+    padding: var(--space-2);
+  }
+
+  .team {
+    font: var(--fw-bold) var(--fs-sm) / var(--lh-snug) var(--font-sans);
+    letter-spacing: var(--ls-tight);
+  }
+
+  .score {
+    font-size: var(--fs-md);
+  }
+
+  .matchMeta {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .time {
+    font-size: var(--fs-lg);
+  }
+}
+
+@media print {
+  /* On A4 portrait the clock does not need the same share of the page as a
+     court. Giving it a fixed narrow column returns that space evenly to all
+     eight courts without changing the screen grid. */
+  .grid th:first-child,
+  .grid td:first-child {
+    width: 17mm !important;
+  }
+
+  /* A round and match number is one identifier on paper. The browser version
+     deliberately separates the two lines for scanning, but an eight-court A4
+     grid needs the compact single-line form or Chromium breaks every Han
+     character independently. */
+  .matchMeta {
+    font-size: 6pt !important;
+    line-height: 1 !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .time {
+    font-size: 7pt;
+  }
+}

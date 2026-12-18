@@ -1,0 +1,5 @@
+.scrollSample { max-width: 620px; }
+
+@media print {
+  .controls { display: none; }
+}

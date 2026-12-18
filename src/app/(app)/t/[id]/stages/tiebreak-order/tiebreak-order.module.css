@@ -1,0 +1,167 @@
+.field,
+.dialogSettings {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.fieldLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font: var(--fw-semibold) var(--fs-sm)/var(--lh-normal) var(--font-sans);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.controls > div {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.field .controls {
+  flex-wrap: wrap;
+}
+
+.dialogSettings .controls > div {
+  flex: 0 1 300px;
+}
+
+.field .controls > div {
+  flex: 1 1 216px;
+  max-width: 300px;
+}
+
+.controls select {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  text-overflow: ellipsis;
+}
+
+.field .controls > button {
+  flex: none;
+  height: var(--control-lg);
+}
+
+.caption,
+.error {
+  margin: 0;
+  font-size: var(--fs-xs);
+  line-height: var(--lh-relaxed);
+}
+
+.caption { color: var(--text-muted); }
+.error { color: var(--danger); }
+
+.lockNotice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.lockedOrder { padding-inline-start: var(--space-5); }
+
+.help {
+  display: inline-flex;
+}
+
+.help [role='dialog'] {
+  width: min(380px, 72vw);
+  max-height: min(65dvh, 460px);
+  overflow: auto;
+  inset-inline-start: 0;
+}
+
+.field .help [role='dialog'] {
+  inset-inline-start: -4em;
+}
+
+.terms {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+}
+
+.terms dt {
+  display: inline;
+  font-weight: var(--fw-semibold);
+}
+
+.terms dd {
+  display: inline;
+  margin: 0;
+}
+
+.dialog [aria-modal='true'] {
+  position: relative;
+}
+
+/* Anchor the help in the header while keeping the popover outside the heading. */
+.dialogHelp {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: calc(var(--space-4) + var(--fs-3xs) * var(--lh-normal) + var(--space-2));
+  inset-inline-start: calc(var(--space-5) + 4em + var(--space-2));
+  font-size: var(--fs-lg);
+}
+
+.dialog[data-order-kind='swiss-v3'] .dialogHelp {
+  inset-inline-start: calc(var(--space-5) + 5em + var(--space-2));
+}
+
+.dialogHelp button {
+  min-height: 24px;
+}
+
+.dialogHelp [role='dialog'] {
+  width: min(380px, calc(100vw - 175px));
+}
+
+.dialog .controls > button {
+  min-height: var(--control-sm);
+}
+
+.orderList {
+  position: relative;
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-1);
+  margin: 0;
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-lg);
+  list-style: none;
+}
+
+.orderList [data-order-ending] {
+  margin-block-start: var(--space-1);
+  min-height: 64px;
+}
+
+.orderList [data-order-ending] button {
+  min-height: 30px;
+}
+
+.orderList .dragPreview {
+  position: absolute;
+  z-index: 1;
+  inset-inline-start: var(--space-5);
+  width: calc(100% - var(--space-2));
+  pointer-events: none;
+  border: var(--border-w) solid var(--border);
+  box-shadow: var(--shadow-surface-lg);
+  transform: rotate(-0.7deg);
+}
+
+@media (max-width: 40rem) {
+  .dialogHelp [role='dialog'] {
+    inset-inline-start: -5em;
+    width: min(380px, calc(100vw - 86px));
+  }
+}

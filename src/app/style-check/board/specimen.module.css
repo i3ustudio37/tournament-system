@@ -1,0 +1,4 @@
+.liveSpecimen { display: contents; }
+/* Board 176 is an isolated 855px court animation specimen, not an organizer page. */
+:global(body):has(.liveSpecimen) :global([data-organizer-workspace]) { display: block; }
+:global(body):has(.liveSpecimen) :global([data-organizer-notice]) { display: none; }

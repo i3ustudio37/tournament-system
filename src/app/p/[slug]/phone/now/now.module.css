@@ -1,0 +1,85 @@
+/*
+ * 手機寬「現在」分頁，尺寸與顏色對照 App 的 NowTab／MatchLine／OverallSummary／Announcements
+ * （space 4/8/12/16、radius 14、字級 12/14/16/18）。所有螢幕寬度共用手機版面；列印維持舊版面，所以整塊預設隱藏。
+ */
+.body { display: none; }
+
+.pendingSwiss > div > div + div { border-top: var(--border-w) solid var(--border); }
+
+.teamButton { font: inherit; line-height: inherit; color: inherit; }
+
+@media screen {
+  .body { display: grid; gap: var(--space-3); min-width: 0; }
+
+  .announcement { display: grid; gap: var(--space-1); width: 100%; padding: var(--space-4); border: 0; border-radius: var(--radius-lg); background: var(--accent-soft); color: var(--text); font: inherit; text-align: start; cursor: pointer; }
+  .announcement:focus-visible { outline: var(--border-w-thick) solid var(--accent); outline-offset: calc(-1 * var(--border-w-thick)); }
+  .announcementBody { font: var(--fw-regular) var(--fs-md) / 1.5 var(--font-sans); white-space: pre-line; overflow-wrap: anywhere; }
+
+  .note { margin: 0; color: var(--text-muted); font: var(--fw-regular) var(--fs-sm) / 1.43 var(--font-sans); }
+  .card { display: grid; gap: var(--space-2); min-width: 0; padding: var(--space-4); border: var(--border-w) solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+  .stack { display: grid; gap: var(--space-3); min-width: 0; }
+
+  .list { display: grid; gap: var(--space-2); min-width: 0; }
+  .section { display: grid; gap: var(--space-2); min-width: 0; }
+  .heading { display: grid; gap: var(--space-1); margin-top: var(--space-1); }
+  .title, .sectionTitle { margin: 0; color: var(--text); font: var(--fw-bold) var(--fs-lg) / 1.3 var(--font-sans); }
+  .sectionTitle { margin-top: var(--space-2); }
+  .when { color: var(--text-muted); font: var(--fw-regular) var(--fs-sm) / 1.43 var(--font-sans); }
+  .group { overflow: hidden; border: var(--border-w) solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+
+  .row { display: grid; gap: 2px; padding: var(--space-2) var(--space-4); border-top: var(--border-w) solid var(--border); }
+  .row[data-first] { border-top-width: 0; }
+  .row[data-followed] { background: var(--my-team-bg); }
+  .line { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+  .text { font: var(--fw-regular) 0.9375rem / 1.33 var(--font-sans); }
+  .muted { color: var(--text-muted); }
+  .meta { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); }
+  .marks { display: inline-flex; align-items: center; gap: var(--space-2); margin-inline-start: auto; }
+  .team { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font-weight: var(--fw-semibold); }
+  .team[data-state='winner'] { font-weight: var(--fw-extra); }
+  .team[data-state='loser'] { color: var(--text-subtle); }
+  .score { color: var(--text); font-weight: var(--fw-bold); font-variant-numeric: tabular-nums; }
+  .end { margin-inline-start: auto; }
+
+  .badge { align-self: flex-start; padding: 2px var(--space-2); border: var(--border-w) solid var(--text-muted); border-radius: var(--radius-pill); color: var(--text-muted); font: var(--fw-semibold) var(--fs-2xs) / 1.33 var(--font-sans); white-space: nowrap; }
+  .badge[data-kind='playing'] { border-color: var(--accent); color: var(--accent); }
+  .badge[data-kind='done'], .badge[data-kind='final'] { border-color: var(--success); color: var(--success); }
+  .badge[data-kind='reserved'], .badge[data-kind='follow'] { border-color: var(--info); color: var(--info); }
+  .badge[data-kind='provisional'] { border-color: var(--warning); color: var(--warning); }
+
+  .rows { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+  .divisionRow { margin-bottom: var(--space-1); }
+  .divisionTitle { margin: 0; color: var(--text); font: var(--fw-bold) var(--fs-md) / 1.4 var(--font-sans); }
+  .placeRow { display: flex; align-items: center; gap: var(--space-2); min-height: 32px; margin-inline: calc(-1 * var(--space-4)); padding-inline: var(--space-4); }
+  .placeRow[data-followed] { background: var(--my-team-bg); }
+  .placeButton.placeButton { display: flex; flex: 1; align-items: center; gap: inherit; min-width: 0; min-height: var(--tap-min); padding: 0; border: 0; background: transparent; text-align: start; cursor: pointer; }
+  .placeButton:focus-visible { outline: var(--border-w-thick) solid var(--accent); outline-offset: calc(-1 * var(--border-w-thick)); }
+  .place { min-width: 20px; color: var(--text-muted); font: var(--fw-regular) var(--fs-md) / 1.4 var(--font-sans); font-variant-numeric: tabular-nums; }
+  .placeTeam { flex: 1; min-width: 0; color: var(--text); font: var(--fw-semibold) var(--fs-md) / 1.4 var(--font-sans); overflow-wrap: anywhere; }
+
+  .button { display: flex; align-items: center; justify-content: center; min-height: var(--tap-min); padding-inline: var(--space-4); border: var(--border-w) solid var(--border-strong); border-radius: var(--radius-md); background: transparent; color: var(--text); font: var(--fw-bold) var(--fs-md) / 1 var(--font-sans); text-decoration: none; }
+  .button:focus-visible { outline: var(--border-w-thick) solid var(--accent); outline-offset: calc(-1 * var(--border-w-thick)); }
+}
+
+.teamButton {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  position: relative;
+  overflow: visible;
+  text-align: left;
+  cursor: pointer;
+}
+.teamButton:focus-visible { outline: var(--border-w-thick) solid var(--accent); outline-offset: var(--border-w-thick); }
+
+/* Keep ellipsis inside the button so its vertical hit area is not clipped. */
+.teamName { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 點擊範圍往上下延伸（同 App `MatchLine` 的 teamButton），不撐高列：有隊名與「待定」的列等高。 */
+.teamButton::after { content: ''; position: absolute; inset: calc(-1 * var(--space-4)) 0 calc(-1 * var(--space-2)); min-height: var(--tap-min); }
+/* 蓋過 layout `.page button` 的最小尺寸，維持原本列高與文字寬。 */
+.teamButton.teamButton { min-height: 0; max-width: max-content; flex: 0 1 auto; }
+.teamButton.teamButton[aria-label] { min-width: 0; }
+
+.line > .muted { flex-shrink: 0; white-space: nowrap; }
+.end { flex-shrink: 0; white-space: nowrap; }

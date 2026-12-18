@@ -1,0 +1,40 @@
+/* SVG geometry uses drawing units; colours, type and radii use the product tokens. */
+.bracket-scroll { overflow: auto; max-width: 100%; max-height: calc(var(--space-32) * 5.3); padding-bottom: var(--space-2); }
+.bracket-scroll:focus-visible { outline: var(--border-w-thick) solid var(--focus-ring); outline-offset: var(--space-1); }
+.bracket-svg { display: block; }
+.bracket-svg text { font-family: var(--font-sans); fill: var(--text); }
+.bracket-svg .bracket-region-band { fill: var(--bg-elevated); stroke: none; }
+.bracket-svg .bracket-region-label { font: var(--fw-semibold) var(--fs-lg)/1 var(--font-sans); fill: var(--text); }
+.bracket-svg .bracket-round-label { font: var(--fw-bold) var(--fs-3xs)/1 var(--font-mono); letter-spacing: var(--ls-wide); fill: var(--text-muted); }
+.bracket-edge, .bracket-champion-connector { fill: none; stroke: var(--border-strong); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.bracket-edge--path, .bracket-champion-connector--decided { stroke: var(--accent); }
+.bracket-node-box, .bracket-champion-box { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1; }
+.bracket-rounded { rx: var(--radius-md); }
+.bracket-node--path .bracket-node-box, .bracket-champion--decided .bracket-champion-box { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+.bracket-node--live .bracket-node-box { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
+.bracket-svg .bracket-champion-rank { font: var(--fw-bold) var(--fs-3xs)/1 var(--font-mono); letter-spacing: var(--ls-wide); fill: var(--text-muted); }
+.bracket-svg .bracket-champion-name { font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
+.bracket-svg .bracket-champion:not(.bracket-champion--decided) .bracket-champion-name { fill: var(--text-muted); font-style: italic; }
+.bracket-node--conditional .bracket-node-box { stroke-dasharray: 5 4; }
+.bracket-node-rule { stroke: var(--border); stroke-width: 1; }
+.bracket-svg .bracket-node-name { font-size: var(--fs-xs); font-weight: var(--fw-medium); }
+.bracket-svg .bracket-node-name--winner { font-weight: var(--fw-bold); }
+.bracket-svg .bracket-node-name--empty { fill: var(--text-muted); font-style: italic; }
+.bracket-svg .bracket-node-name--loser { fill: var(--text-muted); }
+.bracket-svg .bracket-node-number { font: var(--fw-bold) var(--fs-3xs)/1 var(--font-mono); }
+.bracket-svg .bracket-node-meta { font: var(--fw-medium) var(--fs-3xs)/1 var(--font-mono); fill: var(--text-muted); }
+.bracket-svg .bracket-node-score { font: var(--fw-medium) var(--fs-xs)/1 var(--font-mono); font-variant-numeric: tabular-nums; fill: var(--text-muted); }
+.bracket-svg .bracket-node-score--winner { font-weight: var(--fw-bold); fill: var(--text); }
+.bracket-svg .bracket-node-note { font: var(--fw-medium) var(--fs-3xs)/1 var(--font-sans); fill: var(--text-muted); }
+.bracket-node-win { color: var(--success); }
+.bracket-svg .bracket-node-win text { font: var(--fw-bold) var(--fs-3xs)/1 var(--font-sans); }
+.bracket-node-status { overflow: hidden; white-space: nowrap; display: flex; align-items: center; gap: var(--space-2); font: var(--fs-3xs)/1 var(--font-sans); color: var(--text-muted); }
+.bracket-node-status > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.bracket-node-status > span[data-start-timing], .bracket-node-status > span:first-child { flex-shrink: 0; }
+.bracket-live-ring { width: 100%; height: 100%; border-radius: var(--radius-md); pointer-events: none; }
+@media print { .bracket-scroll { max-height: none; overflow: visible; } }
+@media (prefers-reduced-motion: reduce) { .bracket-live-ring { animation: none !important; } }
+
+.bracket-full-names { padding: var(--space-3); overflow-wrap: anywhere; }
+.bracket-full-names summary { min-height: var(--tap-min); cursor: pointer; }
+.bracket-full-names li { margin-block: var(--space-2); }

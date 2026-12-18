@@ -1,0 +1,8 @@
+/* ============================================================
+   5071 — WEBFONTS
+   Saira, Saira Condensed and JetBrains Mono are loaded and self-hosted
+   by next/font/google in src/app/layout.tsx. typography.css consumes
+   their CSS variables with Traditional Chinese and system fallbacks.
+   Keep this file free of remote imports: browsers load font assets
+   from this application rather than Google Fonts.
+   ============================================================ */

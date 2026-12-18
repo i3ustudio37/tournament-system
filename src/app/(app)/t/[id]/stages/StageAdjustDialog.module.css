@@ -1,0 +1,295 @@
+.trigger {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.trigger > p {
+  margin: 0;
+  color: var(--success);
+  font: var(--fw-medium) var(--fs-xs) / var(--lh-normal) var(--font-sans);
+}
+
+.trigger > p[role="alert"] {
+  color: var(--danger);
+}
+
+.dialog {
+  /* The organiser viewport minimum is 1024px, so the dialog must fit inside it. */
+  width: min(1100px, calc(100vw - var(--space-8)));
+  max-width: none;
+  max-height: calc(100dvh - var(--space-12));
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+}
+
+.dialogTitle {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.eyebrow {
+  color: var(--text-muted);
+  font: var(--fw-medium) var(--fs-2xs) / var(--lh-normal) var(--font-mono);
+  letter-spacing: var(--ls-wide);
+}
+
+.body {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-4);
+  text-align: left;
+}
+
+.instructions,
+.confirmText,
+.toolbar p,
+.noChanges {
+  margin: 0;
+  color: var(--text-muted);
+  font: var(--fw-regular) var(--fs-sm) / var(--lh-relaxed) var(--font-sans);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+  border-block: var(--border-w) solid var(--border);
+}
+
+.noChanges {
+  color: var(--text-subtle);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-4);
+}
+
+.boardSection {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+}
+
+.boardSection h3,
+.warnings h3 {
+  margin: 0;
+  color: var(--text);
+  font: var(--fw-semibold) var(--fs-sm) / var(--lh-normal) var(--font-sans);
+}
+
+.groupSlots,
+.matchList {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-2);
+}
+
+.match {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 116px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: var(--border-w) solid var(--border);
+}
+
+.match > strong {
+  color: var(--text-muted);
+  font: var(--fw-medium) var(--fs-xs) / var(--lh-normal) var(--font-sans);
+}
+
+.matchSlots {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.teamSlot {
+  display: flex;
+  min-width: 0;
+  min-height: var(--control-lg);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-w-thick) dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  cursor: grab;
+  text-align: left;
+  transition: border-color var(--dur-fade-fast) var(--ease-out), background-color var(--dur-fade-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.teamSlot:hover {
+  border-color: var(--accent);
+}
+
+.teamSlot:active {
+  cursor: grabbing;
+}
+
+.teamSlot:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.selected {
+  border-style: solid;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 2px var(--focus-ring);
+}
+
+.exchangeTarget {
+  border-color: var(--warning);
+  background: color-mix(in srgb, var(--warning) 12%, var(--surface));
+}
+
+.teamName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: var(--fw-semibold) var(--fs-sm) / var(--lh-normal) var(--font-sans);
+}
+
+.slotBadges {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-1);
+}
+
+.exchangeBadge,
+.byeBadge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-pill);
+  font: var(--fw-semibold) var(--fs-2xs) / var(--lh-normal) var(--font-sans);
+  white-space: nowrap;
+}
+
+.exchangeBadge {
+  background: var(--surface-3);
+  color: var(--text-muted);
+}
+
+.byeBadge {
+  background: color-mix(in srgb, var(--info) 18%, var(--surface));
+  color: var(--info);
+}
+
+.emptyBye,
+.empty {
+  display: flex;
+  min-height: var(--control-lg);
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-w) dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  font: var(--fw-regular) var(--fs-xs) / var(--lh-normal) var(--font-sans);
+  text-align: center;
+}
+
+.empty {
+  margin: 0;
+}
+
+.warnings {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: var(--border-w) solid var(--warning);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--warning) 16%, var(--surface));
+  color: var(--text);
+}
+
+.warnings ul {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-inline-start: var(--space-5);
+  font: var(--fw-medium) var(--fs-sm) / var(--lh-relaxed) var(--font-sans);
+}
+
+.warnings p {
+  margin: 0;
+  font: var(--fw-regular) var(--fs-sm) / var(--lh-relaxed) var(--font-sans);
+}
+
+.liveAnnouncement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.reasonField {
+  display: grid;
+  gap: var(--space-2);
+  color: var(--text);
+  font: var(--fw-semibold) var(--fs-sm) / var(--lh-normal) var(--font-sans);
+}
+
+.reasonField textarea {
+  width: 100%;
+  min-height: calc(var(--control-lg) * 2);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-w) solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  font: var(--fw-regular) var(--fs-sm) / var(--lh-relaxed) var(--font-sans);
+  resize: vertical;
+}
+
+.reasonField textarea:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.reasonHint {
+  color: var(--text-muted);
+  font: var(--fw-regular) var(--fs-xs) / var(--lh-normal) var(--font-sans);
+}
+
+.charCount {
+  justify-self: end;
+  color: var(--text-muted);
+  font: var(--fw-regular) var(--fs-2xs) / var(--lh-normal) var(--font-mono);
+}
+
+@media print {
+  .trigger {
+    display: none !important;
+  }
+}

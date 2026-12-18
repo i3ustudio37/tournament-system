@@ -1,0 +1,3 @@
+/* This development-only route is a public viewer, not an organizer specimen. */
+[data-organizer-notice]:has(+ [data-organizer-workspace] [data-web-align-fixture]) { display: none; }
+[data-organizer-workspace]:has([data-web-align-fixture]) { display: contents; }

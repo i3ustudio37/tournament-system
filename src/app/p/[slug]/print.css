@@ -1,0 +1,17 @@
+/* Only the selected public view is rendered. StageGroupTabs expands its groups. */
+@page { size: A4 portrait; margin: 12mm; }
+@media print {
+  body:has(.public-board) { background: var(--n-0); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .public-board { max-width: none !important; margin: 0 !important; padding: 0 !important; gap: var(--space-4) !important; color: var(--text); background: var(--surface); }
+  .public-board .no-print, .public-preview .no-print,
+  .public-board nav, .public-board button, .public-board input { display: none !important; }
+  .public-board .data-table { overflow: visible !important; }
+  .public-board .data-table table { min-width: 0 !important; width: 100% !important; }
+  .public-board .data-table th, .public-board .data-table td { padding: var(--space-1) var(--space-2) !important; font-size: var(--fs-2xs); overflow-wrap: anywhere; }
+  .public-board tr { break-inside: avoid; }
+  .public-board thead { display: table-header-group; }
+  .public-board h1 { font-size: var(--fs-2xl); }
+  .public-board h2, .public-board h3 { font-size: var(--fs-lg); break-after: avoid; }
+  .public-board a[href] { text-decoration: none; color: inherit; }
+  .public-board * { animation: none !important; }
+}

@@ -1,0 +1,503 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`matches the pre-S8a single-elimination key and ranking snapshots 1`] = `
+{
+  "16 teams / scope 2": {
+    "matchKeys": [
+      "se:r1:m1",
+      "se:r1:m2",
+      "se:r1:m3",
+      "se:r1:m4",
+      "se:r1:m5",
+      "se:r1:m6",
+      "se:r1:m7",
+      "se:r1:m8",
+      "se:r2:m1",
+      "se:r2:m2",
+      "se:r2:m3",
+      "se:r2:m4",
+      "se:r3:m1",
+      "se:r3:m2",
+      "se:r4:m1",
+    ],
+    "rankings": [
+      {
+        "decidedBy": "se:r4:m1",
+        "rank": 1,
+        "teamId": "t1",
+      },
+      {
+        "decidedBy": "se:r4:m1",
+        "rank": 2,
+        "teamId": "t2",
+      },
+    ],
+    "scope": 2,
+  },
+  "16 teams / scope 4": {
+    "matchKeys": [
+      "se:r1:m1",
+      "se:r1:m2",
+      "se:r1:m3",
+      "se:r1:m4",
+      "se:r1:m5",
+      "se:r1:m6",
+      "se:r1:m7",
+      "se:r1:m8",
+      "se:r2:m1",
+      "se:r2:m2",
+      "se:r2:m3",
+      "se:r2:m4",
+      "se:r3:m1",
+      "se:r3:m2",
+      "se:r4:m1",
+      "pl:p3-4",
+    ],
+    "rankings": [
+      {
+        "decidedBy": "se:r4:m1",
+        "rank": 1,
+        "teamId": "t1",
+      },
+      {
+        "decidedBy": "se:r4:m1",
+        "rank": 2,
+        "teamId": "t2",
+      },
+      {
+        "decidedBy": "pl:p3-4",
+        "rank": 3,
+        "teamId": "t4",
+      },
+      {
+        "decidedBy": "pl:p3-4",
+        "rank": 4,
+        "teamId": "t3",
+      },
+    ],
+    "scope": 4,
+  },
+  "16 teams / scope 8": {
+    "matchKeys": [
+      "se:r1:m1",
+      "se:r1:m2",
+      "se:r1:m3",
+      "se:r1:m4",
+      "se:r1:m5",
+      "se:r1:m6",
+      "se:r1:m7",
+      "se:r1:m8",
+      "se:r2:m1",
+      "se:r2:m2",
+      "se:r2:m3",
+      "se:r2:m4",
+      "se:r3:m1",
+      "se:r3:m2",
+      "se:r4:m1",
+      "pl:p3-4",
+      "pl:p5-8:s1",
+      "pl:p5-8:s2",
+      "pl:p5-6",
+      "pl:p7-8",
+    ],
+    "rankings": [
+      {
+        "decidedBy": "se:r4:m1",
+        "rank": 1,
+        "teamId": "t1",
+      },
+      {
+        "decidedBy": "se:r4:m1",
+        "rank": 2,
+        "teamId": "t2",
+      },
+      {
+        "decidedBy": "pl:p3-4",
+        "rank": 3,
+        "teamId": "t4",
+      },
+      {
+        "decidedBy": "pl:p3-4",
+        "rank": 4,
+        "teamId": "t3",
+      },
+      {
+        "decidedBy": "pl:p5-6",
+        "rank": 5,
+        "teamId": "t8",
+      },
+      {
+        "decidedBy": "pl:p5-6",
+        "rank": 6,
+        "teamId": "t5",
+      },
+      {
+        "decidedBy": "pl:p7-8",
+        "rank": 7,
+        "teamId": "t6",
+      },
+      {
+        "decidedBy": "pl:p7-8",
+        "rank": 8,
+        "teamId": "t7",
+      },
+    ],
+    "scope": 8,
+  },
+  "4 teams / scope 2": {
+    "matchKeys": [
+      "se:r1:m1",
+      "se:r1:m2",
+      "se:r2:m1",
+    ],
+    "rankings": [
+      {
+        "decidedBy": "se:r2:m1",
+        "rank": 1,
+        "teamId": "t1",
+      },
+      {
+        "decidedBy": "se:r2:m1",
+        "rank": 2,
+        "teamId": "t2",
+      },
+    ],
+    "scope": 2,
+  },
+  "4 teams / scope 4": {
+    "matchKeys": [
+      "se:r1:m1",
+      "se:r1:m2",
+      "se:r2:m1",
+      "pl:p3-4",
+    ],
+    "rankings": [
+      {
+        "decidedBy": "se:r2:m1",
+        "rank": 1,
+        "teamId": "t1",
+      },
+      {
+        "decidedBy": "se:r2:m1",
+        "rank": 2,
+        "teamId": "t2",
+      },
+      {
+        "decidedBy": "pl:p3-4",
+        "rank": 3,
+        "teamId": "t4",
+      },
+      {
+        "decidedBy": "pl:p3-4",
+        "rank": 4,
+        "teamId": "t3",
+      },
+    ],
+    "scope": 4,
+  },
+  "4 teams / scope 8": {
+    "matchKeys": [
+      "se:r1:m1",
+      "se:r1:m2",
+      "se:r2:m1",
+    ],
+    "rankings": [
+      {
+        "decidedBy": "se:r2:m1",
+        "rank": 1,
+        "teamId": "t1",
+      },
+      {
+        "decidedBy": "se:r2:m1",
+        "rank": 2,
+        "teamId": "t2",
+      },
+    ],
+    "scope": 2,
+  },
+  "5 teams / scope 2": {
+    "matchKeys": [
+      "se:r1:m1",
+      "se:r1:m2",
+      "se:r1:m3",
+      "se:r1:m4",
+      "se:r2:m1",
+      "se:r2:m2",
+      "se:r3:m1",
+    ],
+    "rankings": [
+      {
+        "decidedBy": "se:r3:m1",
+        "rank": 1,
+        "teamId": "t1",
+      },
+      {
+        "decidedBy": "se:r3:m1",
+        "rank": 2,
+        "teamId": "t2",
+      },
+    ],
+    "scope": 2,
+  },
+  "5 teams / scope 4": {
+    "matchKeys": [
+      "se:r1:m1",
+      "se:r1:m2",
+      "se:r1:m3",
+      "se:r1:m4",
+      "se:r2:m1",
+      "se:r2:m2",
+      "se:r3:m1",
+      "pl:p3-4",
+    ],
+    "rankings": [
+      {
+        "decidedBy": "se:r3:m1",
+        "rank": 1,
+        "teamId": "t1",
+      },
+      {
+        "decidedBy": "se:r3:m1",
+        "rank": 2,
+        "teamId": "t2",
+      },
+      {
+        "decidedBy": "pl:p3-4",
+        "rank": 3,
+        "teamId": "t4",
+      },
+      {
+        "decidedBy": "pl:p3-4",
+        "rank": 4,
+        "teamId": "t3",
+      },
+    ],
+    "scope": 4,
+  },
+  "5 teams / scope 8": {
+    "matchKeys": [
+      "se:r1:m1",
+      "se:r1:m2",
+      "se:r1:m3",
+      "se:r1:m4",
+      "se:r2:m1",
+      "se:r2:m2",
+      "se:r3:m1",
+    ],
+    "rankings": [
+      {
+        "decidedBy": "se:r3:m1",
+        "rank": 1,
+        "teamId": "t1",
+      },
+      {
+        "decidedBy": "se:r3:m1",
+        "rank": 2,
+        "teamId": "t2",
+      },
+    ],
+    "scope": 2,
+  },
+  "6 teams / scope 2": {
+    "matchKeys": [
+      "se:r1:m1",
+      "se:r1:m2",
+      "se:r1:m3",
+      "se:r1:m4",
+      "se:r2:m1",
+      "se:r2:m2",
+      "se:r3:m1",
+    ],
+    "rankings": [
+      {
+        "decidedBy": "se:r3:m1",
+        "rank": 1,
+        "teamId": "t1",
+      },
+      {
+        "decidedBy": "se:r3:m1",
+        "rank": 2,
+        "teamId": "t2",
+      },
+    ],
+    "scope": 2,
+  },
+  "6 teams / scope 4": {
+    "matchKeys": [
+      "se:r1:m1",
+      "se:r1:m2",
+      "se:r1:m3",
+      "se:r1:m4",
+      "se:r2:m1",
+      "se:r2:m2",
+      "se:r3:m1",
+      "pl:p3-4",
+    ],
+    "rankings": [
+      {
+        "decidedBy": "se:r3:m1",
+        "rank": 1,
+        "teamId": "t1",
+      },
+      {
+        "decidedBy": "se:r3:m1",
+        "rank": 2,
+        "teamId": "t2",
+      },
+      {
+        "decidedBy": "pl:p3-4",
+        "rank": 3,
+        "teamId": "t4",
+      },
+      {
+        "decidedBy": "pl:p3-4",
+        "rank": 4,
+        "teamId": "t3",
+      },
+    ],
+    "scope": 4,
+  },
+  "6 teams / scope 8": {
+    "matchKeys": [
+      "se:r1:m1",
+      "se:r1:m2",
+      "se:r1:m3",
+      "se:r1:m4",
+      "se:r2:m1",
+      "se:r2:m2",
+      "se:r3:m1",
+    ],
+    "rankings": [
+      {
+        "decidedBy": "se:r3:m1",
+        "rank": 1,
+        "teamId": "t1",
+      },
+      {
+        "decidedBy": "se:r3:m1",
+        "rank": 2,
+        "teamId": "t2",
+      },
+    ],
+    "scope": 2,
+  },
+  "8 teams / scope 2": {
+    "matchKeys": [
+      "se:r1:m1",
+      "se:r1:m2",
+      "se:r1:m3",
+      "se:r1:m4",
+      "se:r2:m1",
+      "se:r2:m2",
+      "se:r3:m1",
+    ],
+    "rankings": [
+      {
+        "decidedBy": "se:r3:m1",
+        "rank": 1,
+        "teamId": "t1",
+      },
+      {
+        "decidedBy": "se:r3:m1",
+        "rank": 2,
+        "teamId": "t2",
+      },
+    ],
+    "scope": 2,
+  },
+  "8 teams / scope 4": {
+    "matchKeys": [
+      "se:r1:m1",
+      "se:r1:m2",
+      "se:r1:m3",
+      "se:r1:m4",
+      "se:r2:m1",
+      "se:r2:m2",
+      "se:r3:m1",
+      "pl:p3-4",
+    ],
+    "rankings": [
+      {
+        "decidedBy": "se:r3:m1",
+        "rank": 1,
+        "teamId": "t1",
+      },
+      {
+        "decidedBy": "se:r3:m1",
+        "rank": 2,
+        "teamId": "t2",
+      },
+      {
+        "decidedBy": "pl:p3-4",
+        "rank": 3,
+        "teamId": "t4",
+      },
+      {
+        "decidedBy": "pl:p3-4",
+        "rank": 4,
+        "teamId": "t3",
+      },
+    ],
+    "scope": 4,
+  },
+  "8 teams / scope 8": {
+    "matchKeys": [
+      "se:r1:m1",
+      "se:r1:m2",
+      "se:r1:m3",
+      "se:r1:m4",
+      "se:r2:m1",
+      "se:r2:m2",
+      "se:r3:m1",
+      "pl:p3-4",
+      "pl:p5-8:s1",
+      "pl:p5-8:s2",
+      "pl:p5-6",
+      "pl:p7-8",
+    ],
+    "rankings": [
+      {
+        "decidedBy": "se:r3:m1",
+        "rank": 1,
+        "teamId": "t1",
+      },
+      {
+        "decidedBy": "se:r3:m1",
+        "rank": 2,
+        "teamId": "t2",
+      },
+      {
+        "decidedBy": "pl:p3-4",
+        "rank": 3,
+        "teamId": "t4",
+      },
+      {
+        "decidedBy": "pl:p3-4",
+        "rank": 4,
+        "teamId": "t3",
+      },
+      {
+        "decidedBy": "pl:p5-6",
+        "rank": 5,
+        "teamId": "t8",
+      },
+      {
+        "decidedBy": "pl:p5-6",
+        "rank": 6,
+        "teamId": "t5",
+      },
+      {
+        "decidedBy": "pl:p7-8",
+        "rank": 7,
+        "teamId": "t6",
+      },
+      {
+        "decidedBy": "pl:p7-8",
+        "rank": 8,
+        "teamId": "t7",
+      },
+    ],
+    "scope": 8,
+  },
+}
+`;

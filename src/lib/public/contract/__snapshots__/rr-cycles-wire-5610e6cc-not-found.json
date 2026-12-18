@@ -1,0 +1,18 @@
+{
+  "status": 404,
+  "headers": [
+    [
+      "cache-control",
+      "no-store"
+    ],
+    [
+      "content-type",
+      "application/json; charset=utf-8"
+    ],
+    [
+      "x-contract-version",
+      "1"
+    ]
+  ],
+  "body": "{\"error\":\"not_found\"}"
+}

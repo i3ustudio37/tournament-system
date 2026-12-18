@@ -1,0 +1,9 @@
+@media print {
+  .schedule-page { display: block !important; max-width: none !important; margin: 0 !important; padding: 0 !important; color: var(--text); background: var(--n-0); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .schedule-page .no-print, .schedule-page [hidden] { display: none !important; }
+  .schedule-page .data-table { overflow: visible !important; }
+  .schedule-page .data-table table { min-width: 0 !important; width: 100% !important; }
+  .schedule-page tr, .schedule-page .schedule-cell, .schedule-page .conflict-banner { break-inside: avoid; }
+  .schedule-page thead { display: table-header-group; }
+  .schedule-page a[href] { text-decoration: none; color: inherit; }
+}

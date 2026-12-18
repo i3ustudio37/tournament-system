@@ -1,0 +1,87 @@
+.dialogHost > div {
+  padding: var(--space-6) !important;
+  background: var(--overlay) !important;
+  backdrop-filter: none !important;
+}
+
+.wellInset {
+  --surface-inset: var(--surface-well);
+}
+
+.dialog {
+  max-height: calc(100dvh - var(--space-12));
+  overflow: hidden !important;
+  overscroll-behavior: contain;
+  box-shadow: var(--shadow-surface-lg) !important;
+}
+
+/* The vendored Dialog adds a body wrapper with inline padding. */
+.dialog > div { padding: 0 !important; max-height: inherit; }
+.dialogContent { display: flex; flex-direction: column; max-height: inherit; text-align: left; }
+.dialogHeader, .dialogFooter { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex: none; }
+.dialogHeader { align-items: flex-start; padding: var(--space-4) var(--space-5); border-bottom: var(--border-w) solid var(--border); }
+.dialogHeading { display: grid; gap: var(--space-2); min-width: 0; overflow-wrap: anywhere; }
+.eyebrow { color: var(--text-muted); font: var(--fw-bold) var(--fs-3xs)/var(--lh-normal) var(--font-mono); letter-spacing: var(--ls-widest); }
+.subtitle { margin: 0; color: var(--text-muted); font: var(--fs-xs)/var(--lh-normal) var(--font-sans); }
+.dialogHeader h2 { font: var(--fw-semibold) var(--fs-lg)/var(--lh-normal) var(--font-sans); margin: 0; }
+.close { flex: none; display: grid; place-items: center; width: var(--tap-min); height: var(--tap-min); padding: 0; border: var(--border-w) solid transparent; border-radius: var(--radius-md); background: transparent; color: var(--text-muted); cursor: pointer; }
+.closeIcon { width: var(--space-5); height: var(--space-5); }
+.close:hover { color: var(--text); background: var(--surface-2); }
+.close:disabled { opacity: .45; cursor: not-allowed; }
+.dialogBody { display: grid; gap: var(--space-4); min-height: 0; padding: var(--space-5); overflow-y: auto; overscroll-behavior: contain; }
+.dialogBody:empty { display: none; }
+.dialogFooter { justify-content: flex-end; flex-wrap: wrap; padding: var(--space-4) var(--space-5); border-top: var(--border-w) solid var(--border); background: var(--surface); }
+.dialogError { flex: none; max-height: 40%; overflow-y: auto; padding: var(--space-3) var(--space-5) 0; border-top: var(--border-w) solid var(--border); background: var(--surface); }
+.dialogError:focus-visible { outline: none !important; }
+.dialogError + .dialogFooter { border-top: 0; }
+.dialog button { min-height: var(--tap-min); }
+.compactControls .close {
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+  padding: 4px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--text-subtle);
+}
+.compactControls .dialogFooter { padding: 14px 20px; background: transparent; }
+.compactControls .closeIcon { width: var(--space-5); height: var(--space-5); }
+.compactControls .dialogFooter button { height: var(--control-md) !important; min-height: var(--control-md); }
+.dialog :focus-visible { outline: var(--border-w-thick) solid var(--accent); outline-offset: var(--border-w-thick); }
+.dialog input:not([type='hidden']):not([type='checkbox']),
+.dialog select { min-height: var(--control-lg); }
+.dialog div:not([data-plain-field]):has(> input:not([type='hidden']):not([type='checkbox'])) { min-height: var(--control-lg); }
+.dialog div:not([data-plain-field]):has(> input:not([type='hidden']):not([type='checkbox'])):focus-within { border-color: var(--accent) !important; box-shadow: 0 0 0 var(--border-w-thick) var(--focus-ring) !important; }
+
+/* `placement="sheet"`: a bottom sheet on phones, the centred dialog from 40rem. */
+@media (max-width: 40rem) {
+  .sheetHost > div { align-items: flex-end !important; padding: 0 !important; animation: sheet-scrim-in 250ms ease-out !important; background: transparent !important; }
+  .sheetHost > div::before { content: ''; position: absolute; inset: 0; background: var(--overlay); opacity: var(--sheet-scrim, 1); transition: opacity 220ms ease; }
+  .sheetHost[data-leaving] > div::before { opacity: 0; }
+  .sheetHost .sheet { position: relative; animation: sheet-panel-in 250ms ease-out !important; }
+  .sheetHost .dialogContent { transform: translateY(var(--sheet-drag, 0px)); transition: transform 220ms cubic-bezier(.32,.72,0,1); }
+  .sheetHost .dialogContent[data-dragging] { transition: none; }
+  .sheetHost:has([data-dragging]) .sheet { background: transparent !important; box-shadow: none !important; }
+  .sheetHost .dialogContent { background: var(--surface); }
+  .sheetHost[data-leaving] .sheet { animation: sheet-panel-out 220ms ease-in forwards !important; }
+  .sheet { max-width: 100% !important; max-height: 85dvh; border-bottom: 0 !important; border-radius: var(--radius-xl) var(--radius-xl) 0 0 !important; }
+  .sheet .dialogFooter { padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom)); }
+}
+@keyframes sheet-scrim-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheet-panel-in { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes sheet-panel-out { to { transform: translateY(100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog, .dialog button svg { animation: none !important; }
+}
+@media (max-width: 40rem) and (prefers-reduced-motion: reduce) {
+  .sheetHost > div { animation: sheet-scrim-in 120ms ease-out 0s 1 both !important; }
+  .sheetHost .sheet, .sheetHost[data-leaving] .sheet { animation: none !important; }
+  .sheetHost .dialogContent { transform: none; transition: none; }
+  .sheetHost > div::before { transition: opacity var(--dur-fade-fast) ease; }
+}
+
+@media print { .dialogHost { display: none !important; } }
+
+.animateWidth { transition: max-width 200ms var(--ease-standard); }
+@media (prefers-reduced-motion: reduce) { .animateWidth { transition: none; } }

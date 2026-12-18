@@ -1,0 +1,251 @@
+.body { font: var(--fw-regular) var(--fs-sm)/var(--lh-relaxed) var(--font-sans); text-wrap: pretty; overflow-wrap: anywhere; }
+.impacts { display: grid; gap: var(--space-2); padding: var(--space-3) var(--space-4); background: var(--surface-inset); border: var(--border-w) solid var(--border); border-radius: var(--radius-md); }
+.impacts h3 { color: var(--text-muted); font: var(--fw-bold) var(--fs-3xs)/var(--lh-normal) var(--font-mono); letter-spacing: var(--ls-widest); }
+.impacts ul { margin: 0; padding-left: var(--space-5); font: var(--fw-regular) var(--fs-sm)/var(--lh-relaxed) var(--font-sans); overflow-wrap: anywhere; }
+.field { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.field label { font: var(--fw-semibold) var(--fs-2xs)/var(--lh-normal) var(--font-mono); letter-spacing: var(--ls-wide); color: var(--text-muted); }
+.field input, .field textarea { width: 100%; padding: var(--space-3); border: var(--border-w) solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); color: var(--text); font: var(--fw-regular) var(--fs-sm)/var(--lh-relaxed) var(--font-sans); }
+.field textarea { resize: vertical; }
+.field input:disabled, .field textarea:disabled { opacity: .6; cursor: not-allowed; }
+.hint { color: var(--text-muted); font: var(--fw-regular) var(--fs-xs)/var(--lh-normal) var(--font-sans); overflow-wrap: anywhere; }
+.check { display: flex; align-items: center; gap: var(--space-3); min-height: var(--tap-min); cursor: pointer; font: var(--fw-medium) var(--fs-sm)/var(--lh-normal) var(--font-sans); }
+.check input { flex: none; width: var(--space-5); height: var(--space-5); margin: 0; accent-color: var(--accent); }
+.check:has(input:disabled) { opacity: .6; cursor: not-allowed; }
+
+/* Organizer v2 Confirmation Sheet (494 / D38 / D11 / D30 / D75) */
+.sheetHost > div {
+  padding: var(--space-6) !important;
+  background: var(--overlay) !important;
+  backdrop-filter: none !important;
+}
+
+.sheetDialog {
+  max-height: calc(100dvh - var(--space-12));
+  display: flex;
+  flex-direction: column;
+  overscroll-behavior: contain;
+  text-align: left;
+}
+
+.sheetDialog > div:first-child {
+  gap: var(--space-3);
+}
+
+.sheetDialog > div:first-child h3 {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.5 !important;
+}
+
+.sheetDialog > div:nth-child(2) {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sheetHost .sheetDialog :focus-visible {
+  outline: var(--border-w-thick) solid var(--confirm-sheet-focus, var(--accent));
+  outline-offset: var(--border-w-thick);
+}
+
+.sheetInlineDialog {
+  width: calc(var(--space-32) * 3 + var(--space-12) + var(--space-2));
+  max-width: 100%;
+  background: var(--bg-elevated);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-surface-lg);
+  overflow: hidden;
+  text-align: left;
+}
+
+.sheetInlineHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 18px var(--space-5);
+  border-bottom: var(--border-w) solid var(--border);
+}
+
+.sheetInlineTitle {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font: var(--fw-semibold) var(--fs-lg)/1.5 var(--font-sans);
+  color: var(--text);
+}
+
+.sheetInlineClose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: var(--space-1);
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-subtle);
+  cursor: pointer;
+}
+
+.sheetInlineClose:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.sheetInlineBody {
+  padding: var(--space-5);
+  color: var(--text);
+  font: var(--text-body);
+}
+
+.sheetInlineFooter {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 14px var(--space-5);
+  border-top: var(--border-w) solid var(--border);
+  background: var(--surface);
+}
+
+.sheetBody {
+  --surface-inset: var(--surface-well);
+  display: grid;
+  gap: var(--space-4);
+}
+
+.sheetBodyText {
+  margin: 0;
+  color: var(--text);
+  font: var(--fw-regular) var(--fs-sm)/var(--lh-relaxed) var(--font-sans);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.sheetImpacts {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface-inset);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.sheetImpacts h4 {
+  margin: 0;
+  color: var(--text-muted);
+  font: var(--fw-bold) var(--fs-3xs)/1.5 var(--font-mono);
+  letter-spacing: var(--ls-widest);
+}
+
+.sheetImpacts ul {
+  margin: 0;
+  padding-left: var(--space-5);
+  color: var(--text);
+  font: var(--fw-regular) var(--fs-sm)/var(--lh-relaxed) var(--font-sans);
+  overflow-wrap: anywhere;
+}
+
+.sheetField {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.sheetField label {
+  font: var(--fw-bold) var(--fs-2xs)/1.5 var(--font-mono);
+  letter-spacing: var(--ls-wide);
+  color: var(--text-muted);
+}
+
+.sheetField textarea {
+  width: 100%;
+  padding: var(--space-3);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-inset);
+  color: var(--text);
+  font: var(--fw-regular) var(--fs-sm)/var(--lh-relaxed) var(--font-sans);
+  resize: vertical;
+}
+
+.sheetField textarea:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.sheetField textarea:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.sheetHint {
+  color: var(--text-muted);
+  font: var(--fw-regular) var(--fs-xs)/normal var(--font-sans);
+  overflow-wrap: anywhere;
+}
+
+.sheetCheck {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-min);
+  cursor: pointer;
+  color: var(--text);
+  font: var(--fw-medium) var(--fs-sm)/1.5 var(--font-sans);
+  user-select: none;
+}
+
+.sheetCheckBox {
+  position: relative;
+  flex: none;
+  width: var(--space-5);
+  height: var(--space-5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-xs);
+  border: var(--border-w-thick) solid var(--border-strong);
+  background: var(--surface-inset);
+  transition: background-color var(--dur-fade-fast) var(--ease-standard), border-color var(--dur-fade-fast) var(--ease-standard);
+}
+
+.sheetCheckBox[data-checked="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.sheetCheckBox:has(input:focus-visible) {
+  outline: var(--border-w-thick) solid var(--accent);
+  outline-offset: var(--border-w-thick);
+}
+
+.sheetCheckBox input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.sheetCheck:has(input:disabled) {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.sheetError:focus-visible {
+  outline: none !important;
+}
+
+@media print {
+  .sheetHost {
+    display: none !important;
+  }
+}

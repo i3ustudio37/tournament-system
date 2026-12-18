@@ -1,0 +1,45 @@
+.meta { color: var(--text-muted); font: var(--fw-regular) var(--fs-xs)/var(--lh-normal) var(--font-sans); }
+.winner { font-weight: var(--fw-bold); color: var(--text); }
+.badges { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); }
+
+.scoreCard { overflow: hidden; border-radius: var(--radius-lg) !important; }
+.scoreForm { display: grid; }
+.nextCard { border-color: var(--border-strong) !important; }
+.panelScoreCard { box-shadow: none !important; }
+.cardHeader { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); padding: var(--space-4) var(--space-5); border-bottom: var(--border-w) solid var(--border); }
+.cardHeading { min-width: 0; display: grid; gap: var(--space-2); }
+.itemLabel { font: var(--fw-bold) var(--fs-2xl)/var(--lh-snug) var(--font-display); overflow-wrap: anywhere; }
+.scoreMeta { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; }
+.scoreTime { display: flex; align-items: baseline; gap: var(--space-1); color: var(--text-muted); font: var(--fw-regular) var(--fs-xs)/var(--lh-normal) var(--font-mono); font-variant-numeric: tabular-nums; }
+.estimateLabel { font: var(--fw-medium) var(--fs-3xs)/var(--lh-normal) var(--font-sans); }
+.scoreEditor { padding: var(--space-4) var(--space-5); }
+.scoreEditor input { font-family: var(--font-display) !important; font-variant-numeric: tabular-nums; }
+.scoreEditor button { border-color: var(--border-strong) !important; }
+.numericMeta { margin: 0; }
+.cardNotice { padding: 0 var(--space-5) var(--space-4); }
+.submitActions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); padding: var(--space-4) var(--space-5); background: var(--bg-elevated); border-top: var(--border-w) solid var(--border); }
+.submitActions button[name='finish'] { margin-inline-start: var(--space-3); }
+.saveStatus { flex: 1 1 auto; margin: 0; color: var(--text-muted); font: var(--fw-regular) var(--fs-xs)/var(--lh-normal) var(--font-sans); }
+.correctionNote { flex-basis: 100%; margin: 0; color: var(--text-muted); font: var(--fw-regular) var(--fs-3xs)/var(--lh-normal) var(--font-sans); }
+.finalScores { display: grid; gap: var(--space-3); padding: var(--space-4) var(--space-5); }
+.finalScores > div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); }
+.finalScores > div > span { min-width: 0; overflow-wrap: anywhere; }
+.finalScores strong { flex: none; font: var(--fw-bold) var(--fs-2xl)/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.winnerLabel { display: inline-flex; align-items: center; gap: var(--space-1); margin-inline-start: var(--space-2); font-size: var(--fs-3xs); }
+
+@media (max-width: 640px) {
+  .cardHeader, .scoreEditor, .submitActions, .finalScores { padding-inline: var(--space-3); }
+  .saveStatus { flex-basis: 100%; }
+}
+
+.finalScores[data-draw] { position: relative; }
+.finalScores[data-draw] strong, .finalDrawMark { padding: 2px 4px; border-radius: 3px; background: var(--n-300); color: var(--on-accent); }
+.finalDrawMark { position: absolute; right: var(--space-5); top: 50%; transform: translateY(-50%); font-size: var(--fs-xs); font-weight: var(--fw-bold); }
+
+.cancelStart{padding:var(--space-6);display:grid;gap:var(--space-4)}
+.cancelStart h3,.cancelStart p{margin:0}
+.cancelStart label{display:flex;align-items:center;gap:var(--space-2)}
+.cancelStart>div{display:flex;justify-content:flex-end;gap:var(--space-3)}
+.submitActions[hidden]{display:none}
+
+.cancelStart input[type="checkbox"] { accent-color: var(--accent); width: var(--space-5); height: var(--space-5); }

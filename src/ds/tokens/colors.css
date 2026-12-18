@@ -1,0 +1,145 @@
+/* ============================================================
+   5071 — COLOR TOKENS
+   Brand: neutral near-black ink, crimson, white.
+   Product theme is light; dark aliases remain neutral for completeness.
+   ============================================================ */
+
+:root {
+  /* ---- Brand primitives (from brand guide) ---- */
+  --brand-ink:     #1A1A19; /* C0 M0 Y0 K100 print black — neutral */
+  --brand-crimson: #DC1045; /* C7 M98 Y61 K0 */
+  --brand-white:   #FFFFFF;
+
+  /* ---- Neutral ramp (neutral charcoal toward brand ink) ---- */
+  --n-0:   #FFFFFF;
+  --n-50:  #F6F6F5;
+  --n-100: #EDEDEC;
+  --n-200: #DCDCDA;
+  --n-300: #C0C0BE;
+  --n-400: #9C9C99;
+  --n-500: #767674;
+  --n-600: #575755;
+  --n-700: #3D3D3B;
+  --n-800: #2A2A28;
+  --n-900: #1A1A19; /* == brand ink */
+  --n-950: #0E0E0D; /* deepest surface */
+
+  /* ---- Crimson ramp ---- */
+  --crimson-50:  #FDE8ED;
+  --crimson-100: #FBC6D3;
+  --crimson-200: #F79BB3;
+  --crimson-300: #F26088;
+  --crimson-400: #E8467A;
+  --crimson-500: #DC1045; /* brand */
+  --crimson-600: #C10D3C;
+  --crimson-700: #9E0A31;
+  --crimson-800: #7A0826;
+
+  /* ---- Support hues (muted, no neon) ---- */
+  --green-500:  #1E9E63;
+  --green-600:  #167A4C;
+  --amber-500:  #E8A33D;
+  --amber-600:  #C9862A;
+  --amber-700:  #8A5A17; /* warning text on light — amber-600 is 2.8:1 there */
+  --steel-500:  #3E7CB1; /* info / data secondary */
+  --steel-600:  #2F6293;
+
+  /* ============================================================
+     SEMANTIC ALIASES — DARK (default)
+     ============================================================ */
+  --bg:            var(--n-950);
+  --bg-elevated:   var(--n-900);
+  --surface:       #1F1F1E;
+  --surface-2:     #272726;
+  --surface-3:     #333331;
+  --surface-inset: #141413;
+
+  --border:        rgba(255,255,255,0.10);
+  --border-strong: rgba(255,255,255,0.18);
+  --border-accent: var(--crimson-500);
+
+  --text:          #F6F6F5;
+  --text-muted:    #ABABA8;
+  --text-subtle:   #82827F;
+  --text-inverse:  #1A1A19;
+
+  --accent:        var(--crimson-500);
+  --accent-hover:  var(--crimson-400);
+  --accent-press:  var(--crimson-600);
+  --accent-soft:   rgba(220,16,69,0.14);
+  --on-accent:     #FFFFFF;
+  --loader-accent: var(--crimson-400);
+
+  --success:       var(--green-500);
+  --warning:       var(--amber-500);
+  --danger:        var(--crimson-500);
+  --info:          var(--steel-500);
+  --champion-gold: #D39E23;
+
+  --focus-ring:    rgba(220,16,69,0.45);
+  --overlay:       rgba(8,8,7,0.66);
+
+  /* on-surface data grid line for charts */
+  --grid-line:     rgba(255,255,255,0.07);
+}
+
+/* ============================================================
+   SEMANTIC ALIASES — LIGHT
+   ============================================================ */
+[data-theme="light"] {
+  --bg:            var(--n-50);
+  --bg-elevated:   var(--n-0);
+  --surface:       #FFFFFF;
+  --surface-2:     #F6F6F5;
+  --surface-3:     #EDEDEC;
+  --surface-inset: #F0F0EE;
+
+  --border:        rgba(26,26,25,0.12);
+  --border-strong: rgba(26,26,25,0.22);
+  --border-accent: var(--crimson-500);
+
+  --text:          #1A1A19;
+  --text-muted:    #575755;
+  --text-subtle:   #6E6E6C; /* 4.7:1 on surface-2; the design value was 2.6:1 */
+  --text-inverse:  #FFFFFF;
+
+  --accent:        var(--crimson-500);
+  --accent-hover:  var(--crimson-600);
+  --accent-press:  var(--crimson-700);
+  --accent-soft:   rgba(220,16,69,0.10);
+  --on-accent:     #FFFFFF;
+  --loader-accent: var(--accent);
+
+  --success:       var(--green-600);
+  --warning:       var(--amber-700); /* 5.5:1 on surface-2; amber-600 was 2.8:1 */
+  --danger:        var(--crimson-600);
+  --info:          var(--steel-600);
+  --champion-gold: #D39E23;
+
+  --focus-ring:    rgba(220,16,69,0.35);
+  --overlay:       rgba(26,26,25,0.42);
+  --grid-line:     rgba(26,26,25,0.08);
+}
+
+:root {
+  --capsule-scrim: rgba(0,0,0,.35);
+  --follow-dot: var(--info);
+}
+
+:root{
+ --slate-50:#EDF6FF;--slate-100:#E0E8F7;--slate-200:#C3D2EA;--slate-300:#A7B8D5;--slate-400:#8B9FC1;--slate-500:#7389AE;--slate-600:#586A87;--slate-700:#45536A;--slate-800:#333D4F;--slate-900:#222936;
+ --secondary:var(--slate-100);--on-secondary:var(--slate-700);
+}
+
+:root {
+  --secondary-strong: var(--slate-700);
+  --secondary-soft: var(--slate-100);
+}
+
+:root {
+  --surface-well: #141413;
+}
+
+[data-theme="light"] {
+  --surface-well: #F0F0EE;
+}

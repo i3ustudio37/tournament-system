@@ -1,0 +1,1123 @@
+{
+  "ranking": [
+    {
+      "label": "RR points diff-v1",
+      "rule": "diff-v1",
+      "teams": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "matches": [
+        {
+          "teamAId": "a",
+          "teamBId": "b",
+          "scoreA": 2,
+          "scoreB": 2
+        },
+        {
+          "teamAId": "a",
+          "teamBId": "c",
+          "scoreA": 2,
+          "scoreB": 2
+        },
+        {
+          "teamAId": "a",
+          "teamBId": "d",
+          "scoreA": 2,
+          "scoreB": 2
+        },
+        {
+          "teamAId": "b",
+          "teamBId": "c",
+          "scoreA": 0,
+          "scoreB": 13
+        },
+        {
+          "teamAId": "b",
+          "teamBId": "d",
+          "scoreA": 0,
+          "scoreB": 13
+        },
+        {
+          "teamAId": "c",
+          "teamBId": "d",
+          "scoreA": 13,
+          "scoreB": 0
+        }
+      ],
+      "expected": [
+        {
+          "teamId": "c",
+          "rank": 1,
+          "won": 2,
+          "drawn": 1,
+          "points": 7
+        },
+        {
+          "teamId": "d",
+          "rank": 2,
+          "won": 1,
+          "drawn": 1,
+          "points": 4
+        },
+        {
+          "teamId": "a",
+          "rank": 3,
+          "won": 0,
+          "drawn": 3,
+          "points": 3
+        },
+        {
+          "teamId": "b",
+          "rank": 4,
+          "won": 0,
+          "drawn": 1,
+          "points": 1
+        }
+      ]
+    },
+    {
+      "label": "RR points h2h-diff-v1",
+      "rule": "h2h-diff-v1",
+      "teams": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "matches": [
+        {
+          "teamAId": "a",
+          "teamBId": "b",
+          "scoreA": 2,
+          "scoreB": 2
+        },
+        {
+          "teamAId": "a",
+          "teamBId": "c",
+          "scoreA": 2,
+          "scoreB": 2
+        },
+        {
+          "teamAId": "a",
+          "teamBId": "d",
+          "scoreA": 2,
+          "scoreB": 2
+        },
+        {
+          "teamAId": "b",
+          "teamBId": "c",
+          "scoreA": 0,
+          "scoreB": 13
+        },
+        {
+          "teamAId": "b",
+          "teamBId": "d",
+          "scoreA": 0,
+          "scoreB": 13
+        },
+        {
+          "teamAId": "c",
+          "teamBId": "d",
+          "scoreA": 13,
+          "scoreB": 0
+        }
+      ],
+      "expected": [
+        {
+          "teamId": "c",
+          "rank": 1,
+          "won": 2,
+          "drawn": 1,
+          "points": 7
+        },
+        {
+          "teamId": "d",
+          "rank": 2,
+          "won": 1,
+          "drawn": 1,
+          "points": 4
+        },
+        {
+          "teamId": "a",
+          "rank": 3,
+          "won": 0,
+          "drawn": 3,
+          "points": 3
+        },
+        {
+          "teamId": "b",
+          "rank": 4,
+          "won": 0,
+          "drawn": 1,
+          "points": 1
+        }
+      ]
+    },
+    {
+      "label": "RR points h2h-ratio-v1",
+      "rule": "h2h-ratio-v1",
+      "teams": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "matches": [
+        {
+          "teamAId": "a",
+          "teamBId": "b",
+          "scoreA": 2,
+          "scoreB": 2
+        },
+        {
+          "teamAId": "a",
+          "teamBId": "c",
+          "scoreA": 2,
+          "scoreB": 2
+        },
+        {
+          "teamAId": "a",
+          "teamBId": "d",
+          "scoreA": 2,
+          "scoreB": 2
+        },
+        {
+          "teamAId": "b",
+          "teamBId": "c",
+          "scoreA": 0,
+          "scoreB": 13
+        },
+        {
+          "teamAId": "b",
+          "teamBId": "d",
+          "scoreA": 0,
+          "scoreB": 13
+        },
+        {
+          "teamAId": "c",
+          "teamBId": "d",
+          "scoreA": 13,
+          "scoreB": 0
+        }
+      ],
+      "expected": [
+        {
+          "teamId": "c",
+          "rank": 1,
+          "won": 2,
+          "drawn": 1,
+          "points": 7
+        },
+        {
+          "teamId": "d",
+          "rank": 2,
+          "won": 1,
+          "drawn": 1,
+          "points": 4
+        },
+        {
+          "teamId": "a",
+          "rank": 3,
+          "won": 0,
+          "drawn": 3,
+          "points": 3
+        },
+        {
+          "teamId": "b",
+          "rank": 4,
+          "won": 0,
+          "drawn": 1,
+          "points": 1
+        }
+      ]
+    },
+    {
+      "label": "ratio-v1 wins whole-table ratio",
+      "rule": "ratio-v1",
+      "allowDraws": false,
+      "teams": [
+        "a",
+        "b",
+        "c"
+      ],
+      "matches": [
+        {
+          "teamAId": "a",
+          "teamBId": "b",
+          "scoreA": 13,
+          "scoreB": 2
+        },
+        {
+          "teamAId": "b",
+          "teamBId": "c",
+          "scoreA": 10,
+          "scoreB": 3
+        },
+        {
+          "teamAId": "c",
+          "teamBId": "a",
+          "scoreA": 12,
+          "scoreB": 10
+        }
+      ],
+      "expected": [
+        {
+          "teamId": "a",
+          "rank": 1,
+          "won": 1
+        },
+        {
+          "teamId": "b",
+          "rank": 2,
+          "won": 1
+        },
+        {
+          "teamId": "c",
+          "rank": 2,
+          "won": 1
+        }
+      ]
+    },
+    {
+      "label": "ratio-v1 3-1-0 points",
+      "rule": "ratio-v1",
+      "allowDraws": true,
+      "teams": [
+        "a",
+        "b",
+        "c"
+      ],
+      "matches": [
+        {
+          "teamAId": "a",
+          "teamBId": "b",
+          "scoreA": 3,
+          "scoreB": 3
+        },
+        {
+          "teamAId": "a",
+          "teamBId": "c",
+          "scoreA": 13,
+          "scoreB": 1
+        },
+        {
+          "teamAId": "b",
+          "teamBId": "c",
+          "scoreA": 13,
+          "scoreB": 0
+        }
+      ],
+      "expected": [
+        {
+          "teamId": "b",
+          "rank": 1,
+          "won": 1,
+          "drawn": 1,
+          "points": 4
+        },
+        {
+          "teamId": "a",
+          "rank": 2,
+          "won": 1,
+          "drawn": 1,
+          "points": 4
+        },
+        {
+          "teamId": "c",
+          "rank": 3,
+          "won": 0,
+          "drawn": 0,
+          "points": 0
+        }
+      ]
+    },
+    {
+      "label": "ratio-v1 recorded whole-table playoff",
+      "rule": "ratio-v1",
+      "allowDraws": false,
+      "teams": [
+        "a",
+        "b",
+        "c"
+      ],
+      "matches": [
+        {
+          "teamAId": "a",
+          "teamBId": "b",
+          "scoreA": 13,
+          "scoreB": 7
+        },
+        {
+          "teamAId": "b",
+          "teamBId": "c",
+          "scoreA": 12,
+          "scoreB": 6
+        },
+        {
+          "teamAId": "c",
+          "teamBId": "a",
+          "scoreA": 12,
+          "scoreB": 6
+        }
+      ],
+      "resolutions": [
+        {
+          "teamIds": [
+            "c",
+            "a",
+            "b"
+          ],
+          "method": "playoff"
+        }
+      ],
+      "expected": [
+        {
+          "teamId": "c",
+          "rank": 1,
+          "won": 1
+        },
+        {
+          "teamId": "a",
+          "rank": 2,
+          "won": 1
+        },
+        {
+          "teamId": "b",
+          "rank": 3,
+          "won": 1
+        }
+      ]
+    }
+  ],
+  "rankBlock": [
+    {
+      "label": "drawn direct encounter",
+      "rule": "h2h-diff-v1",
+      "step": 0,
+      "ids": [
+        "a",
+        "b"
+      ],
+      "results": [
+        {
+          "a": "a",
+          "b": "b",
+          "sa": 2,
+          "sb": 2,
+          "winner": null,
+          "draw": true
+        }
+      ],
+      "expected": [
+        [
+          "a",
+          "b"
+        ]
+      ]
+    },
+    {
+      "label": "whole-table points precede wins",
+      "rule": "h2h-diff-v1",
+      "step": 0,
+      "ids": [
+        "a",
+        "b"
+      ],
+      "results": [
+        {
+          "a": "a",
+          "b": "c",
+          "sa": 1,
+          "sb": 1,
+          "winner": null,
+          "draw": true
+        },
+        {
+          "a": "a",
+          "b": "c",
+          "sa": 1,
+          "sb": 1,
+          "winner": null,
+          "draw": true
+        },
+        {
+          "a": "a",
+          "b": "c",
+          "sa": 1,
+          "sb": 1,
+          "winner": null,
+          "draw": true
+        },
+        {
+          "a": "a",
+          "b": "c",
+          "sa": 1,
+          "sb": 1,
+          "winner": null,
+          "draw": true
+        },
+        {
+          "a": "b",
+          "b": "d",
+          "sa": 13,
+          "sb": 0,
+          "winner": "b",
+          "draw": false
+        }
+      ],
+      "expected": [
+        [
+          "a"
+        ],
+        [
+          "b"
+        ]
+      ]
+    },
+    {
+      "label": "mini-table draw and win points",
+      "rule": "h2h-diff-v1",
+      "step": 1,
+      "ids": [
+        "a",
+        "b"
+      ],
+      "results": [
+        {
+          "a": "a",
+          "b": "b",
+          "sa": 1,
+          "sb": 1,
+          "winner": null,
+          "draw": true
+        },
+        {
+          "a": "a",
+          "b": "b",
+          "sa": 1,
+          "sb": 1,
+          "winner": null,
+          "draw": true
+        },
+        {
+          "a": "a",
+          "b": "b",
+          "sa": 1,
+          "sb": 1,
+          "winner": null,
+          "draw": true
+        },
+        {
+          "a": "a",
+          "b": "b",
+          "sa": 1,
+          "sb": 1,
+          "winner": null,
+          "draw": true
+        },
+        {
+          "a": "b",
+          "b": "a",
+          "sa": 13,
+          "sb": 0,
+          "winner": "b",
+          "draw": false
+        }
+      ],
+      "wholeRows": [
+        {
+          "teamId": "a",
+          "played": 6,
+          "won": 1,
+          "lost": 1,
+          "drawn": 4,
+          "points": 7,
+          "pointsFor": 17,
+          "pointsAgainst": 17,
+          "pointsDiff": 0
+        },
+        {
+          "teamId": "b",
+          "played": 6,
+          "won": 1,
+          "lost": 1,
+          "drawn": 4,
+          "points": 7,
+          "pointsFor": 17,
+          "pointsAgainst": 17,
+          "pointsDiff": 0
+        }
+      ],
+      "expected": [
+        [
+          "b"
+        ],
+        [
+          "a"
+        ]
+      ]
+    },
+    {
+      "label": "ratio-v1 equal ratios ignore head-to-head",
+      "rule": "ratio-v1",
+      "step": 0,
+      "allowDraws": false,
+      "ids": [
+        "a",
+        "b",
+        "c"
+      ],
+      "results": [
+        {
+          "a": "a",
+          "b": "b",
+          "sa": 13,
+          "sb": 7,
+          "winner": "a",
+          "draw": false
+        },
+        {
+          "a": "b",
+          "b": "c",
+          "sa": 12,
+          "sb": 6,
+          "winner": "b",
+          "draw": false
+        },
+        {
+          "a": "c",
+          "b": "a",
+          "sa": 12,
+          "sb": 6,
+          "winner": "c",
+          "draw": false
+        }
+      ],
+      "expected": [
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ]
+    },
+    {
+      "label": "ratio-v1 equal ratios recorded playoff",
+      "rule": "ratio-v1",
+      "step": 0,
+      "allowDraws": false,
+      "ids": [
+        "a",
+        "b",
+        "c"
+      ],
+      "results": [
+        {
+          "a": "a",
+          "b": "b",
+          "sa": 13,
+          "sb": 7,
+          "winner": "a",
+          "draw": false
+        },
+        {
+          "a": "b",
+          "b": "c",
+          "sa": 12,
+          "sb": 6,
+          "winner": "b",
+          "draw": false
+        },
+        {
+          "a": "c",
+          "b": "a",
+          "sa": 12,
+          "sb": 6,
+          "winner": "c",
+          "draw": false
+        }
+      ],
+      "expected": [
+        [
+          "c"
+        ],
+        [
+          "a"
+        ],
+        [
+          "b"
+        ]
+      ],
+      "resolutions": [
+        {
+          "teamIds": [
+            "c",
+            "a",
+            "b"
+          ],
+          "method": "playoff"
+        }
+      ]
+    },
+    {
+      "label": "ratio-v1 partial split skips mini-table",
+      "rule": "ratio-v1",
+      "step": 0,
+      "allowDraws": false,
+      "ids": [
+        "a",
+        "b",
+        "c"
+      ],
+      "results": [
+        {
+          "a": "a",
+          "b": "b",
+          "sa": 13,
+          "sb": 2,
+          "winner": "a",
+          "draw": false
+        },
+        {
+          "a": "b",
+          "b": "c",
+          "sa": 10,
+          "sb": 3,
+          "winner": "b",
+          "draw": false
+        },
+        {
+          "a": "c",
+          "b": "a",
+          "sa": 12,
+          "sb": 10,
+          "winner": "c",
+          "draw": false
+        }
+      ],
+      "expected": [
+        [
+          "a"
+        ],
+        [
+          "b",
+          "c"
+        ]
+      ]
+    },
+    {
+      "label": "ratio-v1 partial split recorded lot",
+      "rule": "ratio-v1",
+      "step": 0,
+      "allowDraws": false,
+      "ids": [
+        "a",
+        "b",
+        "c"
+      ],
+      "results": [
+        {
+          "a": "a",
+          "b": "b",
+          "sa": 13,
+          "sb": 2,
+          "winner": "a",
+          "draw": false
+        },
+        {
+          "a": "b",
+          "b": "c",
+          "sa": 10,
+          "sb": 3,
+          "winner": "b",
+          "draw": false
+        },
+        {
+          "a": "c",
+          "b": "a",
+          "sa": 12,
+          "sb": 10,
+          "winner": "c",
+          "draw": false
+        }
+      ],
+      "expected": [
+        [
+          "a"
+        ],
+        [
+          "c"
+        ],
+        [
+          "b"
+        ]
+      ],
+      "resolutions": [
+        {
+          "teamIds": [
+            "c",
+            "b"
+          ],
+          "method": "lot"
+        }
+      ]
+    },
+    {
+      "label": "ratio-v1 zero conceded ratios remain tied",
+      "rule": "ratio-v1",
+      "step": 0,
+      "allowDraws": false,
+      "ids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "results": [
+        {
+          "a": "a",
+          "b": "b",
+          "sa": 13,
+          "sb": 0,
+          "winner": "a",
+          "draw": false
+        },
+        {
+          "a": "c",
+          "b": "d",
+          "sa": 12,
+          "sb": 0,
+          "winner": "c",
+          "draw": false
+        }
+      ],
+      "expected": [
+        [
+          "a",
+          "c"
+        ],
+        [
+          "b",
+          "d"
+        ]
+      ]
+    },
+    {
+      "label": "ratio-v1 points precede wins",
+      "rule": "ratio-v1",
+      "step": 0,
+      "allowDraws": true,
+      "ids": [
+        "a",
+        "b"
+      ],
+      "results": [
+        {
+          "a": "a",
+          "b": "c",
+          "sa": 1,
+          "sb": 1,
+          "winner": null,
+          "draw": true
+        },
+        {
+          "a": "a",
+          "b": "c",
+          "sa": 1,
+          "sb": 1,
+          "winner": null,
+          "draw": true
+        },
+        {
+          "a": "a",
+          "b": "c",
+          "sa": 1,
+          "sb": 1,
+          "winner": null,
+          "draw": true
+        },
+        {
+          "a": "a",
+          "b": "c",
+          "sa": 1,
+          "sb": 1,
+          "winner": null,
+          "draw": true
+        },
+        {
+          "a": "b",
+          "b": "d",
+          "sa": 13,
+          "sb": 0,
+          "winner": "b",
+          "draw": false
+        }
+      ],
+      "expected": [
+        [
+          "a"
+        ],
+        [
+          "b"
+        ]
+      ]
+    },
+    {
+      "label": "ratio-v1 wins without draw points",
+      "rule": "ratio-v1",
+      "step": 0,
+      "allowDraws": false,
+      "ids": [
+        "a",
+        "b"
+      ],
+      "results": [
+        {
+          "a": "a",
+          "b": "c",
+          "sa": 1,
+          "sb": 1,
+          "winner": null,
+          "draw": true
+        },
+        {
+          "a": "a",
+          "b": "c",
+          "sa": 1,
+          "sb": 1,
+          "winner": null,
+          "draw": true
+        },
+        {
+          "a": "a",
+          "b": "c",
+          "sa": 1,
+          "sb": 1,
+          "winner": null,
+          "draw": true
+        },
+        {
+          "a": "a",
+          "b": "c",
+          "sa": 1,
+          "sb": 1,
+          "winner": null,
+          "draw": true
+        },
+        {
+          "a": "b",
+          "b": "d",
+          "sa": 13,
+          "sb": 0,
+          "winner": "b",
+          "draw": false
+        }
+      ],
+      "expected": [
+        [
+          "b"
+        ],
+        [
+          "a"
+        ]
+      ]
+    }
+  ],
+  "crossGroup": [
+    {
+      "label": "average points precede wins",
+      "rule": "diff-v1",
+      "rows": [
+        {
+          "team_id": "a",
+          "group": 1,
+          "rank": 1,
+          "won": 0,
+          "played": 4,
+          "points": 4,
+          "pf": 1,
+          "pa": 99
+        },
+        {
+          "team_id": "b",
+          "group": 2,
+          "rank": 1,
+          "won": 1,
+          "played": 4,
+          "points": 3,
+          "pf": 99,
+          "pa": 1
+        }
+      ],
+      "expected": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "label": "average rather than total points",
+      "rule": "diff-v1",
+      "rows": [
+        {
+          "team_id": "a",
+          "group": 1,
+          "rank": 1,
+          "won": 0,
+          "played": 4,
+          "points": 4,
+          "pf": 1,
+          "pa": 99
+        },
+        {
+          "team_id": "b",
+          "group": 2,
+          "rank": 1,
+          "won": 1,
+          "played": 2,
+          "points": 3,
+          "pf": 99,
+          "pa": 1
+        }
+      ],
+      "expected": [
+        "b",
+        "a"
+      ]
+    },
+    {
+      "label": "equal average retains win rate",
+      "rule": "diff-v1",
+      "rows": [
+        {
+          "team_id": "a",
+          "group": 1,
+          "rank": 1,
+          "won": 0,
+          "played": 4,
+          "points": 4,
+          "pf": 1,
+          "pa": 99
+        },
+        {
+          "team_id": "b",
+          "group": 2,
+          "rank": 1,
+          "won": 1,
+          "played": 3,
+          "points": 3,
+          "pf": 99,
+          "pa": 1
+        }
+      ],
+      "expected": [
+        "b",
+        "a"
+      ]
+    },
+    {
+      "label": "ratio-v1 ratio before difference False",
+      "rule": "ratio-v1",
+      "allowDraws": false,
+      "rows": [
+        {
+          "team_id": "a",
+          "group": 1,
+          "rank": 1,
+          "won": 1,
+          "played": 2,
+          "points": 3,
+          "pf": 100,
+          "pa": 60
+        },
+        {
+          "team_id": "b",
+          "group": 2,
+          "rank": 1,
+          "won": 1,
+          "played": 2,
+          "points": 3,
+          "pf": 13,
+          "pa": 1
+        }
+      ],
+      "expected": [
+        "b",
+        "a"
+      ]
+    },
+    {
+      "label": "ratio-v1 ratio before difference True",
+      "rule": "ratio-v1",
+      "allowDraws": true,
+      "rows": [
+        {
+          "team_id": "a",
+          "group": 1,
+          "rank": 1,
+          "won": 1,
+          "played": 2,
+          "points": 3,
+          "pf": 100,
+          "pa": 60
+        },
+        {
+          "team_id": "b",
+          "group": 2,
+          "rank": 1,
+          "won": 1,
+          "played": 2,
+          "points": 3,
+          "pf": 13,
+          "pa": 1
+        }
+      ],
+      "expected": [
+        "b",
+        "a"
+      ]
+    },
+    {
+      "label": "ratio-v1 recorded cross-group lot",
+      "rule": "ratio-v1",
+      "allowDraws": false,
+      "rows": [
+        {
+          "team_id": "a",
+          "group": 1,
+          "rank": 1,
+          "won": 1,
+          "played": 2,
+          "points": 3,
+          "pf": 13,
+          "pa": 13
+        },
+        {
+          "team_id": "b",
+          "group": 2,
+          "rank": 1,
+          "won": 1,
+          "played": 2,
+          "points": 3,
+          "pf": 13,
+          "pa": 13
+        }
+      ],
+      "resolutions": [
+        {
+          "teamIds": [
+            "b",
+            "a"
+          ],
+          "method": "lot"
+        }
+      ],
+      "expected": [
+        "b",
+        "a"
+      ]
+    }
+  ]
+}

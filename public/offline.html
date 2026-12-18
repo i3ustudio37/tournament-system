@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>離線賽況</title>
+    <style>
+      :root { color-scheme: light dark; --bg: #f6f6f5; --surface: #fff; --text: #1a1a19; --muted: #575755; --border: #dcdcda; --accent: #c10d3c; --follow: #e0eaf3; }
+      @media (prefers-color-scheme: dark) { :root { --bg: #0e0e0d; --surface: #1f1f1e; --text: #f6f6f5; --muted: #ababa8; --border: #3d3d3b; --accent: #f26088; --follow: #243747; } }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.6 system-ui, sans-serif; overflow-wrap: anywhere; }
+      #offline-status { position: sticky; top: 0; z-index: 1; padding: .75rem 1rem; background: var(--surface); border-bottom: 2px solid var(--accent); font-weight: 600; }
+      main, footer { max-width: 64rem; margin: auto; padding: 1rem; }
+      h1 { font-size: 1.6rem; } h2 { font-size: 1.2rem; } h3 { font-size: 1rem; }
+      h1, h2, h3 { line-height: 1.4; } p { margin: .5rem 0; }
+      section, article { padding: 1rem; margin: 1rem 0; border: 1px solid var(--border); border-radius: .5rem; background: var(--surface); }
+      article { margin: .75rem 0; }
+      a { color: var(--accent); text-underline-offset: .2em; }
+      button, nav a { display: inline-block; min-height: 44px; padding: .65rem .85rem; border: 1px solid var(--border); border-radius: .4rem; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+      nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem; }
+      nav a { text-align: center; padding-inline: .25rem; text-decoration: none; }
+      nav a[aria-current="page"] { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+      .muted { color: var(--muted); font-size: .9rem; }
+      .followed { background: var(--follow); border-radius: .25rem; padding: .1rem .25rem; }
+      .table-scroll { overflow-x: auto; }
+      table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+      th, td { padding: .5rem; border-bottom: 1px solid var(--border); text-align: left; }
+      th { white-space: nowrap; } td:nth-child(2) { min-width: 6rem; }
+      footer { border-top: 1px solid var(--border); }
+    .draw-score { display:flex; gap:3px; }
+.draw-score > span { background:#c0c0be; color:#fff; padding:2px 4px; border-radius:3px; font-weight:700; }
+</style>
+    <script src="/offline.js" defer></script>
+  </head>
+  <body>
+    <header id="offline-status" role="status" aria-live="polite">離線，讀取本機資料中</header>
+    <main id="offline-content" aria-label="離線賽況"></main>
+    <noscript>請開啟 JavaScript 以讀取本機離線賽況。</noscript>
+    <footer><button id="offline-clear" type="button">清除離線資料</button></footer>
+  </body>
+</html>

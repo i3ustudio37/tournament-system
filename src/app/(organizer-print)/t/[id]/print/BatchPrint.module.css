@@ -1,0 +1,10 @@
+@media print {
+  @page organizer-batch-portrait { size: 210mm 297mm; margin: 0; }
+  @page organizer-batch-landscape { size: 297mm 210mm; margin: 0; }
+
+  .batch :global([data-print-orientation='portrait']) { page: organizer-batch-portrait; }
+  .batch :global([data-print-orientation='landscape']) { page: organizer-batch-landscape; }
+
+  .division + .division,
+  .stage + .stage { break-before: page; }
+}

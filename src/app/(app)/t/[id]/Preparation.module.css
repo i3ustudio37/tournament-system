@@ -1,0 +1,30 @@
+/* 1c 主辦頁首：與原型同一張白卡，流程列接在下方（見 OrganizerFlowShell）。 */
+.header { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); align-items: center; padding: var(--space-4) var(--space-6) 0; }
+.logo { flex: none; height: 20px; width: auto; }
+.identity { display: grid; gap: 2px; min-width: 0; }
+.name { font: var(--fw-bold) var(--fs-xl) / 1.1 var(--font-display); margin: 0; overflow-wrap: anywhere; }
+.meta { margin: 0; font: var(--fw-medium) var(--fs-3xs) / var(--lh-normal) var(--font-mono); color: var(--text-muted); }
+.status { flex: none; padding: 3px var(--space-2); border: var(--border-w) solid var(--border-strong); border-radius: var(--radius-pill); font: var(--fw-medium) var(--fs-3xs) / 1.4 var(--font-mono); color: var(--text-muted); white-space: nowrap; }
+.account { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); margin-left: auto; font-size: var(--fs-xs); color: var(--text); }
+.account form { display: contents; }
+.accountName { display: inline-flex; align-items: center; gap: var(--space-2); white-space: nowrap; }
+.avatar { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--surface-3); font-size: var(--fs-2xs); font-weight: var(--fw-bold); }
+.textLink { display: inline-flex; align-items: center; min-height: var(--tap-min); padding: 0; border: 0; background: transparent; color: var(--text-muted); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.textLink:hover { color: var(--text); }
+.textLink:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.next { color: var(--text); }
+.page { padding: var(--space-6) var(--gutter); max-width: calc(var(--space-32) * 10); min-width: 0; gap: var(--space-5); }
+.pageHeader { font-size: var(--fs-sm); }
+.next { display: flex; gap: var(--space-2); min-height: var(--control-md); align-items: center; justify-content: center; justify-self: end; border: var(--border-w) solid var(--border); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
+.panel { display: grid; gap: var(--space-4); padding: var(--space-5); border: var(--border-w) solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+.panel h2 { font: var(--text-h3); }
+.panel p { font-size: var(--fs-sm); color: var(--text-muted); }
+.checklist { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.compact { max-height: 45dvh; overflow-y: auto; padding-right: var(--space-1); }
+.check { display: grid; gap: var(--space-2); padding-bottom: var(--space-3); border-bottom: var(--border-w) solid var(--border); font-size: var(--fs-sm); }
+.check a { color: var(--text); display: inline-flex; align-items: center; min-height: var(--tap-min); text-decoration: underline; text-underline-offset: var(--space-1); }
+.check small { color: var(--text-muted); }
+.form { display: grid; gap: var(--space-3); }
+.form button { min-height: var(--control-lg); }
+:global(body:has([role='dialog'])) .generate { background: var(--surface-2) !important; color: var(--text) !important; box-shadow: none !important; border-color: var(--border) !important; }
+@media print { .header, .next, .panel { display: none; } }

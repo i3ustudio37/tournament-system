@@ -1,0 +1,516 @@
+{
+  "contractVersion": 1,
+  "readAt": "2026-08-01T03:00:00.000Z",
+  "timeZone": "Asia/Taipei",
+  "tournament": {
+    "code": "2026-open-k3m9px",
+    "id": "7a1f0c1e-0000-4000-8000-000000000001",
+    "name": "2026 夏季公開賽",
+    "venue": "河濱滾球場",
+    "units": {
+      "supervisor": [
+        "雲月運動推廣處"
+      ],
+      "sponsor": [
+        "E 公司"
+      ]
+    }
+  },
+  "schedule": {
+    "days": [
+      {
+        "id": "day-1",
+        "date": "2026-08-01",
+        "dayOrder": 1,
+        "startMinute": 540,
+        "endMinute": 1080,
+        "breaks": [
+          {
+            "startMinute": 720,
+            "durationMinutes": 60,
+            "label": "午休"
+          }
+        ]
+      }
+    ],
+    "courts": [
+      {
+        "id": "court-1",
+        "courtNo": 1,
+        "name": "中央球場"
+      },
+      {
+        "id": "court-2",
+        "courtNo": 2,
+        "name": null
+      }
+    ],
+    "divisions": [
+      {
+        "id": "div-1",
+        "divisionOrder": 1,
+        "name": "公開組",
+        "courtNos": [
+          1,
+          2
+        ],
+        "dayIndexes": [
+          0
+        ],
+        "dayWindows": [
+          {
+            "eventDayId": "day-1",
+            "startMinute": null,
+            "endMinute": null
+          }
+        ]
+      }
+    ]
+  },
+  "teams": [
+    {
+      "id": "team-1",
+      "divisionId": "div-1",
+      "name": "甲隊",
+      "org": "雲杏市滾球協會",
+      "seed": 1,
+      "teamNo": 1,
+      "staff": {
+        "leader": "風杏君",
+        "manager": null,
+        "coach": "風雲君",
+        "members": [
+          "張一",
+          "林三"
+        ]
+      }
+    },
+    {
+      "id": "team-2",
+      "divisionId": "div-1",
+      "name": "乙隊",
+      "org": null,
+      "seed": 2,
+      "teamNo": 2,
+      "staff": {
+        "leader": null,
+        "manager": null,
+        "coach": null,
+        "members": []
+      }
+    },
+    {
+      "id": "team-3",
+      "divisionId": "div-1",
+      "name": "丙隊",
+      "org": null,
+      "seed": null,
+      "teamNo": 3,
+      "staff": {
+        "leader": null,
+        "manager": null,
+        "coach": null,
+        "members": [
+          "陳三"
+        ]
+      }
+    },
+    {
+      "id": "team-4",
+      "divisionId": "div-1",
+      "name": "丁隊",
+      "org": null,
+      "seed": null,
+      "teamNo": 4,
+      "staff": {
+        "leader": null,
+        "manager": null,
+        "coach": null,
+        "members": []
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "stage-rr",
+      "divisionId": "div-1",
+      "stageOrder": 1,
+      "name": "預賽",
+      "format": "round_robin",
+      "formatLabel": "分組循環",
+      "status": "active",
+      "progress": "in_progress"
+    },
+    {
+      "id": "stage-ko",
+      "divisionId": "div-1",
+      "stageOrder": 2,
+      "name": "決賽",
+      "format": "single_elim",
+      "formatLabel": "單敗淘汰",
+      "status": "draft",
+      "progress": "not_started"
+    }
+  ],
+  "matches": [
+    {
+      "id": "m-rr:g1:r1:m1",
+      "stageId": "stage-rr",
+      "matchKey": "rr:g1:r1:m1",
+      "label": "A 組 · 第 1 輪 第 1 場",
+      "roundNo": 1,
+      "groupNo": null,
+      "matchNo": 1,
+      "courtNo": 2,
+      "teamAId": "team-1",
+      "teamBId": "team-4",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": 13,
+      "scoreB": 5,
+      "scheduledAt": "2026-08-01T01:00:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": "2026-08-01T01:00:00.000Z",
+      "conditional": false,
+      "status": "done",
+      "bye": false,
+      "reserved": false,
+      "voided": false
+    },
+    {
+      "id": "m-rr:g1:r1:m2",
+      "stageId": "stage-rr",
+      "matchKey": "rr:g1:r1:m2",
+      "label": "A 組 · 第 1 輪 第 2 場",
+      "roundNo": 1,
+      "groupNo": null,
+      "matchNo": 2,
+      "courtNo": 1,
+      "teamAId": "team-2",
+      "teamBId": "team-3",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": 13,
+      "scoreB": 11,
+      "scheduledAt": "2026-08-01T01:00:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": "2026-08-01T01:00:00.000Z",
+      "conditional": false,
+      "status": "done",
+      "bye": false,
+      "reserved": false,
+      "voided": false
+    },
+    {
+      "id": "m-rr:g1:r2:m1",
+      "stageId": "stage-rr",
+      "matchKey": "rr:g1:r2:m1",
+      "label": "A 組 · 第 2 輪 第 1 場",
+      "roundNo": 2,
+      "groupNo": null,
+      "matchNo": 3,
+      "courtNo": 2,
+      "teamAId": "team-1",
+      "teamBId": "team-3",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": 13,
+      "scoreB": 8,
+      "scheduledAt": "2026-08-01T01:40:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": "2026-08-01T01:40:00.000Z",
+      "conditional": false,
+      "status": "done",
+      "bye": false,
+      "reserved": false,
+      "voided": false
+    },
+    {
+      "id": "m-rr:g1:r2:m2",
+      "stageId": "stage-rr",
+      "matchKey": "rr:g1:r2:m2",
+      "label": "A 組 · 第 2 輪 第 2 場",
+      "roundNo": 2,
+      "groupNo": null,
+      "matchNo": 4,
+      "courtNo": 1,
+      "teamAId": "team-4",
+      "teamBId": "team-2",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": 7,
+      "scoreB": 13,
+      "scheduledAt": "2026-08-01T01:40:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": "2026-08-01T01:40:00.000Z",
+      "conditional": false,
+      "status": "done",
+      "bye": false,
+      "reserved": false,
+      "voided": false
+    },
+    {
+      "id": "m-rr:g1:r3:m1",
+      "stageId": "stage-rr",
+      "matchKey": "rr:g1:r3:m1",
+      "label": "A 組 · 第 3 輪 第 1 場",
+      "roundNo": 3,
+      "groupNo": null,
+      "matchNo": 5,
+      "courtNo": 2,
+      "teamAId": "team-1",
+      "teamBId": "team-2",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-08-01T02:20:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false
+    },
+    {
+      "id": "m-rr:g1:r3:m2",
+      "stageId": "stage-rr",
+      "matchKey": "rr:g1:r3:m2",
+      "label": "A 組 · 第 3 輪 第 2 場",
+      "roundNo": 3,
+      "groupNo": null,
+      "matchNo": 6,
+      "courtNo": 1,
+      "teamAId": "team-3",
+      "teamBId": "team-4",
+      "slotALabel": null,
+      "slotBLabel": null,
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-08-01T02:20:00.000Z",
+      "exactTime": true,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false
+    },
+    {
+      "id": "m-se:r1:m1",
+      "stageId": "stage-ko",
+      "matchKey": "se:r1:m1",
+      "label": "第 1 輪 第 1 場",
+      "roundNo": 1,
+      "groupNo": null,
+      "matchNo": 7,
+      "courtNo": 1,
+      "teamAId": null,
+      "teamBId": null,
+      "slotALabel": "「預賽」第 1 名",
+      "slotBLabel": "「預賽」第 2 名",
+      "scoreA": null,
+      "scoreB": null,
+      "scheduledAt": "2026-08-01T03:20:00.000Z",
+      "exactTime": false,
+      "actualStartedAt": null,
+      "conditional": false,
+      "status": "pending",
+      "bye": false,
+      "reserved": false,
+      "voided": false
+    }
+  ],
+  "results": {
+    "standings": [
+      {
+        "stageId": "stage-rr",
+        "groupNo": null,
+        "groupLabel": null,
+        "outstanding": 2,
+        "guaranteedPlaces": 2,
+        "tiebreakers": [
+          "勝場數",
+          "小分差（得分減失分）",
+          "得分",
+          "兩隊對戰成績"
+        ],
+        "rows": [
+          {
+            "rank": 1,
+            "teamId": "team-1",
+            "played": 2,
+            "won": 2,
+            "lost": 0,
+            "pointsFor": 26,
+            "pointsAgainst": 13,
+            "pointsDiff": 13,
+            "advancement": "tbd",
+            "pointsRatio": 2,
+            "decidedBy": null,
+            "tieResolution": null
+          },
+          {
+            "rank": 2,
+            "teamId": "team-2",
+            "played": 2,
+            "won": 2,
+            "lost": 0,
+            "pointsFor": 26,
+            "pointsAgainst": 18,
+            "pointsDiff": 8,
+            "advancement": "tbd",
+            "pointsRatio": 1.444,
+            "decidedBy": null,
+            "tieResolution": null
+          },
+          {
+            "rank": 3,
+            "teamId": "team-3",
+            "played": 2,
+            "won": 0,
+            "lost": 2,
+            "pointsFor": 19,
+            "pointsAgainst": 26,
+            "pointsDiff": -7,
+            "advancement": "tbd",
+            "pointsRatio": 0.731,
+            "decidedBy": null,
+            "tieResolution": null
+          },
+          {
+            "rank": 4,
+            "teamId": "team-4",
+            "played": 2,
+            "won": 0,
+            "lost": 2,
+            "pointsFor": 12,
+            "pointsAgainst": 26,
+            "pointsDiff": -14,
+            "advancement": "tbd",
+            "pointsRatio": 0.462,
+            "decidedBy": null,
+            "tieResolution": null
+          }
+        ]
+      }
+    ],
+    "finalPlacements": [
+      {
+        "stageId": "stage-ko",
+        "scope": 2,
+        "complete": false,
+        "outstanding": 1,
+        "places": [
+          {
+            "place": 1,
+            "teamId": null,
+            "groupNo": null
+          },
+          {
+            "place": 2,
+            "teamId": null,
+            "groupNo": null
+          }
+        ]
+      }
+    ],
+    "champions": [
+      {
+        "divisionId": "div-1",
+        "stageId": null,
+        "teamId": null
+      }
+    ],
+    "overallPlacements": []
+  },
+  "summary": [
+    {
+      "divisionId": "div-1",
+      "tiebreakers": [
+        "勝場數",
+        "小分差（得分減失分）",
+        "得分",
+        "兩隊對戰成績"
+      ],
+      "tiebreakNote": "四項全部比完仍然相同的隊伍並列同一個名次，不再另外抽籤。輪空算一勝，但不計得失分。",
+      "estimateNote": null,
+      "stages": [
+        {
+          "stageId": "stage-rr",
+          "stageOrder": 1,
+          "name": "預賽",
+          "formatLabel": "分組循環",
+          "formatLine": "所有隊伍互相對戰各一次，最後依成績排名，不淘汰任何隊伍。",
+          "items": [
+            {
+              "label": "分組",
+              "value": "不分組，只有一張積分榜"
+            },
+            {
+              "label": "分數",
+              "value": "每場先拿到 13 分的隊伍獲勝"
+            },
+            {
+              "label": "時間",
+              "value": "每場限時 30 分鐘，時間到時領先的隊伍獲勝；若在時間內先拿到 13 分，比賽即結束。"
+            },
+            {
+              "label": "場地",
+              "value": "30 分鐘 加上 10 分鐘場地整理，一場佔用場地 40 分鐘。"
+            },
+            {
+              "label": "晉級",
+              "value": "前 2 名晉級下一個階段"
+            }
+          ],
+          "grandFinal": null,
+          "estimated": false,
+          "tiebreakers": [
+            "勝場數",
+            "小分差（得分減失分）",
+            "得分",
+            "兩隊對戰成績"
+          ],
+          "tiebreakNote": "四項全部比完仍然相同的隊伍並列同一個名次，不再另外抽籤。輪空算一勝，但不計得失分。",
+          "estimateNote": null
+        },
+        {
+          "stageId": "stage-ko",
+          "stageOrder": 2,
+          "name": "決賽",
+          "formatLabel": "單敗淘汰",
+          "formatLine": "輸一場就結束，贏的隊伍晉級下一輪，直到只剩一隊為止。",
+          "items": [
+            {
+              "label": "輪次",
+              "value": "輪數依實際參賽隊數決定，隊數不足的位置以輪空補齊"
+            },
+            {
+              "label": "分數",
+              "value": "每場先拿到 13 分的隊伍獲勝"
+            },
+            {
+              "label": "時間",
+              "value": "每場限時 30 分鐘，時間到時領先的隊伍獲勝；若在時間內先拿到 13 分，比賽即結束。"
+            },
+            {
+              "label": "場地",
+              "value": "30 分鐘 加上 10 分鐘場地整理，一場佔用場地 40 分鐘。"
+            },
+            {
+              "label": "晉級",
+              "value": "這是最後一個階段，成績即為最終名次"
+            }
+          ],
+          "grandFinal": null,
+          "estimated": false,
+          "tiebreakers": null,
+          "tiebreakNote": null,
+          "estimateNote": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1630 @@
+[
+  {
+    "name": "rr 9 teams / 3 groups, 3/2/2 (groups 3,3,3)",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 7,
+      "groupCount": 3,
+      "groupAdvanceCounts": [
+        3,
+        2,
+        2
+      ]
+    },
+    "entrantCount": 9,
+    "isLastStage": false,
+    "expectedValid": true
+  },
+  {
+    "name": "rr 7 teams / 3 groups, 3/2/2 (groups 3,2,2, everyone advances)",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 7,
+      "groupCount": 3,
+      "groupAdvanceCounts": [
+        3,
+        2,
+        2
+      ]
+    },
+    "entrantCount": 7,
+    "isLastStage": false,
+    "expectedValid": true
+  },
+  {
+    "name": "rr 7 teams / 3 groups, 2/2/3 (the larger group may be any group)",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 7,
+      "groupCount": 3,
+      "groupAdvanceCounts": [
+        2,
+        2,
+        3
+      ]
+    },
+    "entrantCount": 7,
+    "isLastStage": false,
+    "expectedValid": true
+  },
+  {
+    "name": "rr 7 teams / 3 groups, 3/2/1",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 6,
+      "groupCount": 3,
+      "groupAdvanceCounts": [
+        3,
+        2,
+        1
+      ]
+    },
+    "entrantCount": 7,
+    "isLastStage": false,
+    "expectedValid": true
+  },
+  {
+    "name": "rr 7 teams / 3 groups, 3/3/1: only one group has 3 teams",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 7,
+      "groupCount": 3,
+      "groupAdvanceCounts": [
+        3,
+        3,
+        1
+      ]
+    },
+    "entrantCount": 7,
+    "isLastStage": false,
+    "expectedValid": false
+  },
+  {
+    "name": "rr 8 teams / 3 groups, 4/1/1: above the largest group (3)",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 6,
+      "groupCount": 3,
+      "groupAdvanceCounts": [
+        4,
+        1,
+        1
+      ]
+    },
+    "entrantCount": 8,
+    "isLastStage": false,
+    "expectedValid": false
+  },
+  {
+    "name": "rr 5 teams / 2 groups, 1/3 (groups 3,2)",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 4,
+      "groupCount": 2,
+      "groupAdvanceCounts": [
+        1,
+        3
+      ]
+    },
+    "entrantCount": 5,
+    "isLastStage": false,
+    "expectedValid": true
+  },
+  {
+    "name": "rr 5 teams / 2 groups, 3/3: only one group has 3 teams",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 6,
+      "groupCount": 2,
+      "groupAdvanceCounts": [
+        3,
+        3
+      ]
+    },
+    "entrantCount": 5,
+    "isLastStage": false,
+    "expectedValid": false
+  },
+  {
+    "name": "rr 7 teams / 3 groups, equal 2/2/2 (even split)",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 6,
+      "groupCount": 3,
+      "groupAdvanceCounts": [
+        2,
+        2,
+        2
+      ]
+    },
+    "entrantCount": 7,
+    "isLastStage": false,
+    "expectedValid": true
+  },
+  {
+    "name": "rr 7 teams / 3 groups, no key, advanceCount 6 (even split twin)",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 6,
+      "groupCount": 3
+    },
+    "entrantCount": 7,
+    "isLastStage": false,
+    "expectedValid": true
+  },
+  {
+    "name": "rr 9 teams / 3 groups, sum 7 but advanceCount 6",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 6,
+      "groupCount": 3,
+      "groupAdvanceCounts": [
+        3,
+        2,
+        2
+      ]
+    },
+    "entrantCount": 9,
+    "isLastStage": false,
+    "expectedValid": false
+  },
+  {
+    "name": "rr 9 teams / 3 groups, sum 7 but advanceCount 8",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 8,
+      "groupCount": 3,
+      "groupAdvanceCounts": [
+        3,
+        2,
+        2
+      ]
+    },
+    "entrantCount": 9,
+    "isLastStage": false,
+    "expectedValid": false
+  },
+  {
+    "name": "rr 9 teams / 3 groups, length 2 for 3 groups",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 5,
+      "groupCount": 3,
+      "groupAdvanceCounts": [
+        3,
+        2
+      ]
+    },
+    "entrantCount": 9,
+    "isLastStage": false,
+    "expectedValid": false
+  },
+  {
+    "name": "rr 9 teams / 3 groups, length 4 for 3 groups",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 7,
+      "groupCount": 3,
+      "groupAdvanceCounts": [
+        3,
+        2,
+        1,
+        1
+      ]
+    },
+    "entrantCount": 9,
+    "isLastStage": false,
+    "expectedValid": false
+  },
+  {
+    "name": "rr groupAdvanceCounts not an array (number)",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 7,
+      "groupCount": 3,
+      "groupAdvanceCounts": 7
+    },
+    "entrantCount": 9,
+    "isLastStage": false,
+    "expectedValid": false
+  },
+  {
+    "name": "rr groupAdvanceCounts not an array (object)",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 7,
+      "groupCount": 3,
+      "groupAdvanceCounts": {
+        "0": 3,
+        "1": 2,
+        "2": 2
+      }
+    },
+    "entrantCount": 9,
+    "isLastStage": false,
+    "expectedValid": false
+  },
+  {
+    "name": "rr groupAdvanceCounts not an array (string)",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 7,
+      "groupCount": 3,
+      "groupAdvanceCounts": "3,2,2"
+    },
+    "entrantCount": 9,
+    "isLastStage": false,
+    "expectedValid": false
+  },
+  {
+    "name": "rr groupAdvanceCounts null",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 7,
+      "groupCount": 3,
+      "groupAdvanceCounts": null
+    },
+    "entrantCount": 9,
+    "isLastStage": false,
+    "expectedValid": false
+  },
+  {
+    "name": "rr element not an integer (2.5)",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 7,
+      "groupCount": 3,
+      "groupAdvanceCounts": [
+        2.5,
+        2.5,
+        2
+      ]
+    },
+    "entrantCount": 9,
+    "isLastStage": false,
+    "expectedValid": false
+  },
+  {
+    "name": "rr element a string",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 7,
+      "groupCount": 3,
+      "groupAdvanceCounts": [
+        "3",
+        2,
+        2
+      ]
+    },
+    "entrantCount": 9,
+    "isLastStage": false,
+    "expectedValid": false
+  },
+  {
+    "name": "rr element null",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 4,
+      "groupCount": 3,
+      "groupAdvanceCounts": [
+        null,
+        2,
+        2
+      ]
+    },
+    "entrantCount": 9,
+    "isLastStage": false,
+    "expectedValid": false
+  },
+  {
+    "name": "rr element 0",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 6,
+      "groupCount": 3,
+      "groupAdvanceCounts": [
+        0,
+        3,
+        3
+      ]
+    },
+    "entrantCount": 9,
+    "isLastStage": false,
+    "expectedValid": false
+  },
+  {
+    "name": "rr element negative",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 7,
+      "groupCount": 3,
+      "groupAdvanceCounts": [
+        -1,
+        4,
+        4
+      ]
+    },
+    "entrantCount": 12,
+    "isLastStage": false,
+    "expectedValid": false
+  },
+  {
+    "name": "rr element 201",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 200,
+      "groupCount": 3,
+      "groupAdvanceCounts": [
+        201,
+        -1,
+        0
+      ]
+    },
+    "entrantCount": 200,
+    "isLastStage": false,
+    "expectedValid": false
+  },
+  {
+    "name": "rr element huge (1e30)",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 7,
+      "groupCount": 3,
+      "groupAdvanceCounts": [
+        1e+30,
+        2,
+        2
+      ]
+    },
+    "entrantCount": 9,
+    "isLastStage": false,
+    "expectedValid": false
+  },
+  {
+    "name": "rr groupCount 1 with the key",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 4,
+      "groupCount": 1,
+      "groupAdvanceCounts": [
+        4
+      ]
+    },
+    "entrantCount": 8,
+    "isLastStage": false,
+    "expectedValid": false
+  },
+  {
+    "name": "rr last stage with the key (advanceCount null)",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": null,
+      "groupCount": 2,
+      "groupAdvanceCounts": [
+        2,
+        2
+      ]
+    },
+    "entrantCount": 8,
+    "isLastStage": true,
+    "expectedValid": false
+  },
+  {
+    "name": "rr last stage with the key (advanceCount 4)",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 4,
+      "groupCount": 2,
+      "groupAdvanceCounts": [
+        2,
+        2
+      ]
+    },
+    "entrantCount": 8,
+    "isLastStage": true,
+    "expectedValid": false
+  },
+  {
+    "name": "swiss with the key",
+    "format": "swiss",
+    "config": {
+      "format": "swiss",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 4,
+      "roundCount": 3,
+      "groupAdvanceCounts": [
+        2,
+        2
+      ]
+    },
+    "entrantCount": 8,
+    "isLastStage": false,
+    "expectedValid": false
+  },
+  {
+    "name": "single_elim with the key",
+    "format": "single_elim",
+    "config": {
+      "format": "single_elim",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 2,
+      "placementScope": 2,
+      "groupAdvanceCounts": [
+        1,
+        1
+      ]
+    },
+    "entrantCount": 8,
+    "isLastStage": false,
+    "expectedValid": false
+  },
+  {
+    "name": "double_elim with the key",
+    "format": "double_elim",
+    "config": {
+      "format": "double_elim",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 2,
+      "grandFinal": "none",
+      "placementScope": 2,
+      "groupAdvanceCounts": [
+        1,
+        1
+      ]
+    },
+    "entrantCount": 8,
+    "isLastStage": false,
+    "expectedValid": false
+  },
+  {
+    "name": "gde 8 teams / 2 groups, 2/1 (scope 2)",
+    "format": "group_double_elim",
+    "config": {
+      "format": "group_double_elim",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 3,
+      "groupCount": 2,
+      "groupMethod": "seed",
+      "sameUnit": "separate",
+      "placementScope": 2,
+      "placementRule": "band",
+      "tieMode": "playoff",
+      "groupAdvanceCounts": [
+        2,
+        1
+      ]
+    },
+    "entrantCount": 8,
+    "isLastStage": false,
+    "expectedValid": true
+  },
+  {
+    "name": "gde 8 teams / 2 groups, 3/1: 3 is above scope 2 and not a whole group of 4",
+    "format": "group_double_elim",
+    "config": {
+      "format": "group_double_elim",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 4,
+      "groupCount": 2,
+      "groupMethod": "seed",
+      "sameUnit": "separate",
+      "placementScope": 2,
+      "placementRule": "band",
+      "tieMode": "playoff",
+      "groupAdvanceCounts": [
+        3,
+        1
+      ]
+    },
+    "entrantCount": 8,
+    "isLastStage": false,
+    "expectedValid": false
+  },
+  {
+    "name": "gde 8 teams / 2 groups, 4/1: a whole group advances",
+    "format": "group_double_elim",
+    "config": {
+      "format": "group_double_elim",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 5,
+      "groupCount": 2,
+      "groupMethod": "seed",
+      "sameUnit": "separate",
+      "placementScope": 2,
+      "placementRule": "band",
+      "tieMode": "playoff",
+      "groupAdvanceCounts": [
+        4,
+        1
+      ]
+    },
+    "entrantCount": 8,
+    "isLastStage": false,
+    "expectedValid": true
+  },
+  {
+    "name": "gde 9 teams / 3 groups, 3/2/2 (groups 3,3,3; group 1 advances whole)",
+    "format": "group_double_elim",
+    "config": {
+      "format": "group_double_elim",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 7,
+      "groupCount": 3,
+      "groupMethod": "seed",
+      "sameUnit": "separate",
+      "placementScope": 2,
+      "placementRule": "band",
+      "tieMode": "playoff",
+      "groupAdvanceCounts": [
+        3,
+        2,
+        2
+      ]
+    },
+    "entrantCount": 9,
+    "isLastStage": false,
+    "expectedValid": true
+  },
+  {
+    "name": "gde 10 teams / 3 groups, 3/2/2 (a 3-team group exists)",
+    "format": "group_double_elim",
+    "config": {
+      "format": "group_double_elim",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 7,
+      "groupCount": 3,
+      "groupMethod": "seed",
+      "sameUnit": "separate",
+      "placementScope": 2,
+      "placementRule": "band",
+      "tieMode": "playoff",
+      "groupAdvanceCounts": [
+        3,
+        2,
+        2
+      ]
+    },
+    "entrantCount": 10,
+    "isLastStage": false,
+    "expectedValid": true
+  },
+  {
+    "name": "gde 10 teams / 3 groups, 3/3/2 (two 3-team groups exist)",
+    "format": "group_double_elim",
+    "config": {
+      "format": "group_double_elim",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 8,
+      "groupCount": 3,
+      "groupMethod": "seed",
+      "sameUnit": "separate",
+      "placementScope": 2,
+      "placementRule": "band",
+      "tieMode": "playoff",
+      "groupAdvanceCounts": [
+        3,
+        3,
+        2
+      ]
+    },
+    "entrantCount": 10,
+    "isLastStage": false,
+    "expectedValid": true
+  },
+  {
+    "name": "gde 10 teams / 3 groups, 3/3/3: only two 3-team groups",
+    "format": "group_double_elim",
+    "config": {
+      "format": "group_double_elim",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 9,
+      "groupCount": 3,
+      "groupMethod": "seed",
+      "sameUnit": "separate",
+      "placementScope": 2,
+      "placementRule": "band",
+      "tieMode": "playoff",
+      "groupAdvanceCounts": [
+        3,
+        3,
+        3
+      ]
+    },
+    "entrantCount": 10,
+    "isLastStage": false,
+    "expectedValid": false
+  },
+  {
+    "name": "gde 10 teams / 3 groups, 4/2/2: the 4-team group advances whole",
+    "format": "group_double_elim",
+    "config": {
+      "format": "group_double_elim",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 8,
+      "groupCount": 3,
+      "groupMethod": "seed",
+      "sameUnit": "separate",
+      "placementScope": 2,
+      "placementRule": "band",
+      "tieMode": "playoff",
+      "groupAdvanceCounts": [
+        4,
+        2,
+        2
+      ]
+    },
+    "entrantCount": 10,
+    "isLastStage": false,
+    "expectedValid": true
+  },
+  {
+    "name": "gde 10 teams / 3 groups, 4/4/1: only one 4-team group",
+    "format": "group_double_elim",
+    "config": {
+      "format": "group_double_elim",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 9,
+      "groupCount": 3,
+      "groupMethod": "seed",
+      "sameUnit": "separate",
+      "placementScope": 2,
+      "placementRule": "band",
+      "tieMode": "playoff",
+      "groupAdvanceCounts": [
+        4,
+        4,
+        1
+      ]
+    },
+    "entrantCount": 10,
+    "isLastStage": false,
+    "expectedValid": false
+  },
+  {
+    "name": "gde 8 teams / 2 groups, equal 2/2 (even split)",
+    "format": "group_double_elim",
+    "config": {
+      "format": "group_double_elim",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 4,
+      "groupCount": 2,
+      "groupMethod": "seed",
+      "sameUnit": "separate",
+      "placementScope": 2,
+      "placementRule": "band",
+      "tieMode": "playoff",
+      "groupAdvanceCounts": [
+        2,
+        2
+      ]
+    },
+    "entrantCount": 8,
+    "isLastStage": false,
+    "expectedValid": true
+  },
+  {
+    "name": "gde 8 teams / 2 groups, no key, advanceCount 4 (even split twin)",
+    "format": "group_double_elim",
+    "config": {
+      "format": "group_double_elim",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 4,
+      "groupCount": 2,
+      "groupMethod": "seed",
+      "sameUnit": "separate",
+      "placementScope": 2,
+      "placementRule": "band",
+      "tieMode": "playoff"
+    },
+    "entrantCount": 8,
+    "isLastStage": false,
+    "expectedValid": true
+  },
+  {
+    "name": "gde 8 teams / 2 groups, equal 1/1",
+    "format": "group_double_elim",
+    "config": {
+      "format": "group_double_elim",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 2,
+      "groupCount": 2,
+      "groupMethod": "seed",
+      "sameUnit": "separate",
+      "placementScope": 2,
+      "placementRule": "band",
+      "tieMode": "playoff",
+      "groupAdvanceCounts": [
+        1,
+        1
+      ]
+    },
+    "entrantCount": 8,
+    "isLastStage": false,
+    "expectedValid": true
+  },
+  {
+    "name": "gde 10 teams / 3 groups, equal 3/3/3 (even split rejects 3 > scope 2)",
+    "format": "group_double_elim",
+    "config": {
+      "format": "group_double_elim",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 9,
+      "groupCount": 3,
+      "groupMethod": "seed",
+      "sameUnit": "separate",
+      "placementScope": 2,
+      "placementRule": "band",
+      "tieMode": "playoff",
+      "groupAdvanceCounts": [
+        3,
+        3,
+        3
+      ]
+    },
+    "entrantCount": 10,
+    "isLastStage": false,
+    "expectedValid": false
+  },
+  {
+    "name": "gde 10 teams / 3 groups, no key, advanceCount 9 (even split twin)",
+    "format": "group_double_elim",
+    "config": {
+      "format": "group_double_elim",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 9,
+      "groupCount": 3,
+      "groupMethod": "seed",
+      "sameUnit": "separate",
+      "placementScope": 2,
+      "placementRule": "band",
+      "tieMode": "playoff"
+    },
+    "entrantCount": 10,
+    "isLastStage": false,
+    "expectedValid": false
+  },
+  {
+    "name": "gde 8 teams / 2 groups, sum mismatch",
+    "format": "group_double_elim",
+    "config": {
+      "format": "group_double_elim",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 4,
+      "groupCount": 2,
+      "groupMethod": "seed",
+      "sameUnit": "separate",
+      "placementScope": 2,
+      "placementRule": "band",
+      "tieMode": "playoff",
+      "groupAdvanceCounts": [
+        2,
+        1
+      ]
+    },
+    "entrantCount": 8,
+    "isLastStage": false,
+    "expectedValid": false
+  },
+  {
+    "name": "gde 8 teams / 2 groups, length 3",
+    "format": "group_double_elim",
+    "config": {
+      "format": "group_double_elim",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 4,
+      "groupCount": 2,
+      "groupMethod": "seed",
+      "sameUnit": "separate",
+      "placementScope": 2,
+      "placementRule": "band",
+      "tieMode": "playoff",
+      "groupAdvanceCounts": [
+        2,
+        1,
+        1
+      ]
+    },
+    "entrantCount": 8,
+    "isLastStage": false,
+    "expectedValid": false
+  },
+  {
+    "name": "gde 8 teams / 2 groups, element 0",
+    "format": "group_double_elim",
+    "config": {
+      "format": "group_double_elim",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 2,
+      "groupCount": 2,
+      "groupMethod": "seed",
+      "sameUnit": "separate",
+      "placementScope": 2,
+      "placementRule": "band",
+      "tieMode": "playoff",
+      "groupAdvanceCounts": [
+        2,
+        0
+      ]
+    },
+    "entrantCount": 8,
+    "isLastStage": false,
+    "expectedValid": false
+  },
+  {
+    "name": "gde 16 teams / 2 groups, scope 8, tie, 6/2",
+    "format": "group_double_elim",
+    "config": {
+      "format": "group_double_elim",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 8,
+      "groupCount": 2,
+      "groupMethod": "seed",
+      "sameUnit": "separate",
+      "placementScope": 8,
+      "placementRule": "band",
+      "tieMode": "tie",
+      "groupAdvanceCounts": [
+        6,
+        2
+      ]
+    },
+    "entrantCount": 16,
+    "isLastStage": false,
+    "expectedValid": true
+  },
+  {
+    "name": "gde 16 teams / 2 groups, scope 8, tie, 5/2: 5 splits the 5-6 band",
+    "format": "group_double_elim",
+    "config": {
+      "format": "group_double_elim",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 7,
+      "groupCount": 2,
+      "groupMethod": "seed",
+      "sameUnit": "separate",
+      "placementScope": 8,
+      "placementRule": "band",
+      "tieMode": "tie",
+      "groupAdvanceCounts": [
+        5,
+        2
+      ]
+    },
+    "entrantCount": 16,
+    "isLastStage": false,
+    "expectedValid": false
+  },
+  {
+    "name": "gde 16 teams / 2 groups, scope 8, playoff, 5/2",
+    "format": "group_double_elim",
+    "config": {
+      "format": "group_double_elim",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 7,
+      "groupCount": 2,
+      "groupMethod": "seed",
+      "sameUnit": "separate",
+      "placementScope": 8,
+      "placementRule": "band",
+      "tieMode": "playoff",
+      "groupAdvanceCounts": [
+        5,
+        2
+      ]
+    },
+    "entrantCount": 16,
+    "isLastStage": false,
+    "expectedValid": true
+  },
+  {
+    "name": "pairing: rr 12 / 2 groups, 3/1 then avoid-v1",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 4,
+      "groupCount": 2,
+      "groupAdvanceCounts": [
+        3,
+        1
+      ]
+    },
+    "entrantCount": 12,
+    "isLastStage": false,
+    "expectedValid": true,
+    "nextPairingRule": "avoid-v1",
+    "expectedPairingValid": true
+  },
+  {
+    "name": "pairing: rr 12 / 2 groups, 3/1 then no pairing rule",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 4,
+      "groupCount": 2,
+      "groupAdvanceCounts": [
+        3,
+        1
+      ]
+    },
+    "entrantCount": 12,
+    "isLastStage": false,
+    "expectedValid": true,
+    "nextPairingRule": null,
+    "expectedPairingValid": true
+  },
+  {
+    "name": "pairing: rr 12 / 2 groups, 3/1 then crossover-v1",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 4,
+      "groupCount": 2,
+      "groupAdvanceCounts": [
+        3,
+        1
+      ]
+    },
+    "entrantCount": 12,
+    "isLastStage": false,
+    "expectedValid": true,
+    "nextPairingRule": "crossover-v1",
+    "expectedPairingValid": false
+  },
+  {
+    "name": "pairing: rr 12 / 2 groups, 3/1 then draw-v1",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 4,
+      "groupCount": 2,
+      "groupAdvanceCounts": [
+        3,
+        1
+      ]
+    },
+    "entrantCount": 12,
+    "isLastStage": false,
+    "expectedValid": true,
+    "nextPairingRule": "draw-v1",
+    "expectedPairingValid": false
+  },
+  {
+    "name": "pairing: rr 12 / 2 groups, equal 2/2 then crossover-v1",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 4,
+      "groupCount": 2,
+      "groupAdvanceCounts": [
+        2,
+        2
+      ]
+    },
+    "entrantCount": 12,
+    "isLastStage": false,
+    "expectedValid": true,
+    "nextPairingRule": "crossover-v1",
+    "expectedPairingValid": true
+  },
+  {
+    "name": "pairing: rr 12 / 2 groups, no key then crossover-v1 (twin)",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 4,
+      "groupCount": 2
+    },
+    "entrantCount": 12,
+    "isLastStage": false,
+    "expectedValid": true,
+    "nextPairingRule": "crossover-v1",
+    "expectedPairingValid": true
+  },
+  {
+    "name": "pairing: rr 9 / 3 groups, 3/2/2 then avoid-v1",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 7,
+      "groupCount": 3,
+      "groupAdvanceCounts": [
+        3,
+        2,
+        2
+      ]
+    },
+    "entrantCount": 9,
+    "isLastStage": false,
+    "expectedValid": true,
+    "nextPairingRule": "avoid-v1",
+    "expectedPairingValid": true
+  },
+  {
+    "name": "pairing: rr 9 / 3 groups, 3/2/2 then crossover-v1",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 7,
+      "groupCount": 3,
+      "groupAdvanceCounts": [
+        3,
+        2,
+        2
+      ]
+    },
+    "entrantCount": 9,
+    "isLastStage": false,
+    "expectedValid": true,
+    "nextPairingRule": "crossover-v1",
+    "expectedPairingValid": false
+  },
+  {
+    "name": "pairing: rr 9 / 3 groups, 3/2/2 then draw-v1 with byeRule draw",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 7,
+      "groupCount": 3,
+      "groupAdvanceCounts": [
+        3,
+        2,
+        2
+      ]
+    },
+    "entrantCount": 9,
+    "isLastStage": false,
+    "expectedValid": true,
+    "nextPairingRule": "draw-v1",
+    "nextByeRule": "draw",
+    "expectedPairingValid": false
+  },
+  {
+    "name": "pairing: rr 9 / 3 groups, 3/2/2 then draw-v1 with byeRule fill-best-next",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 7,
+      "groupCount": 3,
+      "groupAdvanceCounts": [
+        3,
+        2,
+        2
+      ]
+    },
+    "entrantCount": 9,
+    "isLastStage": false,
+    "expectedValid": true,
+    "nextPairingRule": "draw-v1",
+    "nextByeRule": "fill-best-next",
+    "expectedPairingValid": false
+  },
+  {
+    "name": "pairing: rr 12 / 3 groups, 3/3/2 then draw-v1 (sum 8, no byes)",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 8,
+      "groupCount": 3,
+      "groupAdvanceCounts": [
+        3,
+        3,
+        2
+      ]
+    },
+    "entrantCount": 12,
+    "isLastStage": false,
+    "expectedValid": true,
+    "nextPairingRule": "draw-v1",
+    "expectedPairingValid": false
+  },
+  {
+    "name": "pairing: gde 8 / 2 groups, 2/1 then avoid-v1",
+    "format": "group_double_elim",
+    "config": {
+      "format": "group_double_elim",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 3,
+      "groupCount": 2,
+      "groupMethod": "seed",
+      "sameUnit": "separate",
+      "placementScope": 2,
+      "placementRule": "band",
+      "tieMode": "playoff",
+      "groupAdvanceCounts": [
+        2,
+        1
+      ]
+    },
+    "entrantCount": 8,
+    "isLastStage": false,
+    "expectedValid": true,
+    "nextPairingRule": "avoid-v1",
+    "expectedPairingValid": true
+  },
+  {
+    "name": "pairing: gde 8 / 2 groups, 2/1 then draw-v1",
+    "format": "group_double_elim",
+    "config": {
+      "format": "group_double_elim",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 3,
+      "groupCount": 2,
+      "groupMethod": "seed",
+      "sameUnit": "separate",
+      "placementScope": 2,
+      "placementRule": "band",
+      "tieMode": "playoff",
+      "groupAdvanceCounts": [
+        2,
+        1
+      ]
+    },
+    "entrantCount": 8,
+    "isLastStage": false,
+    "expectedValid": true,
+    "nextPairingRule": "draw-v1",
+    "nextByeRule": "draw",
+    "expectedPairingValid": false
+  },
+  {
+    "name": "pairing: gde 8 / 2 groups, equal 1/1 then crossover-v1",
+    "format": "group_double_elim",
+    "config": {
+      "format": "group_double_elim",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 2,
+      "groupCount": 2,
+      "groupMethod": "seed",
+      "sameUnit": "separate",
+      "placementScope": 2,
+      "placementRule": "band",
+      "tieMode": "playoff",
+      "groupAdvanceCounts": [
+        1,
+        1
+      ]
+    },
+    "entrantCount": 8,
+    "isLastStage": false,
+    "expectedValid": true,
+    "nextPairingRule": "crossover-v1",
+    "expectedPairingValid": true
+  },
+  {
+    "name": "pairing: malformed key (length) then avoid-v1 fails closed",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 5,
+      "groupCount": 3,
+      "groupAdvanceCounts": [
+        3,
+        2
+      ]
+    },
+    "entrantCount": 9,
+    "isLastStage": false,
+    "expectedValid": false,
+    "nextPairingRule": "avoid-v1",
+    "expectedPairingValid": false
+  },
+  {
+    "name": "pairing: malformed key (not an array) then no pairing rule fails closed",
+    "format": "round_robin",
+    "config": {
+      "format": "round_robin",
+      "pointsToWin": 13,
+      "time": {
+        "mode": "timed",
+        "minutes": 30,
+        "bufferMinutes": 5
+      },
+      "advanceCount": 7,
+      "groupCount": 3,
+      "groupAdvanceCounts": 7
+    },
+    "entrantCount": 9,
+    "isLastStage": false,
+    "expectedValid": false,
+    "nextPairingRule": null,
+    "expectedPairingValid": false
+  }
+]

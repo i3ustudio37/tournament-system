@@ -1,0 +1,17 @@
+Third-party notices
+
+- Noto Sans CJK TC Bold 2.004 (subset for share preview images)
+  src/lib/intro/fonts/noto-sans-tc-bold.woff
+  SIL Open Font License 1.1. The copyright notice and license text are in
+  src/lib/intro/fonts/OFL.txt. Font source and subsetting information are in
+  src/lib/intro/fonts/README.md.
+
+- sharp (including the copy installed by Next.js)
+  Apache License 2.0. The license and upstream notices accompany the npm package.
+
+- libvips distributed by sharp
+  GNU Lesser General Public License v3 or later (LGPL-3.0-or-later).
+  The platform-specific @img/sharp-libvips-* npm packages include a README
+  with the licensing terms for the other libraries in the same binaries.
+  Packaging source and license information: https://github.com/lovell/sharp-libvips
+  libvips source: https://github.com/libvips/libvips

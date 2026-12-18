@@ -1,0 +1,22 @@
+# Environment files
+.env*
+!.env.example
+*.pem
+
+# Dependencies and build outputs
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local tools and generated data
+.vercel/
+supabase/.temp/
+supabase/.branches/
+tmp/
+outputs/
+.DS_Store
+npm-debug.log*

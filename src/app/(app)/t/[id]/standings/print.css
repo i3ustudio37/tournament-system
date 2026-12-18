@@ -1,0 +1,164 @@
+/*
+ * Printing the standings — A4 portrait.
+ *
+ * The same reasoning as the schedule's print stylesheet: this table is pinned to
+ * a board at the venue and handed to team captains, so paper is a real output
+ * format and not a courtesy.
+ *
+ * The one rule that matters more here than on the schedule is the colour block.
+ * The advancement line is the whole point of the page, and browsers strip
+ * backgrounds when printing by default — a table that prints without it says
+ * nothing about who is through. `print-color-adjust: exact` keeps it, and the
+ * qualifying rows carry a solid left rule as well, so the line survives even on
+ * a monochrome printer where the fill comes out as nothing at all.
+ *
+ * Loaded by `page.tsx`, so it only reaches the standings route.
+ */
+
+@media print {
+  body {
+    background: var(--n-0);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print,
+  .no-print * {
+    display: none !important;
+  }
+
+  .standings-page {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 6mm !important;
+  }
+
+  /* On screen this scrolls so the body does not. On paper there is nothing to
+     scroll, and `auto` would clip whatever runs past the sheet. */
+  .data-table {
+    overflow: visible !important;
+  }
+
+  .data-table table {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 1.5mm 2mm !important;
+    font-size: 9pt;
+  }
+
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Repeat the column headings on every sheet of a table that runs long. */
+  thead {
+    display: table-header-group;
+  }
+
+  /* One group's table starts on the page it can finish on where it can. */
+  .standings-block {
+    break-inside: avoid-page;
+  }
+
+  .standings-block { overflow: visible !important; }
+
+  .standings-block h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* The provisional warning travels with the table it qualifies. Printing a
+     half-finished table without it is the failure this page exists to avoid. */
+  .standings-provisional {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a[href] {
+    text-decoration: none;
+    color: inherit;
+  }
+}
+
+[data-print-standings-sheet] {
+  display: contents;
+}
+
+@media print {
+  .standings-page:has(> [data-print-standings-sheet]) {
+    display: block !important;
+  }
+
+  .standings-page:has(> [data-print-standings-sheet]) :is([role="tabpanel"]:has(.standings-block), [role="tablist"]) {
+    display: none !important;
+  }
+
+  [data-print-standings-sheet][data-print-after-placements] [data-print-document] {
+    break-before: page;
+  }
+}
+
+.standings-print-groups {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.standings-print-group {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.standings-print-group[data-round-robin] {
+  gap: var(--space-1);
+}
+
+.standings-print-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+}
+
+.standings-print-heading h3 {
+  flex: none;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+}
+
+.standings-print-heading span,
+.standings-print-note {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.standings-print-heading span {
+  text-align: end;
+}
+
+.standings-print-table.standings-print-table :is(th, td) {
+  padding-inline: var(--space-1);
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.standings-print-table.standings-print-table [data-print-align="start"] {
+  padding-inline: var(--space-2);
+  text-align: start;
+}
+
+.standings-print-table [data-print-bold="true"] {
+  font-weight: var(--fw-bold);
+}
+
+.standings-print-legend {
+  font-size: var(--fs-2xs);
+  color: var(--text-muted);
+}

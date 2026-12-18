@@ -1,0 +1,15 @@
+{
+  "contractVersion": 1,
+  "timeZone": "Asia/Taipei",
+  "tournaments": [
+    {
+      "code": "taipei-2026",
+      "name": "臺北公開賽",
+      "startDate": "2026-10-11",
+      "endDate": "2026-10-12",
+      "venue": "河濱球場",
+      "status": "ongoing"
+    }
+  ],
+  "nextOffset": null
+}

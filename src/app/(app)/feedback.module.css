@@ -1,0 +1,21 @@
+.copySuccess { animation: copySuccessIn var(--dur-fast) var(--ease-out); }
+@keyframes copySuccessIn { from { transform: scale(.92); } to { transform: scale(1); } }
+.saved { animation: savedIn var(--dur-fast) var(--ease-out); }
+@keyframes savedIn { from { opacity: 0; } to { opacity: 1; } }
+.spinner { animation: feedbackSpin .8s linear infinite; }
+@keyframes feedbackSpin { to { transform: rotate(360deg); } }
+.unitIn { animation: unitIn var(--dur-base) var(--ease-out); }
+@keyframes unitIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+.advanceIn { animation: savedIn var(--dur-base) var(--ease-out); }
+/* A5: hold for 300ms, then fade for 900ms. Also applies inside table cells. */
+.rowSuccess, tr.rowSuccess > td { animation: rowSuccess 1200ms var(--ease-standard); }
+@keyframes rowSuccess { 0%,25% { background-color: color-mix(in srgb, var(--amber-500) 32%, transparent); } 100% { background-color: transparent; } }
+@keyframes rowSuccessReduced {
+  from { background-color: color-mix(in srgb, var(--amber-500) 32%, transparent); }
+  to { background-color: transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .copySuccess, .spinner, .unitIn { animation: none; }
+  .saved, .advanceIn { animation: savedIn 120ms var(--ease-out) 0s 1 both !important; }
+  .rowSuccess, tr.rowSuccess > td { animation: rowSuccessReduced 120ms var(--ease-standard) 300ms 1 both !important; }
+}

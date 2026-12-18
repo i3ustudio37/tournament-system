@@ -1,0 +1,80 @@
+.selectionHeader,
+.detailChoices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.selectionHeader {
+  justify-content: space-between;
+  padding: 0 var(--space-3) var(--space-2);
+}
+
+.selectAll,
+.divisionChoice,
+.detailChoice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--text);
+  cursor: pointer;
+  font: var(--fw-medium) var(--fs-sm)/var(--lh-normal) var(--font-sans);
+}
+
+.count {
+  color: var(--text-muted);
+  font: var(--fs-sm)/var(--lh-normal) var(--font-sans);
+}
+
+.divisionRow {
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+  cursor: default;
+}
+
+.divisionRow:not([data-selected]) { border-color: var(--border); }
+
+.divisionChoice {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  padding: var(--space-2) var(--space-3);
+}
+
+.divisionRow > .detailChoices {
+  padding: var(--space-2) var(--space-3);
+}
+
+.roundRobinAll {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-w) solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--surface-inset);
+}
+
+.detailChoice {
+  gap: var(--space-2);
+}
+
+.details {
+  min-inline-size: 0;
+  padding: var(--space-2) var(--space-3) 0;
+  margin: var(--space-3) 0 0;
+  border: 0;
+}
+
+.details > legend {
+  padding: 0;
+}
+
+.posterError {
+  margin-top: var(--space-2);
+}
