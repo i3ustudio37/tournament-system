@@ -615,3 +615,46 @@ describe('boardProgress', () => {
     expect(boardProgress([])).toEqual({ playable: 0, finished: 0, complete: false });
   });
 });
+
+describe('schedule division selection', () => {
+  const divisions = [
+    { id: 'division-c', divisionOrder: 3 },
+    ...PUBLIC_SCHEDULE.divisions,
+  ];
+  const single = { days: [], divisions: [divisions[2]] };
+
+  it.each([
+    ['all', '1', []],
+    ['all', undefined, []],
+    ['3,1,3', '2', ['division-a', 'division-c']],
+    ['2', '1', ['division-b']],
+    ['2', undefined, ['division-b']],
+    ['2,,01,-1,division-a,99', '1', ['division-b']],
+    ['', '1', []],
+    ['0,01,99', '1', []],
+    ['division-a', '2', []],
+    [['1'], '2', ['division-b']],
+    [['1', '2'], undefined, []],
+    [undefined, undefined, []],
+    [undefined, '1', ['division-a']],
+  ] as const)('resolves sd=%j with d=%s', (sd, d, expected) => {
+    const selection = parsePublicBoardSelection({ view: 'schedule', sd, d }, { days: [], divisions });
+    expect(selection.scheduleDivisionIds).toEqual(expected);
+    expect(selection.divisionOrder).toBe(d ? Number(d) : null);
+    expect(selection.hasUrlDivision).toBe(d !== undefined);
+  });
+
+  it('normalizes explicit full sets but preserves a single legacy d', () => {
+    const view = 'schedule';
+    expect(parsePublicBoardSelection({ view, sd: '1,2' }, PUBLIC_SCHEDULE).scheduleDivisionIds).toEqual([]);
+    expect(parsePublicBoardSelection({ view, sd: '1' }, single).scheduleDivisionIds).toEqual([]);
+    expect(parsePublicBoardSelection({ view }, single).scheduleDivisionIds).toEqual([]);
+    expect(parsePublicBoardSelection({ view, d: '1' }, single).scheduleDivisionIds).toEqual(['division-a']);
+  });
+
+  it.each(['now', 'info', 'bracket', 'standings'])('ignores sd on %s', (view) => {
+    expect(parsePublicBoardSelection({ view, sd: '2' }, PUBLIC_SCHEDULE).scheduleDivisionIds).toEqual([]);
+    expect(parsePublicBoardSelection({ view, d: '1', sd: '2' }, PUBLIC_SCHEDULE).scheduleDivisionIds)
+      .toEqual(['division-a']);
+  });
+});

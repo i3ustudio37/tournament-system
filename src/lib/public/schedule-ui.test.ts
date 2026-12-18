@@ -24,7 +24,7 @@ afterEach(() => { store.team = null; });
 
 import { BoardTabs } from '@/app/p/[slug]/BoardTabs';
 import { PublicBoard } from '@/app/p/[slug]/PublicBoard';
-import { PublicSchedule } from '@/app/p/[slug]/PublicSchedule';
+import { buildPublicScheduleData, PublicSchedule, type PublicScheduleProps } from '@/app/p/[slug]/PublicSchedule';
 import { BoardFollowsProvider } from '@/app/p/[slug]/BoardFollows';
 import { PublicScheduleProvider, PublicScheduleTools } from '@/app/p/[slug]/PublicScheduleView';
 import { parsePublicBoardSelection } from './board';
@@ -289,5 +289,84 @@ describe('只看追蹤的隊伍 and the view switch', () => {
     expect(filters).toContain('href="/p/sample#public-my-team"');
     expect(filters).toContain('aria-label="賽程檢視方式"');
     expect(html).toMatch(/<section id="public-slot-595"[^>]*data-scroll-target="true"/);
+  });
+});
+
+describe('printed schedule divisions', () => {
+  const divisions = ['甲組', '乙組', '丙組'].map((name, index) => ({
+    ...schedule.divisions[0], id: 'div-' + (index + 1), divisionOrder: index + 1, name,
+  }));
+  const stages = divisions.map(({ id }) => ({ ...stage, divisionId: id, id: 'stage-' + id }));
+  const entrants = divisions.flatMap(({ id, name }) => teams.slice(0, 2).map((team) => ({
+    ...team, divisionId: id, id: id + team.id, name: name + team.name,
+  })));
+  const games = stages.map(({ id }, i) =>
+    match(i + 1, 1, '0' + (7 + i) + ':00', entrants[2 * i].id, entrants[2 * i + 1].id, { stageId: id }));
+  const props = {
+    stages, teams: entrants, matches: games, divisions, selectedDivisionId: 'div-1',
+    selectedDayDate: null, courtCount: 2, eventDate: '2026-10-10',
+  };
+  function cells(input: PublicScheduleProps) {
+    return buildPublicScheduleData(input).gridRows.flatMap((row) => row.cells.flat());
+  }
+
+  it.each([
+    { ids: [], labels: ['甲組', '乙組', '丙組'] },
+    { ids: null, labels: ['甲組', '乙組', '丙組'] },
+    { ids: ['div-1', 'div-3'], labels: ['甲組', '丙組'] },
+    { ids: ['div-2'], labels: [null] },
+  ])('uses $ids ahead of d for grid labels', ({ ids, labels }) => {
+    const input = { ...props, selectedDivisionIds: ids };
+    expect(cells(input).map((cell) => cell.divisionLabel)).toEqual(labels);
+    const html = renderToStaticMarkup(createElement(PublicSchedule, input));
+    for (const { id, name } of divisions) {
+      expect(html.includes(name + 'A 隊')).toBe(!ids?.length || ids.includes(id));
+    }
+  });
+
+  it('distinguishes an unscheduled division from the legacy empty day', () => {
+    const input = { ...props, matches: [games[0]], selectedDivisionId: 'div-2' };
+    expect(renderToStaticMarkup(createElement(PublicSchedule, input))).toContain('這一天目前沒有場次');
+    expect(renderToStaticMarkup(createElement(PublicSchedule, { ...input, selectedDivisionIds: ['div-2'] })))
+      .toContain('賽程尚未排定');
+  });
+
+  it.each([1, 2])('keeps the original grid for d=%i without sd', (d) => {
+    const available = d === 1 ? divisions.slice(0, 1) : divisions;
+    const selection = parsePublicBoardSelection({ view: 'schedule', d: String(d) }, { days: [], divisions: available });
+    const selectedDivisionId = selection.divisionId;
+    const original = cells({
+      ...props, selectedDivisionId, divisions: available, stages: [stages[d - 1]],
+      matches: [games[d - 1]], teams: entrants.filter((team) => team.divisionId === selectedDivisionId),
+    });
+    const actual = cells({
+      ...props, selectedDivisionId, divisions: available, selectedDivisionIds: selection.scheduleDivisionIds,
+      stages: stages.slice(0, available.length), matches: games.slice(0, available.length),
+    });
+    expect(actual).toEqual(original);
+    expect(actual.map((cell) => cell.divisionLabel)).toEqual([null]);
+  });
+
+  it.each([
+    { d: '1', sd: 'all', header: '全部組別', orders: [1, 2, 3] },
+    { d: '2', sd: 'all', header: '全部組別', orders: [1, 2, 3] },
+    { d: '1', sd: '1,3', header: '甲組、丙組', orders: [1, 3] },
+    { d: '2', header: '乙組', orders: [2] },
+    { d: '1', header: '甲組', orders: [1] },
+  ])('prints the header and games for $d / $sd', ({ d, sd, header, orders }) => {
+    const count = d === '1' && sd === undefined ? 1 : 3;
+    const html = renderToStaticMarkup(createElement(PublicBoard, {
+      basePath: '/p/sample', query: { view: 'schedule', d, sd }, now: null,
+      board: {
+        tournament: { id: 'tournament', name: '公開賽', venue: '河濱球場', publicSlug: 'sample', units: {} },
+        stages: stages.slice(0, count), teams: entrants.slice(0, count * 2), matches: games.slice(0, count),
+        entries: [], schedule: { ...schedule, divisions: divisions.slice(0, count) },
+        readAt: '2026-10-10T10:00:00+08:00',
+      },
+    }));
+    expect(html).toContain('賽程 · ' + header + ' · ');
+    for (const { name, divisionOrder } of divisions) {
+      expect(html.includes(name + 'A 隊')).toBe(orders.includes(divisionOrder));
+    }
   });
 });

@@ -629,3 +629,12 @@ describe('finished matches on the public board (#196)', () => {
     expect(html).toContain('提早開賽');
   });
 });
+
+it('prints the legacy division for a hand-written schedule selection', () => {
+  const html = renderToStaticMarkup(createElement(BoardTabs, {
+    basePath: '/p/sample', schedule,
+    selection: { view: 'schedule', divisionId: 'division-b', divisionOrder: 2, dayIndex: null, dayOrder: null },
+    nowPanel: null, schedulePanel: null, bracketPanel: null, standingsPanel: null, infoPanel: null,
+  }));
+  expect(html).toContain('賽程 · 進階組');
+});

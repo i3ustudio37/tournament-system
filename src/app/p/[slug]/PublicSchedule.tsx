@@ -125,6 +125,8 @@ export interface PublicScheduleProps {
   divisions: readonly Pick<Division, 'id' | 'divisionOrder' | 'name'>[];
   /** `null` means all trusted divisions; otherwise this is a trusted id. */
   selectedDivisionId: string | null;
+  /** When supplied, overrides selectedDivisionId. Empty or null selects all. */
+  selectedDivisionIds?: readonly string[] | null;
   /** The selected Taipei calendar date. */
   selectedDayDate: string | null;
   /** 賽程表要畫幾欄場地。見 `courtColumnCount`。 */
@@ -150,14 +152,18 @@ export function buildPublicScheduleData(props: PublicScheduleProps) {
   }, props.now ?? null);
 
   const stageDivisionIds = new Map(props.stages.map((stage) => [stage.id, stage.divisionId]));
-  const focusedViews =
-    props.selectedDivisionId === null
-      ? views
-      : views.filter((view) => stageDivisionIds.get(view.stageId) === props.selectedDivisionId);
+  const effectiveIds = props.selectedDivisionIds === undefined
+    ? (props.selectedDivisionId === null ? null : [props.selectedDivisionId])
+    : (props.selectedDivisionIds?.length ? props.selectedDivisionIds : null);
+  const selectedIds = effectiveIds === null ? null : new Set(effectiveIds);
+  const focusedViews = selectedIds === null ? views : views.filter((view) => {
+    const id = stageDivisionIds.get(view.stageId);
+    return id !== undefined && selectedIds.has(id);
+  });
   // Filter by division first, then by absolute day. This prevents a day-two
   // 10:00 match from sharing a grid row with day one at 10:00 after localising.
   const visibleViews = selectScheduleDay(focusedViews, props.selectedDayDate, props.eventDate);
-  const showDivisionLabels = props.selectedDivisionId === null && props.divisions.length > 0;
+  const showDivisionLabels = effectiveIds === null ? props.divisions.length > 0 : effectiveIds.length > 1;
   const labelledViews = showDivisionLabels
     ? visibleViews
     : visibleViews.map((view) => ({ ...view, divisionLabel: null }));
@@ -216,11 +222,12 @@ export function buildPublicScheduleData(props: PublicScheduleProps) {
     ),
   }));
 
-  return { groups, slots, target, grid, gridRows };
+  const empty = props.selectedDivisionIds === undefined ? props.matches.length === 0 : focusedViews.length === 0;
+  return { groups, slots, target, grid, gridRows, empty };
 }
 
 export function PublicSchedule(props: PublicScheduleProps) {
-  const { groups, slots, target, grid, gridRows } = buildPublicScheduleData(props);
+  const { groups, slots, target, grid, gridRows, empty } = buildPublicScheduleData(props);
   const courtName = (view: MatchView) => view.court === null ? undefined : props.courtNames?.get(view.court);
 
   const slotItems: PublicScheduleSlotItem[] = slots.map((group) => {
@@ -276,7 +283,7 @@ export function PublicSchedule(props: PublicScheduleProps) {
     };
   });
 
-  if (props.matches.length === 0) {
+  if (empty) {
     return <p className={styles.meta}>{props.preview
       ? '賽程尚未排定。產生後重新開啟預覽即可查看。'
       : '賽程尚未排定。主辦單位排好之後，這一頁會自動更新。'}</p>;

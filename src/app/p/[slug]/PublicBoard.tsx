@@ -394,11 +394,12 @@ export function PublicBoard({
             schedulePanel={
               <PublicSchedule
                 now={now}
-                stages={activeScope.stages}
-                matches={activeScope.matches}
-                teams={activeScope.teams}
+                stages={allScope.stages}
+                matches={allScope.matches}
+                teams={allScope.teams}
                 divisions={divisions}
                 selectedDivisionId={selection.divisionId}
+                selectedDivisionIds={selection.scheduleDivisionIds}
                 selectedDayDate={selection.dayIndex === null ? null : days[selection.dayIndex]?.date ?? null}
                 courtCount={courtColumnCount(schedule.courts)}
                 courtNames={courtNames}

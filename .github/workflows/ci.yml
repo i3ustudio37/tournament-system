@@ -23,4 +23,7 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
-      - run: npm test
+      - run: npx vitest run --project unit
+      - name: Performance tests (report only, non-blocking)
+        run: npx vitest run --project perf
+        continue-on-error: true

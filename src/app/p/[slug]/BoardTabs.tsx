@@ -66,6 +66,14 @@ export function BoardTabs({
   const href = (view: PublicBoardView, divisionOrder = selection.divisionOrder, dayOrder = selection.dayOrder) =>
     canonicalPublicBoardHref(basePath, { view, divisionOrder, dayOrder }, schedule);
   const activeView = selection.view;
+  let printDivision = activeView === 'now' ? '全部組別' : selectedDivision?.name ?? '全部組別';
+  if (activeView === 'schedule') {
+    const scheduleIds = selection.scheduleDivisionIds ?? (selection.divisionId === null ? [] : [selection.divisionId]);
+    printDivision = divisions
+      .filter((division) => scheduleIds.includes(division.id))
+      .map((division) => division.name)
+      .join('、') || '全部組別';
+  }
   const focusedView = activeView === 'bracket' || activeView === 'standings';
   const panels: Record<PublicBoardView, React.ReactNode> = {
     now: nowPanel,
@@ -138,7 +146,7 @@ export function BoardTabs({
         >
           {activeView === item.value && <>
             <p className={styles.printSelection}>
-              {item.label} · {activeView === 'now' ? '全部組別' : selectedDivision?.name ?? '全部組別'}
+              {item.label} · {printDivision}
               {activeView === 'schedule' && selection.dayIndex !== null && ` · ${formatEventDate(days[selection.dayIndex]?.date ?? null)}`}
             </p>
             {panels[item.value]}

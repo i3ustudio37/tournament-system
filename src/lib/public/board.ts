@@ -62,6 +62,7 @@ const LEGACY_PUBLIC_BOARD_VIEWS: ReadonlyMap<string, PublicBoardView> = new Map(
 export interface PublicBoardQuery {
   view?: unknown;
   d?: unknown;
+  sd?: unknown;
   day?: unknown;
   rankStage?: unknown;
   rankGroup?: unknown;
@@ -79,6 +80,8 @@ export interface PublicBoardSelection {
   divisionId: string | null;
   /** True only when the URL explicitly names a trusted division. */
   hasUrlDivision?: boolean;
+  /** Empty means all trusted divisions on the schedule. */
+  scheduleDivisionIds?: readonly string[];
 }
 
 type TrustedDivision = Pick<Division, 'id' | 'divisionOrder'>;
@@ -141,6 +144,13 @@ export function parsePublicBoardSelection(
     requestedDivision === null
       ? undefined
       : divisions.find((entry) => entry.divisionOrder === requestedDivision);
+  let scheduleDivisionIds = division === undefined ? [] : [division.id];
+  if (view === 'schedule' && typeof query.sd === 'string') {
+    const orders = new Set(query.sd === 'all' ? [] : query.sd.split(',').map(strictPositiveOrder));
+    const ids = divisions.filter((entry) => orders.has(entry.divisionOrder)).map((entry) => entry.id);
+    scheduleDivisionIds = ids.length === divisions.length ? [] : ids;
+  }
+
   const dayIndex =
     requestedDay === null
       ? firstDay === undefined
@@ -158,6 +168,7 @@ export function parsePublicBoardSelection(
       divisionOrder: division?.divisionOrder ?? null,
       divisionId: division?.id ?? null,
       hasUrlDivision: division !== undefined,
+      scheduleDivisionIds,
     };
   }
 
@@ -168,6 +179,7 @@ export function parsePublicBoardSelection(
     dayIndex: resolvedDayIndex,
     dayOrder: day?.dayOrder ?? null,
     divisionOrder: effectiveDivision?.divisionOrder ?? null,
+    scheduleDivisionIds,
     divisionId: effectiveDivision?.id ?? null,
     hasUrlDivision: division !== undefined,
   };
